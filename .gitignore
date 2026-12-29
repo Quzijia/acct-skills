@@ -1,0 +1,4 @@
+# Owner drops paper PDFs here; never commit them.
+exemplars/inbox/*
+!exemplars/inbox/.gitkeep
+*.pdf
