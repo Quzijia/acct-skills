@@ -11,22 +11,33 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
 | K1 | It re-estimates a known relation in a new country or period with no new mechanism. | Find what the new setting lets you observe or vary that the original could not, and make that the question. |
 | K2 | It is a finance or economics result with an accounting label added: accounting information plays no role in the mechanism. | Put accounting in the channel: a measurement rule, a disclosure, an auditor, a contract written on accounting numbers. |
 | K3 | The prediction has no credible opposing argument. | State the strongest argument for the opposite sign or a null. If none exists, the question is the wrong one; move to a margin where the sign is open. |
-| K4 | A null result would teach nothing. | Reframe so that a null rejects a belief someone holds (a standard setter's assumption, a theory's prediction, practitioners' claims). |
+| K4 | A null result would teach nothing: either nobody holds a belief a null would reject, or the idea names two offsetting forces without saying which dominates where, so a null cannot be told apart from the forces cancelling. | Reframe so that a null rejects a belief someone holds; or name the subsample where one force should dominate, so each sign and the null are informative. |
 | K5 | The key variable cannot be measured with data the owner can get. | Name a proxy that the owner's data contain and say how to validate it, or move to a setting where the variable is disclosed. |
 | K6 | A confounding event coincides with the shock. | Find a control group exposed to the confound but not the treatment, a placebo outcome the confound would move, or a second shock at another date. |
 | K7 | The closest paper already answers the question. | State the increment against that paper exactly. If none remains, change the question, the mechanism or the design. |
 | K8 | The question has an obvious answer that nobody would doubt. | Find who would be surprised: a margin, a subgroup or a magnitude that is genuinely uncertain. |
 | K9 | It extends paper X to setting Y with no second source of novelty. | Add a second idea source (see `../../acct-idea-optimizer/references/idea-sources.md`): new data, a borrowed theory, a rule change, or a conflicting finding that the extension resolves. |
-| K10 | It relies on association only, where an outside source of variation is now expected. | Find a shock, a within-unit reversal, or a pattern that rival explanations cannot produce. |
+| K10 | It relies on association only, where the field's current standard expects more (see the identification note in `rubric.md`). | Find a shock, a within-unit reversal, or a pattern that rival explanations cannot produce. |
 
 ## Notes on use
 
-- **K1 and K9 overlap.** K1 is about country or period; K9 is about any
-  extension of one paper. Record the failure under whichever fits better,
-  once.
+- **Record overlapping failures once.** K1 and K9 overlap (K1 is about
+  country or period; K9 about any extension of one paper). K3 and K8 overlap
+  (K3: no opposing argument; K8: nobody would doubt the answer). Record the
+  failure under whichever fits better, once.
+- **What counts as a second source (K9).** A borrowed theory, measure or
+  data set counts only if it changes what can be learned: a new mechanism, a
+  newly observable construct, or a test the original could not run. A new
+  variable dropped into an established template is not a second source.
 - **K6 needs facts.** A confounding event must be named and dated from a
   source. "Something else might have happened" is not a K6 failure; it is a
-  question for the identification lens.
+  question for the identification lens. When a specific candidate confound
+  is suspected but cannot be sourced this session, record K6 as
+  `cannot judge`, name the candidate as an open question, lower confidence
+  one level, and do not lower the identification score for it.
+- **Background knowledge.** K1 and K8 may be judged from background
+  knowledge stated as inference (see `rubric.md`, scoring rules). K7 needs a
+  paper read.
 - **K7 needs reading.** A K7 failure requires a paper read in the relevant
   part. A title that looks close is a lead, and the test is `cannot judge`.
 - **K10 is judged by current standards.** Older calibration papers

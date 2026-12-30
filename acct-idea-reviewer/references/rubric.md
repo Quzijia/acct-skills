@@ -1,6 +1,7 @@
 # Idea Review Rubric
 
-Six dimensions, scored 1 to 5. Weights sum to 100.
+Six dimensions, each scored with a whole number from 1 to 5. Weights sum to
+100.
 
 | Dimension | Weight | Question |
 |---|---:|---|
@@ -9,136 +10,169 @@ Six dimensions, scored 1 to 5. Weights sum to 100.
 | Identification credibility | 20 | Could this design separate the mechanism from the alternatives? |
 | Importance of the question | 15 | Who would change a belief or a decision? |
 | Data and measurement | 10 | Are the data obtainable and do the measures capture the construct? |
-| Journal fit | 10 | Does it match what the target journal publishes? |
+| Journal fit | 10 | Does accounting information drive the mechanism, and does the method match the target journal? |
 
 ## Scoring rules
 
-- Score what the idea states, not what the full paper might later contain.
-  Do not demand results.
-- Every score of 3 or below names the concern ID behind the deduction and
-  what would raise it.
-- `not assessed` when the basis is missing (for example, no data described);
-  `N/A` when the dimension does not apply. Neither is zero.
-- Weighted score = sum(score × weight) / sum(assessed weights). Report the
+- **Whole numbers only.** Weighted score = sum(score × weight) / sum(assessed
+  weights), rounded to two decimals. Band thresholds in `calibration.md`
+  include their lower bound (4.30 is `develop`).
+- **Idea stage.** Score what the idea states or plans, not what a finished
+  paper would contain. Do not demand results. Where an anchor mentions
+  something only a finished paper can have, the planned version counts.
+- **Deductions.** Every score of 3 or below names the concern ID behind it
+  and what would raise it.
+- **`not assessed` and `N/A`.** `not assessed` when the basis is missing;
+  `N/A` when the dimension does not apply. Neither is zero. Report the
   assessed weight coverage.
-- Unsearched literature makes contribution provisional: score it on what is
-  known, mark it provisional, and lower confidence. Only a verified overlap
-  lowers the score.
-- Confidence (high / medium / low) is reported once, separately.
+- **Each feature is credited once.** A placebo, reversal or other pattern
+  that rival stories cannot produce is credited under **identification**.
+  Tension and mechanism is about the two-sided argument and the channel.
+- **What the reviewer may know.** Three kinds of literature knowledge, with
+  different effects:
+  - *Verified overlap* (a paper read in the relevant part) can lower
+    contribution to any level and can trigger the decisive-flaw override.
+  - *Background knowledge*, stated as inference (for example "this relation
+    is widely documented"), may set the low anchors of contribution, K1 and
+    K8, but caps the effect at one score level below what the statement
+    alone would earn, and lowers confidence. It cannot trigger the override.
+  - *No knowledge* lowers confidence only.
+- **Owner's data access.** If the owner profile is unconfirmed, score data
+  on whether the data exist and the measures are valid; mark access "to
+  verify". Unconfirmed access lowers confidence, not the score.
+
+## How anchors relate to the exemplar cards
+
+Anchors describe the **shape** of an idea at each level. The exemplar cards
+named as comparables illustrate those shapes; they are not "closest work" for
+an idea being reviewed unless the idea asks the same question. In ordinary
+use, if an exemplar card does answer the idea's question, it counts as
+supplied closest work under K7. In the evaluation in `../../evaluation/`,
+cases restated from cards are judged as if the card did not exist.
+
+The descriptions of 5 draw on what the seven calibration exemplars share;
+the descriptions of 2 and 3 draw on what kept other exemplar papers out of
+that group (`../../exemplars/Exemplar-Synthesis.md`, sections 3 and 4). Seven
+calibration papers is a small base; see the revision log in `calibration.md`.
 
 ## Anchors
 
-The descriptions of 5 draw on what the six calibration exemplars share; the
-descriptions of 2 and 3 draw on what kept other exemplar papers out of that
-group (`../../exemplars/Exemplar-Synthesis.md`, sections 3 and 4). Six
-calibration papers is a small base; revise after evaluation.
-
 ### Contribution over closest work (25)
 
-- **5:** A general question stated before the setting; a clear increment
-  over named closest papers, statable in one sentence each; the result would
-  change what the literature believes, or makes something observable for the
-  first time. Comparable: `Du-Zhang-2026-...` (reverses a known result by
-  holding access constant), `Cao-He-Wang-Yin-2026-...` (first test of a
-  general theory).
-- **4:** A clear increment over the closest work with one localized gap, for
-  example the increment is stated against two of three close papers but not
-  the third.
+- **5:** A general question stated before the setting, and a clear increment
+  over the closest prior result. Before a search, describing the closest
+  prior result and the increment over it is enough; after a search, the
+  increment is stated against named, read papers. The result would change
+  what the literature believes, or makes something observable for the first
+  time. Comparable: `Du-Zhang-2026-...`, `Cao-He-Wang-Yin-2026-...`.
+- **4:** A clear increment with one localized gap, for example the increment
+  is stated against the main prior result but a nearby literature is not
+  addressed.
 - **3:** A real but modest increment: a new setting or measure for a known
   question, with some added insight but no second source of novelty.
-  Comparable: `Barinov-Park-Yildizhan-2022-...` (extends a recent paper's
-  construct to a classic anomaly).
+  Comparable: `Barinov-Park-Yildizhan-2022-...`.
 - **2:** An extension of one paper to a new setting or period with no second
-  source of novelty, or a fourth entry in an established template whose
-  increment rests on one new variable. Comparable:
-  `Lee-Sun-Wang-Zhang-2019-...` as an accounting idea.
+  source of novelty, or a new entry in an established template whose
+  increment rests on one new variable. Comparable: `Lee-Sun-Wang-Zhang-2019-...`
+  as an accounting idea.
 - **1:** A verified paper already answers the question in a comparable
   setting, or no increment can be stated.
 
 ### Tension and economic mechanism (20)
 
 - **5:** A prediction that could go the other way, with the opposing
-  argument given its own space; a named mechanism in standard economic terms;
-  and a sign or pattern that simple rival stories cannot produce.
-  Comparable: `Dai-Dong-Shroff-Tan-2025-...` (hold-up versus deterrence),
-  `Banker-Byzalov-Plehn-Dujowich-2014-...` (overturns the textbook view).
-- **4:** Real tension and a clear mechanism, but cross-sectional
-  predictions that do not yet separate it from the main alternative.
+  argument given its own space, and a named mechanism whose channel is
+  spelled out step by step with accounting information in it. Comparable:
+  `Dai-Dong-Shroff-Tan-2025-...`, `Banker-Byzalov-Plehn-Dujowich-2014-...`.
+- **4:** Real tension and a clear mechanism, but one step of the channel is
+  asserted rather than argued.
 - **3:** A plausible mechanism, but the opposing argument is weak or only
-  asserted, or the channel skips a step.
+  asserted.
 - **2:** The prediction is close to obvious (K3, K8), or the mechanism is a
-  label ("information asymmetry") without a stated channel.
-- **1:** No tension, or the mechanism contradicts the setting.
+  label ("information asymmetry") without a channel.
+- **1:** No tension, no mechanism, or a mechanism that contradicts the
+  setting.
 
 ### Identification credibility (20)
 
-Judged by current standards. The two older calibration papers rely on
-cross-sectional association; the recent ones use shocks, tight fixed effects
-or reversals. An idea proposed now is judged by the recent standard.
+Judged by current standards for the idea's field. In archival corporate
+accounting, recent calibration papers use shocks, tight fixed effects or
+reversals; the two oldest rely on cross-sectional association. In
+return-predictability and pricing ideas, where outside shocks are not the
+norm, the standard is tests that separate the mechanism from risk and from
+known links (see `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...`).
 
 - **5:** An outside source of variation, or tight within-unit comparisons,
-  plus one test per named rival explanation (a placebo group, a placebo
-  outcome, a reversal), and candid statement of what the design cannot show.
-  Comparable: `Dai-...-2025` (treated and control share the selection
-  concern; two placebos), `Cao-...-2026` (within-brokerage reversal).
-- **4:** A credible source of variation with one unaddressed threat, for
-  example a known concurrent event without a planned test.
-- **3:** A source of variation that is partly chosen by the units, or tight
-  fixed effects without a test aimed at the main rival.
-- **2:** Association only, where an outside source of variation is now
-  expected (K10); or a shock with a documented confound (K6) and no repair.
+  plus a planned test for each named rival explanation (a placebo group, a
+  placebo outcome, a reversal), and a statement of what the design cannot
+  show. Comparable: `Dai-...-2025`, `Cao-...-2026`, `He-Tian-Yang-Zuo-2020-...`.
+- **4:** A credible source of variation and rival tests, with one
+  unaddressed threat, for example a candidate concurrent event without a
+  planned test.
+- **3:** Variation that is partly chosen by the units (for example, firms
+  that change status by choice), or tight fixed effects without a test aimed
+  at the main rival.
+- **2:** Association only, where the field's standard expects more (K10);
+  or a shock with a documented confound (K6) and no repair.
 - **1:** No design that could separate the mechanism from the obvious
   alternative.
 
+**Descriptive and measurement ideas.** When the idea makes no causal claim,
+score this dimension as **validation credibility** instead of using `N/A`:
+5 means the measure is validated by a design that would expose its failure
+(planted known amounts, where it should and should not move), as in
+`Blankespoor-deHaan-Li-2026-...`. Causal side claims in such an idea (for
+example "adoption follows cost and benefit") are scored as cross-sectional
+association, and do not lower the validation score.
+
 **Method adjustments.** For experiments, score whether the manipulation
-isolates the construct and whether the participant pool fits the question.
-For analytical ideas, score whether the model is tractable for the main
-result and whether the result is driven by an assumption rather than by the
-economics; 5 means the key assumption is defended and its relaxation is
-discussed.
+isolates the construct and whether the participant pool fits. For
+analytical ideas, score whether the model is tractable for the main result
+and whether an assumption, rather than the economics, drives it; 5 means the
+key assumption is defended and its relaxation discussed.
 
 ### Importance of the question (15)
 
 - **5:** A named group (standard setters, regulators, investors, auditors,
-  managers, researchers) would change a decision or belief, and the effect
-  can be stated against a base rate.
+  managers, researchers) would change a decision or belief, and the idea says
+  what magnitude would matter to them.
 - **4:** Clear importance to one group; magnitude not yet framed.
-- **3:** Of interest mainly to the researchers in one sub-literature.
+- **3:** Of interest mainly to researchers in one sub-literature.
 - **2:** The "so what" is asserted, not shown.
 - **1:** No one would act differently whatever the answer.
 
 ### Data and measurement (10)
 
-- **5:** Data named, obtainable by the owner, covering the variation needed;
-  the main measure is validated for this construct, or a validation is
-  planned (for example, where the measure should and should not move).
-  Comparable: `Blankespoor-deHaan-Li-2026-...` (planted known amounts in real
-  data), `Choy-Hope-2026-...` (validated against events).
-- **4:** Data obtainable; one measure needs validation that is feasible.
-- **3:** Data plausible but access or coverage unverified, or a standard
-  proxy used without considering what it captures.
-- **2:** The key variable needs data the owner probably cannot get (K5).
+- **5:** Data named, existing and covering the needed variation; the main
+  measure is validated for this construct, or a validation is planned.
+  Comparable: `Blankespoor-deHaan-Li-2026-...`, `Choy-Hope-2026-...`.
+- **4:** Data exist; one measure needs a feasible validation.
+- **3:** Data plausible but coverage unverified, or a standard proxy used
+  without considering what it captures.
+- **2:** The key variable needs data that probably cannot be obtained (K5).
 - **1:** The construct cannot be measured.
 
 Experiments: score the measures and the feasibility of recruiting the pool.
-Analytical ideas: score whether the model's predictions map to quantities an
-empirical researcher can observe; `N/A` if the paper is purely theoretical
-by design.
+Analytical ideas: score whether predictions map to observable quantities;
+`N/A` only for purely theoretical work by design.
 
 ### Journal fit (10)
 
-Use `../../acct-common/references/journal-lenses.md`.
+Judge only the role of accounting information and the match of method and
+topic to the target journal (`../../acct-common/references/journal-lenses.md`).
+The size of the contribution is scored under contribution, not here.
 
-- **5:** Accounting information is central to the mechanism; the question
-  and method match what the target journal states it publishes.
-- **3:** Sound, but the contribution or scope looks closer to a fallback
-  outlet (CAR, RAST), or the accounting role is secondary.
-- **1:** Belongs in a finance, economics or management journal (K2).
+- **5:** Accounting information is central to the mechanism, and the method
+  and topic are ones the journal states it publishes.
+- **4:** Accounting is central; the method or topic is within scope but
+  unusual for that journal.
+- **3:** Accounting plays a real but secondary role (for example, an
+  accounting measure as one of several outcomes).
+- **2:** Accounting appears mainly as a sample filter or a control.
+- **1:** Accounting is only a label (K2).
 
-## Descriptive and measurement ideas
+## Descriptive ideas and the contribution cap
 
-A descriptive idea can score 4 or 5 on contribution only if it does all
-three: validates a measure that people doubt, is early on an important
-change, and shares its data (`Blankespoor-deHaan-Li-2026-...`). Otherwise,
-cap contribution at 3. Identification is `N/A` only when the idea makes no
-causal claim.
+A descriptive idea can score 4 or 5 on contribution only if it validates a
+measure that people doubt, is early on an important change, and shares its
+data (`Blankespoor-deHaan-Li-2026-...`). Otherwise cap contribution at 3.

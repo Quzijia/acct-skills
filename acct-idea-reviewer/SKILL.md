@@ -21,6 +21,9 @@ identification strategy and obtainable data is not yet a full idea.
 3. Identify the method (archival, experimental, analytical) and the target
    journal. If no journal is named, review against all three and say which
    fits best.
+4. Use the owner profile for data access and the working language only. If
+   the idea touches a topic the owner wants to avoid, say so once; do not
+   score it. The owner's clusters do not affect a review.
 
 ## Workflow
 
