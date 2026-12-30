@@ -46,7 +46,8 @@ identification strategy and obtainable data is not yet a full idea.
 ## Several ideas
 
 Restate each in card fields, review each under the same rubric and the same
-literature standard, then rank. Do not rank ideas whose assessed weight
+literature standard, then rank by weighted score, showing each verdict
+beside it. Out-of-scope ideas are listed separately, unranked. Do not rank ideas whose assessed weight
 coverage differs by more than 20 points; say what is missing instead.
 
 ## Re-review

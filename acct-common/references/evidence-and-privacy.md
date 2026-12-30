@@ -41,6 +41,20 @@ Every idea card and every novelty judgment carries one label:
 Unsearched novelty is **uncertain**, not low and not high. Missing knowledge
 lowers confidence, not the score. A verified overlap lowers the score.
 
+## Reading depth
+
+Every paper named in an output carries one status:
+
+- `read`: the question, setting, design and main result were read in the
+  paper itself (any version; name the version).
+- `abstract only`: the full abstract was read. Enough to say what a paper
+  claims to do; not enough to assert its design or to call overlap final.
+- `title only`: a lead. Says nothing about content.
+
+Overlap graded from `abstract only` is **provisional** and must be labelled
+so. When versions of a working paper disagree, the latest version read
+governs, and the difference is noted.
+
 ## Read before claiming overlap
 
 Before saying a paper already does what the idea proposes, read the part of
@@ -53,7 +67,10 @@ and must be reported, even when unwelcome.
 
 - Do not claim a database contains a variable, coverage period or
   identifier without checking its documentation or a paper that used it.
-  Say "to verify" otherwise.
+  Say "to verify" otherwise. Standard, widely used items (prices, returns,
+  financial statements, analyst forecasts in CSMAR or the listed WRDS
+  databases) may be assumed present; mark only unusual variables "to
+  verify".
 - Do not state a rule's content, scope or effective date from memory when it
   carries the identification. Cite the official text or a paper that
   documents it, or mark it unverified.

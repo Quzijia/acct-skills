@@ -74,13 +74,14 @@ These are diagnoses, not a rewrite; development belongs to the optimizer.
 Five blocks:
 
 1. **Verdict:** verdict (with the band verdict in brackets if
-   `needs-literature-search` replaced it), weighted score and coverage,
+   `needs-literature-search` replaced it), weighted score and assessed
+   weight,
    development potential, confidence.
 2. **Strengths:** the one or two that matter, with basis.
 3. **Concerns:** kill-test failures with IDs, then the decisive concerns in
    short form: ID, claim attacked, smallest repair. The basis and reason may
    be one clause each.
-4. **Coverage:** literature label and what was not checked.
+4. **Literature coverage:** the label and what was not checked.
 5. **Next step:** the single repair most likely to change the verdict.
 
 ## Re-review

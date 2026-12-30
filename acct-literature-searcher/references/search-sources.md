@@ -21,11 +21,19 @@ https://api.crossref.org/journals/{ISSN}/works?query={public terms}&rows=20&sort
 
 ISSNs to try (verify): TAR 0001-4826, JAR 0021-8456, JAE 0165-4101. Crossref
 gives identity and dates, not content; read the paper before claiming overlap.
+Its keyword match is loose, so expect many irrelevant hits, and some
+publishers (Elsevier) deposit no abstract.
 
 Forthcoming papers often appear on SSRN or the authors' pages before the
 journal posts them. A forthcoming paper counts as published work for overlap.
 
 ## 2. SSRN
+
+SSRN's own pages usually refuse automated access (HTTP 403). Crossref and
+OpenAlex index SSRN papers (DOI prefix 10.2139) and often carry the abstract:
+`https://api.crossref.org/works/{DOI}`. Also try arXiv, RePEc/IDEAS and
+authors' university pages for full text. PDFs that a page fetcher cannot
+parse can be downloaded and read as files.
 
 The Accounting Research Network on SSRN carries most accounting working
 papers, often years before publication. Search titles and abstracts with the
@@ -55,8 +63,11 @@ them. This is the fastest way to find recent work on the same question.
 - **Google Scholar "Cited by"**: the reference standard. If a Google Scholar
   skill is installed (for example `gs-cited-by`), use it; otherwise use a
   browser. Google Scholar may block automated access.
-- **OpenAlex** as a machine-readable fallback:
-  `https://api.openalex.org/works?filter=cites:{OpenAlex work ID}&sort=publication_date:desc`
+- **OpenAlex** as a machine-readable fallback, and acceptable on its own
+  when Scholar is blocked (record that Scholar was not used). Get the work
+  ID from `https://api.openalex.org/works/doi:{DOI}`, then
+  `https://api.openalex.org/works?filter=cites:{work ID}&sort=publication_date:desc`;
+  add `,title.search:{term}` to the filter to screen long lists.
 - Also read the closest paper's own introduction for backward citations.
 
 ## 5. Other sources

@@ -9,7 +9,7 @@ Tension (why it could go either way):
 Mechanism:
 Setting or shock:
 Identification:
-Data and sample (CSMAR / WRDS (which database) / other, availability unknown; period; rough size):
+Data and sample (CSMAR / WRDS (which database) / public (source) / other, availability unknown; period; rough size):
 Main measures (and what they proxy for):
 Closest three to five papers (with what each already shows):
 Incremental contribution over them:
@@ -38,11 +38,12 @@ Literature coverage: searched / partly searched / supplied-only / unsearched
   threat and the planned answer to it.
 - **Data and sample:** every data source carries exactly one label: "CSMAR",
   "WRDS (which database)" for Compustat, CRSP, I/B/E/S or Audit Analytics,
-  or "other, availability unknown". Then the period and rough size.
+  "public (source)" for openly downloadable sources such as EDGAR or a
+  regulator's site, or "other, availability unknown". Then the period and rough size.
 - **Main measures:** each measure and the construct it stands for, with the
   planned validation.
-- **Closest three to five papers:** verified papers only, with what each
-  already shows. Exemplar cards count as supplied. If none verified, write
+- **Closest three to five papers:** verified papers only, each with its
+  reading depth (`read` / `abstract only`) and what it already shows. Exemplar cards count as supplied. If none verified, write
   "not yet searched" and list search terms.
 - **Incremental contribution:** one sentence per close paper.
 - **Strongest alternative explanation:** the rival story most likely to be

@@ -38,10 +38,12 @@ Six dimensions, each scored with a whole number from 1 to 5. Weights sum to
     alone would earn, and lowers confidence. It cannot trigger the override.
   - *No knowledge* lowers confidence only.
 - **Data availability.** Per the research scope, an idea that needs only
-  CSMAR or the listed WRDS databases (Compustat, CRSP, I/B/E/S, Audit
-  Analytics) can score 4 or 5 on data and measurement. An idea that depends
-  on a source of unknown availability is capped at 3 on that dimension until
-  availability is established.
+  CSMAR, the listed WRDS databases (Compustat, CRSP, I/B/E/S, Audit
+  Analytics) or public sources anyone can download (EDGAR, regulators' and
+  exchanges' sites, patent offices, OECD statistics) can score 4 or 5 on
+  data and measurement. An idea whose key variable depends on a proprietary,
+  vendor-licensed or hand-collected source of unknown availability is capped
+  at 3 until the owner confirms access.
 
 ## How anchors relate to the exemplar cards
 
@@ -67,7 +69,9 @@ calibration papers is a small base; see the revision log in `calibration.md`.
 - **5:** A general question stated before the setting, and a clear increment
   over the closest prior result. Before a search, describing the closest
   prior result and the increment over it is enough; after a search, the
-  increment is stated against named, read papers. The result would change
+  increment is stated against named, read papers. A widely held belief or
+  a standard model counts as the prior result. A new question that
+  describes no prior result or belief scores at most 4 before a search. The result would change
   what the literature believes, or makes something observable for the first
   time. Comparable: `Du-Zhang-2026-...`, `Cao-He-Wang-Yin-2026-...`.
 - **4:** A clear increment with one localized gap, for example the increment
@@ -101,7 +105,9 @@ calibration papers is a small base; see the revision log in `calibration.md`.
 
 ### Identification credibility (20)
 
-Judged by current standards for the idea's field. In archival corporate
+Judged by current standards for the idea's field. This is deliberate: the
+two oldest calibration papers, restated as ideas today, score 2 or 3 here
+and would be advised to find outside variation. In archival corporate
 accounting, recent calibration papers use shocks, tight fixed effects or
 reversals; the two oldest rely on cross-sectional association. In
 return-predictability and pricing ideas, where outside shocks are not the
@@ -150,7 +156,9 @@ key assumption is defended and its relaxation discussed.
 
 - **5:** A named group (standard setters, regulators, investors, auditors,
   managers, researchers) would change a named decision or belief, and the
-  question is general beyond the setting.
+  question is general beyond the setting. The group and decision must be
+  stated in the idea or follow directly from its question; the reviewer
+  does not invent them.
 - **4:** Clear importance to one group, but the decision affected is not
   named or the question is tied to one setting.
 - **3:** Of interest mainly to researchers in one sub-literature.

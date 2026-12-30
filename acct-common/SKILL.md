@@ -61,6 +61,8 @@ position, email, co-authors or unpublished ideas. Write "the researcher" or
 
 ## Files
 
-Answer in the conversation by default. Save a file only when the owner asks.
+Answer in the conversation by default. Save a file only when the owner asks;
+the exception is `acct-literature-monitor`, which always saves its report and
+updates `monitor/seen.md`.
 Saved idea cards and reviews go to `work/` at the repository root, which is
 git-ignored so unpublished ideas never reach the remote.

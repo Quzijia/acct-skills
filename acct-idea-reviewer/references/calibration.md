@@ -16,7 +16,9 @@ includes its lower bound.
 | 3.00 to 3.69 | `pivot-with-rescue-route` | Keep the useful ingredient; change the weak part. Name the rescue route. |
 | below 3.00 | `reformulate` or `abandon` | See the rule below. |
 
-Always report the band verdict, even when another verdict replaces it.
+Always report the band verdict, even when another verdict replaces it. The
+one exception is an out-of-scope idea (K11), which gets no scores and no
+verdict.
 
 ## When `needs-literature-search` replaces the band
 
@@ -39,7 +41,9 @@ Below 3.00:
 
 - `reformulate` when a rescue pattern
   (`../../acct-idea-optimizer/references/rescue-patterns.md`) keeps the
-  **original question** and changes the weak part.
+  **original question** and changes the weak part. The question is kept
+  when the same driver and the same kind of outcome are studied; moving to
+  a margin, subgroup or setting where the sign is open keeps it.
 - `abandon` when development potential is low **and** every rescue that
   works would answer a different question. Name the ingredient worth keeping,
   if any, so the optimizer can start from it.
@@ -101,3 +105,4 @@ refers to when the two differ.
 | 2026-12-30 | Initial bands from the source design. | Starting point. |
 | 2026-12-30 | Bands unchanged. Defined "contribution decides" (one-level rule); thresholds include lower bound; whole-number scores; reformulate versus abandon tied to keeping the original question; confidence rule made explicit. | Evaluation run 1 (`../../evaluation/results.md`) separated strong, tier and weak cases with the original bands, but the reviewer had to invent these rules to apply them. |
 | 2026-12-30 | After run 2: K4 no longer fails two-sided ideas that name a belief a null would reject; K2 and fit define when accounting is central; identification 5 no longer requires a limits statement; importance 5 no longer requires a magnitude; validation-credibility anchors 1 to 4; one-level search rule edge cases; JAE fit capped at 4 until its page is read; seven calibration exemplars listed. Bands unchanged. | Run 2 separated groups again, but K4 penalised two strong cases for the two-sided argument the rubric rewards. |
+| 2026-12-30 | After run 3: data cap limited to proprietary or hand-collected sources of unknown availability (public sources count as available); out-of-scope report form; "original question" defined; contribution 5 accepts a held belief; ranking rule. Bands unchanged. | Run 3 separated groups, but the new data cap was hitting public sources and lowered every strong case. |

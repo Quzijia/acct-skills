@@ -18,7 +18,7 @@ file uses names, ordered differently. Use this table to translate:
 
 | Name used here | Number in the cards | Count in exemplar set |
 |---|---|---|
-| S1 New data or new measure | source 2 | 12 of 20 |
+| S1 New data or new measure | source 2 | 12 of the first 20 cards |
 | S2 Borrowed theory or measure | source 4 | 7 |
 | S3 Rule change or outside shock | source 1 | 6 |
 | S4 Conflicting or null findings | source 3 | 5 |
@@ -322,7 +322,7 @@ but none may be called worth pursuing before it has passed
    Flag any that rest on data of unknown availability.
 4. **Merge duplicates.** Two candidates with the same mechanism and the same
    variation are one idea, whatever their wording.
-5. **Quick self-screen.** Run kill tests K1, K2, K3, K5, K9 and K10 from
+5. **Quick self-screen.** Run kill tests K1, K2, K3, K5, K9, K10 and K11 from
    `../../acct-idea-reviewer/references/kill-tests.md` as a filter, with
    their repairs. This is a screen, not a score.
 6. **Choose the strongest three** as development routes, preferring

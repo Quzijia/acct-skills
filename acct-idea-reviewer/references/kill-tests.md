@@ -17,8 +17,8 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
 | K7 | The closest paper already answers the question. | State the increment against that paper exactly. If none remains, change the question, the mechanism or the design. |
 | K8 | The question has an obvious answer that nobody would doubt. | Find who would be surprised: a margin, a subgroup or a magnitude that is genuinely uncertain. |
 | K9 | It extends paper X to setting Y with no second source of novelty. | Add a second idea source (see `../../acct-idea-optimizer/references/idea-sources.md`): new data, a borrowed theory, a rule change, or a conflicting finding that the extension resolves. |
-| K11 | Out of scope: the idea is about banks or bank regulation, or needs a sample of banks (see `../../acct-common/references/research-scope.md`). Brokerages and analysts remain in scope. | None within scope. Report `out of scope` instead of a verdict, and name any ingredient that would transfer to non-financial firms. |
 | K10 | It relies on association only, where the field's current standard expects more (see the identification note in `rubric.md`). | Find a shock, a within-unit reversal, or a pattern that rival explanations cannot produce. |
+| K11 | Out of scope: the idea is about banks or bank regulation, or needs a sample of banks (see `../../acct-common/references/research-scope.md`). Brokerages and analysts remain in scope. | None within scope. Report `out of scope` instead of a verdict, and name any ingredient that would transfer to non-financial firms. |
 
 ## Notes on use
 
@@ -36,6 +36,12 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
   is suspected but cannot be sourced this session, record K6 as
   `cannot judge`, name the candidate as an open question, lower confidence
   one level, and do not lower the identification score for it.
+- **K11 ends the review.** An out-of-scope idea gets no scores, no band and
+  no verdict. Report: `out of scope (K11)`, the reason in one sentence, and
+  any ingredient that would transfer to non-financial firms.
+- **Supplied admissions.** When the statement itself says the relation is
+  known ("as found for US firms"), K1 is judged from the statement and costs
+  no confidence.
 - **Background knowledge.** K1 and K8 may be judged from background
   knowledge stated as inference (see `rubric.md`, scoring rules). K7 needs a
   paper read. K7 `cannot judge` under unsearched coverage has no separate

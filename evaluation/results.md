@@ -175,6 +175,56 @@ found in run 2"):
 blind run. The K4 change should lift S2 and S3 slightly; whether it also
 lets weak cases pass K4 is untested.
 
+## Run 3 and end-to-end tests (2026-12-30)
+
+Four fresh agents each used one installed skill on a realistic request.
+
+**Reviewer, run 3** (17 blind cases: the 16 above plus one bank idea, after
+the run-2 fixes and the research-scope change):
+
+| Group | Weighted scores | Band verdicts |
+|---|---|---|
+| Strong (S1, S3 to S7) | 4.25 to 4.65 | develop, one revise |
+| Oldest strong case (S2) | 3.60 | pivot-with-rescue-route |
+| Tier (T1, T2) | 3.50, 3.50 | pivot-with-rescue-route |
+| Weak (W1 to W7) | 1.70 to 2.75 | reformulate or abandon |
+| Bank idea | not scored | out of scope (K11) |
+
+- Separation held. The run-2 K4 fix worked: no strong case failed K4.
+- New problem: the scope's data cap was applied to public sources (EDGAR,
+  patents, OECD), capping 11 of 16 ideas at 3 on data and moving one strong
+  case from `develop` to `revise`. Fixed: public, openly downloadable
+  sources now count as available; the cap applies only to proprietary or
+  hand-collected sources of unknown availability.
+- Also fixed: a report form for out-of-scope ideas; "original question"
+  defined for reformulate versus abandon; contribution 5 accepts a held
+  belief as the prior result; ranking rule for several ideas.
+
+**Optimizer** (request in Simplified Chinese, no direction, analysts and
+disclosure): replied in Chinese; 11 raw candidates; three idea cards, each
+with two sources, data labels and `partly searched` coverage; read two
+regulator rule texts in full; papers at abstract level only; gave no scores.
+Fixed afterwards: a "public (source)" data label; reading depth on each
+paper; a short search pass per card instead of three full searches; missing
+entries in the reference list.
+
+**Searcher** (analysts' use of generative AI): 20 web queries plus Crossref
+and OpenAlex; two papers read in full, twelve more found at abstract or
+title level, including one JAR paper; verdict "partly answered, probably
+answered once the abstract-only papers are read". Every paper has a
+verification link. Fixed afterwards: abstract-only papers may enter the table
+with provisional overlap; a "probably answered" level; SSRN and OpenAlex
+routes documented.
+
+**Monitor** (cited-by watch on one exemplar, 12 months): 107 citing works
+from OpenAlex, 16 reported with signals and reading depth; nothing written
+outside the test folder. Fixed afterwards: the OpenAlex cited-by calls;
+Crossref cannot list citing papers; SSRN pages are blocked; comparison
+target and default window for cited-by scans.
+
+**Not verified:** the fixes made after these tests have not been re-tested.
+All tests used one model family.
+
 ## Overall
 
 - The reviewer separates published top-three ideas from synthetic weak ideas

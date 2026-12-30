@@ -29,7 +29,8 @@ sources and states its literature coverage.
 ## Workflow
 
 1. **Sources.** Generate candidates with `references/idea-sources.md`,
-   starting from clusters 1 to 3 of the scope's cluster priority. At least six raw candidates
+   starting from clusters 1 to 3 of the scope's cluster priority, or from
+   the clusters the request names. At least six raw candidates
    across at least three sources when there is no direction.
 2. **Two-source rule.** Each candidate names a question source and a means
    source. A candidate with one source is not developed until it has a
@@ -40,12 +41,14 @@ sources and states its literature coverage.
 4. **Design.** Choose from `references/identification-menu.md`, using the
    design recipes in `references/idea-sources.md`. State the main threat.
 5. **Data.** Label each card's data as CSMAR, WRDS (naming the database),
-   or "other, availability unknown", per the research scope. Do not claim a database contains a variable without checking.
+   public (naming the source), or "other, availability unknown". Do not claim a database contains a variable without checking.
 6. **Cards.** Write the strongest three (or the one requested) as cards in
    `references/idea-card.md`, choosing different sources and designs so the
    owner has real choices.
-7. **Ground.** Run `acct-literature-searcher` on each card when searching is
-   allowed; update the closest papers and the coverage label. Otherwise mark
+7. **Ground.** When searching is allowed, do a short search pass per card
+   (a few queries, abstracts of the closest hits) and fold the results into
+   the card; label it `partly searched`. Run the full
+   `acct-literature-searcher` only on a card the owner wants to pursue. Otherwise mark
    `unsearched` and list the searches needed.
 8. **Rescue.** If a card fails a kill test or a search finds overlap, apply
    `references/rescue-patterns.md` once, changing something checkable.
@@ -71,7 +74,8 @@ sources and states its literature coverage.
   If not, stop and name what would settle it.
 - Take new shocks, data sets, measures and open questions from the latest
   `acct-literature-monitor` report in `../monitor/reports/` as inputs to the
-  sources; for a one-off check of a card, use the searcher instead.
+  sources (skip this if no report exists); for a one-off check of a card,
+  use the searcher instead.
 
 ## References
 
@@ -80,3 +84,5 @@ sources and states its literature coverage.
 - `references/identification-menu.md`: designs, threats, construct validity.
 - `references/idea-card.md`: the card and how to fill it.
 - `references/rescue-patterns.md`: reformulations for weak ideas.
+- `../acct-idea-reviewer/references/kill-tests.md`: used as a self-screen in the procedure.
+- `../acct-common/references/journal-lenses.md`: for the card's best-fit journal.

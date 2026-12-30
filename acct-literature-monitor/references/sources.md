@@ -47,16 +47,27 @@ Policy, Journal of Management Accounting Research.
 
 ## Working papers
 
-- SSRN: abstract pages are searchable and readable. Full PDFs usually need a
-  manual download by the owner.
+- SSRN: its pages usually refuse automated access; read abstracts through
+  the Crossref record of the SSRN DOI. Full PDFs need a manual download.
 - NBER working papers: abstracts are open; full text is often open.
 - University and research-centre working-paper series.
 - RePEc / IDEAS and EconPapers: good for finding versions and outlets.
 
 ## Citation indexes (for cited-by watch)
 
-Free indexes such as Crossref, OpenAlex and Semantic Scholar list papers that
-cite a given DOI, and can filter journal content by date. Use them when a tool
+OpenAlex lists the papers that cite a given work:
+
+```text
+https://api.openalex.org/works/doi:{DOI}                      (returns the work ID)
+https://api.openalex.org/works?filter=cites:{work ID},from_publication_date:{from},to_publication_date:{to}&per-page=200
+```
+
+Crossref gives only a citation count, not the citing papers. Semantic
+Scholar may file a paper under its SSRN DOI and rate-limits calls without a
+key. OpenAlex stamps SSRN records with 1 January of the year, so confirm that
+an SSRN paper is new from the `created` date of its Crossref record
+(`https://api.crossref.org/works/{DOI}`), which usually also has the
+abstract. Do not register an API key with anyone's email unless asked. Use them when a tool
 for calling them is available; otherwise search for the tracked paper's title
 with terms such as "cites" or with the current year.
 
@@ -82,7 +93,7 @@ change:
   even for open-access articles.
 - Institutional repositories sometimes serve the abstract page but refuse the
   PDF.
-- SSRN shows abstracts; PDFs need a manual download.
+- SSRN refuses automated access to both abstract pages and PDFs.
 - University-hosted PDFs of published papers are often retrievable.
 
 When full text cannot be retrieved, say so, grade from the abstract as

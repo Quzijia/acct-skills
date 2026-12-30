@@ -16,7 +16,8 @@ Archival.
 
 - CSMAR.
 - WRDS: Compustat, CRSP, I/B/E/S, Audit Analytics.
-- Other sources may be obtainable on request. Treat any other data set as "availability unknown" and say so on the idea card.
+- Public sources anyone can download without a licence (EDGAR filings, regulators' and exchanges' sites, patent offices, OECD and similar statistics) count as available; label them "public (source)".
+- Other sources may be obtainable on request. Treat any other data set (proprietary, vendor-licensed or hand-collected from non-public records) as "availability unknown" and say so on the idea card.
 
 ## Markets
 

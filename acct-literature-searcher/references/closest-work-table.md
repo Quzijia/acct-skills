@@ -1,7 +1,9 @@
 # Closest-Work Table
 
-The searcher's main output. One row per paper that was read in the relevant
-part. Unread leads go in the coverage block, not in the table.
+The searcher's main output. One row per paper read in the relevant part or
+at abstract level; mark the depth in the first column (`read`, naming the
+version, or `abstract only`). Rows from abstracts carry provisional overlap.
+Title-only leads go in the coverage block, not in the table.
 
 | Paper (year, outlet, link) | Question | Setting and design | What it already shows | Overlap with the idea | What remains new |
 |---|---|---|---|---|---|
@@ -34,6 +36,8 @@ Use one word in the verdict paragraph:
 - **Partly answered:** the question is asked but in another setting, with a
   weaker design, or without the mechanism. The increment must be stated
   against this paper.
+- **Probably answered:** an `abstract only` paper appears to answer the
+  question. Name it and say that reading it decides.
 - **Open:** no paper read asks the question. This is a finding about the
   search, not proof of novelty; the coverage label limits it.
 

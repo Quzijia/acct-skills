@@ -29,8 +29,9 @@ reported even when unwelcome.
 2. **Screen** by title and abstract. Keep a candidate when it shares two of
    question, construct, setting or design with the idea.
 3. **Read** the research question, setting, design and main result of each
-   kept candidate before claiming overlap. If the full text cannot be
-   reached, keep it as an unread lead, not as overlap.
+   kept candidate. If only the abstract can be reached, keep the paper in
+   the table marked `abstract only` with provisional overlap; a title alone
+   stays an unread lead.
 4. **Fill** the table in `references/closest-work-table.md`. Separate what
    the paper shows from your inference about overlap.
 5. **Stop** when the query clusters are covered and two further queries add
@@ -47,7 +48,8 @@ In this order:
    answered, partly answered, or open, and by which paper.
 2. **Closest-work table.**
 3. **Papers that hurt:** any paper that answers the question or takes the
-   best design, stated plainly.
+   best design, stated plainly, including `abstract only` papers that
+   appear to, labelled as such.
 4. **What remains new:** the specific question, setting, design or
    mechanism no paper read covers.
 5. **Coverage:** label, sources searched, queries used, unread leads.

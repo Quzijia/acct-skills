@@ -10,7 +10,7 @@ field; leave it out.
 - Date of scan: [YYYY-MM-DD]
 - Window: [from] to [to]
 - Sources covered: [journals / working-paper sites / citation index / conferences]
-- Search terms: [public terms used]
+- Search terms: [public terms used] or, for cited-by watch, Tracked paper: [citation, DOI]
 - Papers screened: [count]   Relevant: [count]
 - Overall signal: RELAX / RESEARCH / FOLLOW-UP
 - Coverage limits: [what could not be reached or read]
