@@ -1,11 +1,10 @@
 # Watchlist
 
-Clusters follow the priority in
-`../../acct-common/references/research-scope.md`. Search terms were seeded
-from the exemplar cards and the scope on 30 December 2026. Edit freely.
-
-**Exclusion: banks.** Drop banking topics, bank-specific regulation and
-bank samples from every scan. Brokerages and analysts remain in scope.
+The published default: clusters and public search terms seeded from the
+exemplar cards on 30 December 2026. Your own list belongs in
+`../../profile/watchlist.local.md`, which is git-ignored; the monitor reads
+it when present and lets it govern. Exclusions follow the scope and the
+field profile.
 
 ## Clusters and search terms
 
@@ -64,8 +63,7 @@ Empty. Do not add authors on the monitor's own initiative.
 
 ## Ideas under watch
 
-One line per idea, in public topic terms only (construct, outcome, setting),
-with the date it was added. Used by `novelty-check`. Never store an
-unpublished design here.
-
-- (none yet)
+Always empty in this published file. Keep ideas under watch in
+`../../profile/watchlist.local.md`: one line per idea, in public topic terms
+only (construct, outcome, setting), with the date added. Used by
+`novelty-check`. Never store an unpublished design, even there.

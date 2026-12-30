@@ -18,7 +18,7 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
 | K8 | The question has an obvious answer that nobody would doubt. | Find who would be surprised: a margin, a subgroup or a magnitude that is genuinely uncertain. |
 | K9 | It extends paper X to setting Y with no second source of novelty. | Add a second idea source (see `../../acct-idea-optimizer/references/idea-sources.md`): new data, a borrowed theory, a rule change, or a conflicting finding that the extension resolves. |
 | K10 | It relies on association only, where the field's current standard expects more (see the identification note in `rubric.md`). | Find a shock, a within-unit reversal, or a pattern that rival explanations cannot produce. |
-| K11 | Out of scope: the idea is about banks or bank regulation, or needs a sample of banks (see `../../acct-common/references/research-scope.md`). Brokerages and analysts remain in scope. | None within scope. Report `out of scope` instead of a verdict, and name any ingredient that would transfer to non-financial firms. |
+| K11 | Out of scope: the idea falls under an exclusion listed in `../../acct-common/references/research-scope.md` or in the local field profile (`../../profile/field-profile.md`). With no exclusion listed, K11 passes. | None within scope. Report `out of scope` instead of a verdict, and name any ingredient that would transfer to an in-scope setting. |
 
 ## Notes on use
 
@@ -42,7 +42,7 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
   one level, and do not lower the identification score for it.
 - **K11 ends the review.** An out-of-scope idea gets no scores, no band and
   no verdict. Report: `out of scope (K11)`, the reason in one sentence, and
-  any ingredient that would transfer to non-financial firms.
+  any ingredient that would transfer to an in-scope setting.
 - **Supplied admissions.** When the statement itself says the relation is
   known ("as found for US firms"), K1 is judged from the statement and costs
   no confidence.

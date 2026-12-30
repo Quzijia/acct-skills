@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-Five skills for finding and judging accounting research ideas aimed at The
+Seven skills for finding and judging accounting research ideas aimed at The
 Accounting Review, Journal of Accounting Research and Journal of Accounting
 and Economics. They are plain Markdown, so they work with Claude, GPT, Gemini
 or any agent that can read files. Ask in English, 简体中文 or 繁體中文; the
@@ -16,8 +16,10 @@ answer comes back in the same language.
 | "Is this idea good enough for TAR?" · 这个选题能发TAR吗 · 這個選題能發TAR嗎 | `acct-idea-reviewer` | Kill tests, a six-part score, a verdict and the smallest repair |
 | "Has this been done?" · 有没有人做过 · 有沒有人做過 | `acct-literature-searcher` | The closest papers, what each shows, what remains new |
 | "What is new in my area this month?" · 最新研究 · 選題撞車檢查 | `acct-literature-monitor` | A dated report of new papers with overlap signals |
+| "Make a card for this paper" · 把这篇论文做成卡片 · 把這篇論文做成卡片 | `acct-paper-to-card` | One exemplar card for a paper you supply |
+| "Fit the skills to my field" · 按我的领域调整 · 按我的領域調整 | `acct-field-adapter` | A private field profile built from your papers |
 
-`acct-common` holds the shared rules and the research scope; the other four
+`acct-common` holds the shared rules and the default scope; the others
 load it themselves.
 
 ## Install (one command)
@@ -35,7 +37,8 @@ python tools/acct_skills.py install --agent claude
 | Any agent with a skills folder | `python tools/acct_skills.py install --target <that folder>` |
 | Gemini CLI and agents without skill folders | No install: open the repository folder; the agent reads `GEMINI.md` / `AGENTS.md` |
 
-The installer links the five skill folders plus `exemplars/` and `monitor/`
+The installer links the seven skill folders plus `exemplars/`, `monitor/` and
+the private `profile/`
 into the agent's skills folder, so the repository stays the single source.
 Add `--mode copy` if links are not possible. Start a new session afterwards.
 
@@ -57,12 +60,51 @@ installs need nothing more. Nothing updates automatically until you run
 `schedule --enable` (a Windows scheduled task; on macOS and Linux the
 command prints a cron line to add).
 
-## Research scope
+## Fit the skills to your field
 
-`acct-common/references/research-scope.md` fixes the area, method, data
-(CSMAR and listed WRDS databases), markets (China and the United States),
-exclusions, target journals and cluster priority. Edit that file to change
-what the skills work on. It holds no personal details.
+The published scope (`acct-common/references/research-scope.md`) is neutral:
+any accounting area, public data, TAR, JAR and JAE. To fit the skills to
+your field, give `acct-field-adapter` papers from your area (PDFs in
+`exemplars/inbox/`, or uploaded in a chat). It writes a card per paper and a
+field profile into `profile/`, which is git-ignored and never published.
+Every skill loads the profile after the default scope.
+
+- Fewer than 5 papers give cards only; 5 to 9 a provisional profile; 10 or
+  more (5 read in full) a full profile.
+- The profile changes scope, examples, clusters, journals and watch terms.
+  It never changes the evidence rules, kill tests, rubric, weights or bands.
+- `python tools/acct_skills.py profile status` shows it; `profile reset`
+  removes it and restores the defaults.
+
+## Paper access and optional connectors
+
+Publisher sites refuse automated requests, so the searcher and monitor work
+at the access level the session really has
+(`acct-common/references/paper-access.md`):
+
+| Level | The session has | What to expect |
+|---|---|---|
+| A | The conversation only | Work from what you paste or upload |
+| B | Web search and uploads (chat apps) | Discovery by search; full text from PDFs you upload |
+| C | Shell and network (command-line agents) | Index lookups, journal feeds, open copies read as files |
+| D | C plus connectors you enabled | Pages that need your own browser; data checks |
+
+Two connectors are documented in `docs/mcp-setup.md`: a browser you drive
+yourself, and a research-data connector for WRDS feasibility checks. Both
+are opt-in: nothing is installed or configured by this repository, you run
+each command yourself, and no key is committed.
+`python tools/acct_skills.py connectors` only prints their state.
+
+## Use in a web chat
+
+```text
+python tools/build_bundle.py
+```
+
+writes `dist/` (git-ignored): one Markdown file per skill, one
+`acct-all-skills.md`, and a zip per skill for apps that accept a skill
+folder. Upload a bundle, state your request, and upload the PDFs that
+matter. Expect level A or B there.
 
 ## Layout
 
@@ -72,10 +114,16 @@ acct-idea-optimizer/        idea generation and development
 acct-idea-reviewer/         idea assessment
 acct-literature-searcher/   closest-work search (one-off)
 acct-literature-monitor/    recurring watch of new work
+acct-paper-to-card/         one supplied paper into an exemplar card
+acct-field-adapter/         private field profile from your papers
 exemplars/                  21 paper cards, a synthesis, reading shortlists
-monitor/                    the monitor's memory and dated reports
+monitor/                    the monitor's memory and reports (local, not published)
+profile/                    your field profile and watchlist (local, not published)
 evaluation/                 test cases and reviewer results
-tools/acct_skills.py        install, update, status, schedule
+docs/mcp-setup.md           optional connectors: setup, checks, removal
+tools/acct_skills.py        install, update, status, schedule, connectors, profile
+tools/build_bundle.py       bundles for web chat apps (writes dist/)
+tools/check_repo.py         checks run before publishing
 acct-literature-searcher/scripts/open_version.py   find SSRN and other open versions of a paper
 AGENTS.md                   how any model uses the skills
 work/                       saved idea cards and reviews (never committed)
@@ -95,6 +143,10 @@ work/                       saved idea cards and reviews (never committed)
   (SSRN record, NBER, repositories, author pages). Papers with no
   open version are read as abstracts only and listed for you to open. Monitor scans read abstracts only unless a PDF is supplied.
 - **Scans run on request.** The monitor is not scheduled.
+- **New in 0.4.0 and lightly tested.** The field adapter has not been run on
+  papers from another area, the web-chat bundles have not been tried in a
+  chat app, and the connector commands come from documentation without a
+  live setup.
 - **Skill files are in English.** Requests and answers work in three
   languages; the instructions the model reads are English only.
 - **Tested with Claude only.** Other models should work because the skills

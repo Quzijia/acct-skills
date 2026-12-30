@@ -14,6 +14,10 @@ field; leave it out.
 - Papers screened: [count]   Relevant: [count]
 - Overall signal: RELAX / RESEARCH / FOLLOW-UP
 - Coverage limits: [what could not be reached or read]
+- Access level: [A / B / C / D], [tools actually used]
+- Connectors used: [none / names]
+- Not reachable this session: [sources]
+- Papers read from: [open copy / owner's copy / library / abstract only], per paper
 ```
 
 ## Summary

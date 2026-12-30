@@ -5,7 +5,7 @@ Publisher sites refuse automated access, so a published article is matched
 to its open versions through public indexes:
 
   python scripts/open_version.py --doi 10.1111/1475-679x.70044
-  python scripts/open_version.py --title "Generative AI for Analysts"
+  python scripts/open_version.py --title "Beyond Old Boys' Clubs"
 
 Sources: OpenAlex (all known locations of a work, with version and open
 status) and Crossref (SSRN records, DOI prefix 10.2139, matched on title).

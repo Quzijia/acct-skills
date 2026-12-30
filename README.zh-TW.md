@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文**
 
-五個技能，用來尋找和評判面向 The Accounting Review、Journal of Accounting
+七個技能，用來尋找和評判面向 The Accounting Review、Journal of Accounting
 Research、Journal of Accounting and Economics 的會計研究選題。技能是純
 Markdown 檔案，Claude、GPT、Gemini 或任何能讀取檔案的智慧代理都可以使用。可以用
 English、简体中文或繁體中文提問，回答會使用相同的語言。
@@ -15,6 +15,8 @@ English、简体中文或繁體中文提問，回答會使用相同的語言。
 | 「這個選題能發TAR嗎」 · 這個想法可行嗎 | `acct-idea-reviewer` | 淘汰測試、六維評分、結論，以及最小的修改建議 |
 | 「有沒有人做過」 · 文獻檢索 | `acct-literature-searcher` | 最接近的論文、各自已經證明了什麼、還剩什麼是新的 |
 | 「我這個領域最近有什麼新論文」 · 選題撞車檢查 | `acct-literature-monitor` | 附日期的新論文報告和重疊訊號 |
+| 「把這篇論文做成卡片」 | `acct-paper-to-card` | 為你提供的一篇論文產生一張範例卡片 |
+| 「按我的領域調整」 | `acct-field-adapter` | 根據你的論文建立的私有領域畫像 |
 
 `acct-common` 存放共用規則和研究範圍，其餘四個技能會自行載入它。
 
@@ -33,7 +35,7 @@ python tools/acct_skills.py install --agent claude
 | 其他有 skills 目錄的代理 | `python tools/acct_skills.py install --target <該目錄>` |
 | Gemini CLI 及沒有 skills 目錄的代理 | 無需安裝：在儲存庫目錄中開啟，代理會讀取 `GEMINI.md` / `AGENTS.md` |
 
-安裝程式把五個技能目錄以及 `exemplars/`、`monitor/` 連結到代理的 skills
+安裝程式把七個技能目錄以及 `exemplars/`、`monitor/` 和私有的 `profile/` 連結到代理的 skills
 目錄，儲存庫始終是唯一來源。無法建立連結時加上 `--mode copy`。安裝後請開啟新的工作階段。
 
 已測試：Windows 上的連結安裝和複製安裝。Claude 與 Codex 的目錄位置採用這兩個
@@ -52,11 +54,42 @@ python tools/acct_skills.py status
 在執行 `schedule --enable` 之前不會自動更新（Windows 上建立排程工作；macOS 和
 Linux 上會印出一行 cron 設定供你加入）。
 
-## 研究範圍
+## 按你的領域調整
 
-`acct-common/references/research-scope.md` 規定了領域、方法、資料（CSMAR 和列出的
-WRDS 資料庫）、市場（中國和美國）、排除項、目標期刊和主題優先順序。要改變技能的工作
-範圍，編輯這個檔案即可。其中不含任何個人資訊。
+儲存庫中發布的範圍（`acct-common/references/research-scope.md`）是中性的：任何會計領域、
+公開資料、TAR/JAR/JAE。要讓技能適配你的領域，把你領域的論文交給 `acct-field-adapter`
+（PDF 放在 `exemplars/inbox/`，或在聊天中上傳）。它為每篇論文寫一張卡片，並在 `profile/`
+中產生領域畫像；該目錄被 git 忽略，不會發布。每個技能在預設範圍之後載入這份畫像。
+
+- 少於 5 篇只產生卡片；5 到 9 篇產生「暫定」畫像；10 篇以上（其中 5 篇通讀）產生完整畫像。
+- 畫像可以改變範圍、例子、主題群、期刊和追蹤詞，不會改變證據規則、淘汰測試、評分維度、
+  權重和區間。
+- `python tools/acct_skills.py profile status` 檢視；`profile reset` 刪除並恢復預設。
+
+## 論文取得與可選連接器
+
+出版商網站拒絕自動存取，因此檢索和追蹤技能按工作階段實際具備的取得級別運作
+（`acct-common/references/paper-access.md`）：
+
+| 級別 | 工作階段具備 | 可以期待 |
+|---|---|---|
+| A | 只有對話 | 依據你貼上或上傳的內容 |
+| B | 網頁搜尋和上傳（聊天應用） | 透過搜尋發現論文；全文來自你上傳的 PDF |
+| C | 命令列和網路（命令列代理） | 索引查詢、期刊訂閱源、把開放版本當作檔案閱讀 |
+| D | C 加上你啟用的連接器 | 需要你自己瀏覽器的頁面；資料核對 |
+
+`docs/mcp-setup.md` 記錄了兩個連接器：由你自己操作的瀏覽器，以及用於 WRDS 可行性核對的
+研究資料連接器。兩者都需要你主動啟用：本儲存庫不安裝、不設定任何東西，每條指令由你自己
+執行，金鑰不會提交。`python tools/acct_skills.py connectors` 只印出它們的狀態。
+
+## 在網頁聊天中使用
+
+```text
+python tools/build_bundle.py
+```
+
+會產生 `dist/`（被 git 忽略）：每個技能一個 Markdown 檔案、一個 `acct-all-skills.md`，
+以及每個技能一個 zip。上傳檔案，說明需求，再上傳關鍵論文的 PDF。那裡的取得級別是 A 或 B。
 
 ## 目錄結構
 
@@ -66,10 +99,16 @@ acct-idea-optimizer/        選題產生與完善
 acct-idea-reviewer/         選題評審
 acct-literature-searcher/   最接近文獻檢索（一次性）
 acct-literature-monitor/    新文獻持續追蹤
+acct-paper-to-card/         把一篇論文做成範例卡片
+acct-field-adapter/         根據你的論文建立私有領域畫像
 exemplars/                  21 張論文卡片、綜合分析、閱讀清單
-monitor/                    追蹤技能的紀錄與附日期的報告
+monitor/                    追蹤技能的紀錄與報告（僅本機，不發布）
+profile/                    你的領域畫像和追蹤清單（僅本機，不發布）
 evaluation/                 測試案例與評審結果
-tools/acct_skills.py        安裝、更新、狀態、排程
+docs/mcp-setup.md           可選連接器：設定、檢查、移除
+tools/acct_skills.py        安裝、更新、狀態、排程、連接器、畫像
+tools/build_bundle.py       產生網頁聊天用的打包檔（寫入 dist/）
+tools/check_repo.py         發布前的檢查
 AGENTS.md                   任何模型如何使用這些技能
 work/                       儲存的選題卡片與評審（不會提交）
 ```
@@ -82,6 +121,7 @@ work/                       儲存的選題卡片與評審（不會提交）
   0.3.0 版規則修訂只在為它編寫的 15 個迴歸案例上測試過。見 `evaluation/results.md`。
 - **出版商網站拒絕自動存取。** 檢索使用 Crossref 和 OpenAlex，再為每篇接近的論文比對開放版本（SSRN 紀錄、NBER、機構典藏、作者網頁）；沒有開放版本的論文只讀摘要並列出供你自行開啟；在聲稱
   重疊之前仍須閱讀論文。除非提供 PDF，追蹤掃描只讀摘要。
+- **0.4.0 的新功能測試很少。** 領域適配尚未在其他領域的論文上執行，網頁聊天打包檔尚未在聊天應用中試用，連接器指令來自文件、未實際設定。
 - **掃描按需執行。** 文獻追蹤沒有排程。
 - **技能檔案為英文。** 提問和回答支援三種語言，模型讀取的指令只有英文版。
 - **僅在 Claude 上測試過。** 技能是純文字指令，其他模型應當可用，但尚未比較效果。

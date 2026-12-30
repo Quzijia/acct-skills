@@ -1,5 +1,9 @@
 # Sources
 
+Platform access levels, the sources that need something from the owner, the
+Chinese-language pass and the limits that hold everywhere are in
+`../../acct-common/references/paper-access.md`. Run its access check first.
+
 Web addresses and page layouts change. Find each source's current page by
 search at the start of a scan instead of trusting a stored link, and record
 the address used in the report.
@@ -21,6 +25,20 @@ ordinary automated request; open it in a browser instead.
 
 The early-view addresses for the blocked sites follow each publisher's
 standard pattern and could not be opened to confirm; check them in a browser.
+
+**Journal feeds (opened 2026-12-30).** Each lists the newest articles with
+titles, links and dates, and answers an ordinary request:
+
+- JAE: `https://rss.sciencedirect.com/publication/science/01654101`
+- JAR: `https://onlinelibrary.wiley.com/feed/1475679x/most-recent`
+- CAR: `https://onlinelibrary.wiley.com/feed/19113846/most-recent`
+- RAST: `https://link.springer.com/search.rss?facet-journal-id=11142&query=`
+- Management Science: `https://pubsonline.informs.org/action/showFeed?type=etoc&feed=rss&jc=mnsc`
+- TAR: no feed address found; use Crossref.
+
+A feed shows only the latest items, so for a window longer than a few weeks
+use Crossref as well. The owner's journal email alerts, forwarded or pasted,
+are the most reliable "what is new" source.
 
 **Working route that does not need the publisher sites:** Crossref lists new
 and early-view articles for each journal with DOIs, and often abstracts:

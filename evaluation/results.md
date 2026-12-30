@@ -227,7 +227,7 @@ All tests used one model family.
 
 ## Proposal revision and regression run (2026-12-30, version 0.3.0)
 
-The rules were revised following `../ACCT-Skills-Idea-Improvement-Proposal.md`
+The rules were revised in the 0.3.0 idea-improvement revision
 (revision log in `../acct-idea-reviewer/references/calibration.md`). Weights
 and bands were not changed.
 
@@ -299,6 +299,49 @@ re-tested):
 Left open: the confidence rule gives a point when "the design rests on no
 rule or event", so confidence can fall after a weak association design is
 repaired with an unverified rule.
+
+## Access levels, field adapter and connectors (2026-12-30, version 0.4.0)
+
+**Same search at two access levels.** Two fresh agents ran the searcher on
+one public question (whether analysts' use of generative AI changes forecast
+accuracy), one limited to a chat app's search and fetch tools (level B, 8
+searches and 8 fetches), one to a shell with curl and Python (level C, 22
+requests). Both produced the same structure: verdict, closest-work table
+with reading depth, papers that hurt, what remains new, and the coverage
+block with the four access lines.
+
+| | Level B | Level C |
+|---|---|---|
+| Discovery route | Built-in web search, one OpenAlex keyword search | Crossref journal and SSRN queries, OpenAlex citations |
+| Read beyond the abstract | 1 paper, as a fetch-tool extract (about half the page) | 1 paper, as an HTML open copy |
+| Abstract only | 5 papers | 7 papers |
+| Coverage label | `partly searched` (stopped by the tool limit) | `partly searched` (stopping rule not met) |
+| Verdict | Partly answered | Answered, with opposite-sign papers unread |
+
+The two runs found the same closest paper and the same published JAR paper,
+labelled what they could not read, and named the next source for each
+unread paper. The verdict words differ because the level-B run saw only
+half of the closest paper. Neither run read a publisher or SSRN page. The
+level-C run could not read PDFs (no PDF library installed).
+
+**Field adapter on the 21 exemplar cards**, without the owner's scope: the
+proposed profile recovered the same six topic clusters and the archival
+method. It did not recover the priority order among clusters, the China
+emphasis (2 of 21 cards) or the exclusion of banks, none of which the cards
+show. It came out provisional because no card records a full read. The
+adapter now asks the owner to confirm priority and exclusions.
+
+Not run: the adapter on papers from another area (none were supplied), and
+the check that reviewer scores are unchanged with a profile present. The
+profile cannot alter scores by rule, but that was not measured.
+
+**Connectors:** `docs/mcp-setup.md` was written from documentation read on
+2026-12-30. No connector was installed, configured or run.
+
+Instruction problems from the three runs were fixed afterwards (reading
+depth for fetch-tool text, level-B priorities, PDF reading at level C, the
+Crossref call, profile thresholds and inference rules). Those fixes are not
+re-tested.
 
 ## Overall
 

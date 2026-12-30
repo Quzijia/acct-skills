@@ -35,7 +35,9 @@ is no quota.
 
 ## Overlap levels
 
-Use one word in the verdict paragraph:
+Use the level of the closest paper **read** in the verdict paragraph. When
+abstract-only papers point further, add "probably answered by {paper}";
+when close papers' results conflict, say so instead of choosing.
 
 - **Answered:** a paper asks the same question in a comparable setting with
   a credible design. The idea needs a new question, setting or mechanism.
@@ -50,17 +52,25 @@ Use one word in the verdict paragraph:
 ## Coverage block
 
 ```text
+Access level: A / B / C / D, with the tools actually used
+Connectors used: none / names
+Not reachable this session: (sources)
+Papers read from: open copy / fetch-tool extract / owner's copy / library / abstract only, per paper
 Coverage: searched / partly searched / supplied-only / unsearched
 Date of search:
 Sources searched: (journals, SSRN, conference programmes, forward citations)
 Sources not searched, and why:
 Queries used:
+Matched to an open version: (which papers, where; which not)
 Unread leads: (title, outlet, why not read)
+Screened out at abstract level: (paper, and the reason in a few words)
 Unresolved overlap: (a named paper that might answer the question and was
   not read in the relevant part; "none" if none) and the next source to read
 ```
 
-"Unresolved overlap" is defined in
+The four access lines are defined in
+`../../acct-common/references/paper-access.md`, section 6; keep the two in
+step. "Unresolved overlap" is defined in
 `../../acct-common/references/evidence-and-privacy.md`. It is carried into
 the idea card and the review report unchanged.
 

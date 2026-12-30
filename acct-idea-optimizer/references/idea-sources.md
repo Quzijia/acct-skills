@@ -13,7 +13,7 @@ prompts, never as novel ideas.
 
 ## Source names and the card numbering
 
-The cards label sources with the numbers of the original build brief. This
+The cards label sources with an earlier numbering. This
 file uses names, ordered differently. Use this table to translate:
 
 | Name used here | Number in the cards | Count in exemplar set |
@@ -318,9 +318,11 @@ since some of these papers were published.
 
 ## Clusters
 
-The cluster priority comes from `../../acct-common/references/research-scope.md`.
-Start every scan from clusters 1 to 3; use 4 to 6 as sources of designs and
-second idea sources, or when asked.
+These are the clusters of the exemplar set. The priority among them comes
+from the field profile (`../../profile/field-profile.md`) when one exists,
+or from the request. With neither, start from the clusters the request is
+closest to and say which were used. Use the others as sources of designs
+and second idea sources.
 
 | Cluster | Cards |
 |---|---|
@@ -352,13 +354,13 @@ but none may be called worth pursuing before it has passed
 
 1. **Read the research scope.** Area, method, data, markets, exclusions,
    cluster priority, working assumptions.
-2. **Scan the sources.** For clusters 1 to 3, run the questions of each
+2. **Scan the sources.** For the priority clusters (profile or request), run the questions of each
    source, starting with S1. Use the cluster's cards as the starting point.
    Write each raw candidate in one line: question, then the two sources
    (question source + means source).
 3. **Produce at least six raw candidates across at least three different
-   sources** (counting the question source). Drop any that are out of scope (banks, or a
-   sample of banks) or that propose an experimental or analytical design.
+   sources** (counting the question source). Drop any that fall under an exclusion in the
+   scope or the field profile, or that use a method the scope rules out.
    Flag any that rest on data of unknown availability.
 4. **Group candidates.** Compare the prior belief, the accounting
    mechanism, the source of variation and the decisive observation. Merge

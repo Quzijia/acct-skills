@@ -1,0 +1,58 @@
+# Changelog
+
+Built from the git history. Newest first. Versions are those in `VERSION`.
+
+## 0.4.0 (2026-12-30)
+
+- Paper access by platform: access levels A to D, sources by level, journal feeds, a dated test log (`acct-common/references/paper-access.md`).
+- Two optional connectors documented, opt-in only (`docs/mcp-setup.md`, `mcp.example.json`); `tools/acct_skills.py connectors` prints their state and installs nothing.
+- New skill `acct-paper-to-card`: one supplied paper into an exemplar card.
+- New skill `acct-field-adapter`: a private field profile in git-ignored `profile/` that overlays the default scope. The published scope is now neutral.
+- `tools/build_bundle.py`: single-file and zip bundles for web chat apps.
+- Monitor reports, the seen-papers ledger and the working watchlist are no longer published.
+- `tools/check_repo.py` and a workflow that runs it; past build notes removed from the repository.
+
+
+## 0.3.2 (2026-12-30)
+
+- JAE lens: add submission, data and code points from the supplied guide summary (0.3.2)
+
+## 0.3.1 (2026-12-30)
+
+- Restore arXiv as a secondary reading route; fill the JAE lens (0.3.1)
+
+## 0.3.0 (2026-12-30)
+
+- Revise idea generation and review per the improvement proposal (0.3.0)
+
+## 0.2.3 (2026-12-30)
+
+- Remove arXiv from the accounting skills' sources
+
+## 0.2.2 (2026-12-30)
+
+- searcher, monitor: match blocked papers to open versions (SSRN, arXiv, NBER)
+
+## 0.2.1 (2026-12-30)
+
+- Fix gaps found by end-to-end tests of all four working skills
+- README: thank CCFA-Skills as the reference for this skill family
+
+## 0.2.0 and earlier (2026-12-29 to 2026-12-30)
+
+- Any-model use, one-command install and update, three-language READMEs
+- monitor: verified sources and first 30-day scan for clusters 1 to 3
+- Apply fixed research scope; remove personal-detail prompts
+- Add acct-literature-monitor as fifth skill
+- acct-idea-reviewer: fix K4 conflict and gaps found in run 2; record run 2
+- evaluation: 16 cases (7 strong, 2 tier, 7 synthetic weak) and run 1 results
+- acct-idea-reviewer: fix ambiguities found in blind evaluation run 1
+- Add 21st exemplar card (He-Tian-Yang-Zuo 2020) and labor reading shortlist
+- README: what the four skills do, install, example prompts, known limits
+- acct-idea-optimizer: idea sources, mechanism, identification, cards, rescue
+- acct-idea-reviewer: rubric, kill tests, calibration, lenses, report
+- exemplars: record publication checks; dated note on Du-Zhang card
+- acct-literature-searcher: closest-work search workflow, sources and table
+- acct-common: shared evidence, privacy, review standards, journal lenses
+- Add exemplar bank: 20 paper cards, synthesis and next-steps brief
+- Scaffold acct-skills v0.1: four accounting research skills (skeleton)

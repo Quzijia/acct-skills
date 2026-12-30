@@ -3,6 +3,11 @@
 Twenty-one papers chosen by the repository owner, each summarized on one card in
 `cards/`. `Exemplar-Synthesis.md` describes the patterns across them.
 
+**Notice.** The cards are the maintainers' summaries and opinions of other
+authors' papers, some of them unpublished working papers. They are not the
+authors' words and may contain errors. An author who wants a card corrected
+or removed can open an issue on the repository, and it will be done.
+
 Each card states its reading coverage. Sections headed "Reader's assessment"
 and "Reusable for accounting ideas" are opinion and are not literature-checked.
 
@@ -39,7 +44,7 @@ are leads, not cards, and are not used to calibrate the reviewer.
 
 ## Verification log
 
-Checks from section 4 of `ACCT-Skills-Next-Steps.md`, run 2026-12-30. The main
+Publication checks run 2026-12-30. The main
 evidence is Crossref metadata deposited by publishers; publisher pages were
 not opened. The cards themselves are unchanged.
 

@@ -12,8 +12,10 @@ reported even when unwelcome.
 
 ## Before searching
 
-1. Read `../acct-common/SKILL.md` and
-   `../acct-common/references/evidence-and-privacy.md`.
+1. Read `../acct-common/SKILL.md` (and the scope it names),
+   `../acct-common/references/evidence-and-privacy.md` and
+   `../acct-common/references/paper-access.md`; load
+   `../profile/field-profile.md` if it exists (search clusters, journals).
 2. Take the idea from the conversation or an idea card. Extract its public
    parts: the construct, the outcome, the setting or rule (by its public
    name), the data source and the design.
@@ -22,6 +24,10 @@ reported even when unwelcome.
 
 ## Workflow
 
+0. **Access.** Run the access check in
+   `../acct-common/references/paper-access.md` and state the access level
+   (A to D) in the coverage block. The steps below hold at every level;
+   only the route and the labels change.
 1. **Search** the sources in `references/search-sources.md`, closest first:
    the three journals' published and forthcoming lists, SSRN, recent
    conference programmes, then forward citations of the closest known paper.
@@ -34,8 +40,10 @@ reported even when unwelcome.
 3. **Read** the research question, setting, design and main result of each
    kept candidate. When the publisher or SSRN page refuses access, first
    match the paper to an open version (SSRN record, NBER, repository,
-   author page) as in `references/search-sources.md` section 2a; run
-   `python scripts/open_version.py --doi {DOI}` or `--title "{title}"`.
+   author page) as in `references/search-sources.md` section 2a. With a
+   shell, `python scripts/open_version.py --doi {DOI}` does the lookups;
+   without one, open the same addresses with the page-fetch tool or hand
+   them to the owner.
    If only the abstract can be reached, keep the paper in
    the table marked `abstract only` with provisional overlap; a title alone
    stays an unread lead.
@@ -73,4 +81,5 @@ watchlist (in public terms) when the owner wants it watched.
 ## References
 
 - `references/search-sources.md`: where to search and what each source can establish.
+- `../acct-common/references/paper-access.md`: access levels, sources by level, optional connectors.
 - `references/closest-work-table.md`: the table, how to fill it, and the coverage block.

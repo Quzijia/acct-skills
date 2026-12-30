@@ -40,9 +40,9 @@ Six dimensions, each scored with a whole number from 1 to 5. Weights sum to
     K8, but caps the effect at one score level below what the statement
     alone would earn, and lowers confidence. It cannot trigger the override.
   - *No knowledge* lowers confidence only.
-- **Data availability.** Per the research scope, an idea that needs only
-  CSMAR, the listed WRDS databases (Compustat, CRSP, I/B/E/S, Audit
-  Analytics) or public sources anyone can download (EDGAR, regulators' and
+- **Data availability.** An idea that needs only the databases the scope
+  or the field profile lists as available to the researcher, or public
+  sources anyone can download (EDGAR, regulators' and
   exchanges' sites, patent offices, OECD statistics) can score 4 or 5 on
   data and measurement. An idea whose key variable depends on a proprietary,
   vendor-licensed or hand-collected source of unknown availability is capped

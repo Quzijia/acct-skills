@@ -8,6 +8,8 @@
     python tools/acct_skills.py status
     python tools/acct_skills.py schedule --enable     (weekly auto-update)
     python tools/acct_skills.py schedule --disable
+    python tools/acct_skills.py connectors            (prints only; installs nothing)
+    python tools/acct_skills.py profile status|reset  (the private field profile)
 
 Standard library only. Works on Windows, macOS and Linux.
 """
@@ -26,9 +28,18 @@ SKILLS = [
     "acct-idea-reviewer",
     "acct-literature-searcher",
     "acct-literature-monitor",
+    "acct-paper-to-card",
+    "acct-field-adapter",
 ]
 # Folders the skills read through relative paths. monitor/ is also written to.
-SHARED = ["exemplars", "monitor"]
+# profile/ is private (git-ignored) and is created on install if missing.
+SHARED = ["exemplars", "monitor", "profile"]
+PROFILE = REPO / "profile"
+# Optional connectors documented in docs/mcp-setup.md: name fragments to look for.
+CONNECTORS = {
+    "browser the owner drives": ["playwright", "chrome-devtools", "claude-in-chrome"],
+    "research-data connector for WRDS": ["wrds"],
+}
 RECEIPT = REPO / ".acct-install.json"
 TASK_NAME = "ACCT Skills Update"
 
@@ -85,6 +96,7 @@ def copy(src, dst):
 
 def place(target, mode, names, replace_existing):
     target.mkdir(parents=True, exist_ok=True)
+    PROFILE.mkdir(exist_ok=True)
     for name in names:
         src, dst = REPO / name, target / name
         if not src.is_dir():
@@ -132,6 +144,7 @@ def cmd_update(args):
         if inst["mode"] == "copy":
             # Refresh skills and exemplars; leave monitor/ alone so its memory survives.
             print("Refreshing copies in %s" % target)
+            # monitor/ and profile/ are left alone so local memory and the profile survive.
             place(target, "copy", SKILLS + ["exemplars"], True)
         else:
             print("Linked install at %s is already up to date." % target)
@@ -168,6 +181,70 @@ def cmd_schedule(args):
           "(remove it to disable):\n%s" % line)
 
 
+def configured_servers():
+    """Names of MCP servers found in the usual config files. Reads names only."""
+    found = {}
+    for label, path in (("project .mcp.json", REPO / ".mcp.json"),
+                        ("Claude Code user config", Path.home() / ".claude.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        names = set(data.get("mcpServers", {}))
+        for proj in data.get("projects", {}).values():
+            if isinstance(proj, dict):
+                names |= set(proj.get("mcpServers", {}))
+        found[label] = sorted(names)
+    codex = Path.home() / ".codex" / "config.toml"
+    if codex.exists():
+        import re
+        text = codex.read_text(encoding="utf-8", errors="replace")
+        found["Codex config.toml"] = sorted(set(re.findall(r"^\[mcp_servers\.([^\].]+)", text, re.M)))
+    return found
+
+
+def cmd_connectors(args):
+    print("Optional connectors. Nothing is installed or changed by this command.")
+    print("Setup, checks and removal: docs/mcp-setup.md")
+    print()
+    found = configured_servers()
+    for what, keys in CONNECTORS.items():
+        hits = ["%s (%s)" % (n, where) for where, names in found.items()
+                for n in names if any(k in n.lower() for k in keys)]
+        print("- %s: %s" % (what, "appears configured: " + ", ".join(hits) if hits
+                            else "not configured"))
+    print()
+    print("To add one, run the command for it in docs/mcp-setup.md yourself, "
+          "and keep its tools on 'ask each time'.")
+
+
+def cmd_profile(args):
+    files = sorted(p for p in PROFILE.rglob("*") if p.is_file()) if PROFILE.is_dir() else []
+    if args.action == "status":
+        main_file = PROFILE / "field-profile.md"
+        print("Profile folder: %s" % PROFILE)
+        print("Field profile:  %s" % ("present" if main_file.exists() else "none (skills use the default scope)"))
+        if main_file.exists():
+            for line in main_file.read_text(encoding="utf-8").splitlines():
+                if line.startswith("Status:"):
+                    print("  " + line)
+        print("Cards: %d   Local watchlist: %s" % (
+            len(list((PROFILE / "cards").glob("*.md"))) if (PROFILE / "cards").is_dir() else 0,
+            "present" if (PROFILE / "watchlist.local.md").exists() else "none"))
+        return
+    if not files:
+        print("No profile to remove.")
+        return
+    print("This deletes %d file(s) under %s. The skills return to the default scope." % (len(files), PROFILE))
+    if not args.yes and input("Type 'reset' to confirm: ").strip() != "reset":
+        raise SystemExit("Nothing was removed.")
+    for p in files:
+        p.unlink()
+    for d in sorted((p for p in PROFILE.rglob("*") if p.is_dir()), reverse=True):
+        d.rmdir()
+    print("Profile removed.")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -184,6 +261,12 @@ def main():
     g.add_argument("--enable", action="store_true")
     g.add_argument("--disable", action="store_true")
     s.set_defaults(func=cmd_schedule)
+    sub.add_parser("connectors", help="show optional connectors and whether they look configured; "
+                   "installs nothing").set_defaults(func=cmd_connectors)
+    pr = sub.add_parser("profile", help="show or remove the private field profile")
+    pr.add_argument("action", choices=["status", "reset"])
+    pr.add_argument("--yes", action="store_true", help="skip the confirmation prompt for reset")
+    pr.set_defaults(func=cmd_profile)
     args = p.parse_args()
     args.func(args)
 

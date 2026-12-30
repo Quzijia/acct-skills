@@ -1,5 +1,12 @@
 # Search Sources
 
+How to reach these sources on each platform (chat app, command line, with
+or without connectors), the journal feeds, the sources that need a key or
+an address from the owner, the Chinese-language pass and the limits that
+hold everywhere are in `../../acct-common/references/paper-access.md`. Run
+its access check first. This file keeps what is specific to a one-off
+search.
+
 Where to search, what each source can establish, and how to build queries.
 URLs and identifiers marked "verify" were not checked when this file was
 written; confirm them on first use and correct this file.
@@ -16,10 +23,16 @@ written; confirm them on first use and correct this file.
 articles with DOIs:
 
 ```text
-https://api.crossref.org/journals/{ISSN}/works?query={public terms}&rows=20&sort=published&order=desc
+https://api.crossref.org/journals/{ISSN}/works?query.bibliographic={public terms}&filter=from-created-date:{YYYY-MM-DD}&rows=20
 ```
 
-ISSNs to try (verify): TAR 0001-4826, JAR 0021-8456, JAE 0165-4101. Crossref
+Results come in relevance order; sorting by date discards relevance.
+Publishers also deposit back-file records, so a recent "created" date does
+not prove a new article: check the publication year. Many SSRN records
+carry no abstract in Crossref or OpenAlex; such a paper stays a title-only
+lead unless another copy is found.
+
+ISSNs: TAR 0001-4826, JAR 0021-8456, JAE 0165-4101. Crossref
 gives identity and dates, not content; read the paper before claiming overlap.
 Its keyword match is loose, so expect many irrelevant hits, and some
 publishers (Elsevier) deposit no abstract.
@@ -93,11 +106,7 @@ Rules:
   reported.
 - An "open" flag in OpenAlex on a publisher or SSRN link does not mean the
   page will answer an automated request. If it refuses, move to the next
-  location. Do not use stealth fetchers, proxies or shadow libraries to get
-  around a refusal.
-- Unpaywall needs an email address in each request and Semantic Scholar and
-  CORE rate-limit requests without a key (both returned HTTP 429 on
-  2026-12-30). Do not send the owner's email to any of them.
+  location. The limits in `paper-access.md` section 5 apply.
 - Record in the coverage block which papers were matched to an open
   version and which were not.
 

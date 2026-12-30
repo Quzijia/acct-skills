@@ -13,7 +13,8 @@ ends with one cheap check that could change the decision.
 ## Before starting
 
 1. Read `../acct-common/SKILL.md` and
-   `../acct-common/references/research-scope.md`. Apply it without asking.
+   `../acct-common/references/research-scope.md`, then
+   `../profile/field-profile.md` if it exists. Apply them without asking.
 2. Read `../exemplars/Exemplar-Synthesis.md`. Open individual cards in
    `../exemplars/cards/` when a step points to them.
 
@@ -31,7 +32,7 @@ ends with one cheap check that could change the decision.
 ## Workflow
 
 1. **Sources.** Generate candidates with `references/idea-sources.md`,
-   starting from clusters 1 to 3 of the scope's cluster priority, or from
+   starting from the priority clusters of the field profile, or from
    the clusters the request names. At least six raw candidates
    across at least three sources when there is no direction.
 2. **Two-source rule.** Each candidate names a question source (whose

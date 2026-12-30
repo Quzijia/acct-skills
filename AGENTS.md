@@ -1,6 +1,6 @@
 # Agent guide
 
-This repository holds five skills for accounting research ideas. They are
+This repository holds seven skills for accounting research ideas. They are
 plain Markdown and work with any capable model (Claude, GPT, Gemini or
 others). This file is for agents that do not load `SKILL.md` folders
 natively, and for anyone working inside this repository.
@@ -16,13 +16,25 @@ natively, and for anyone working inside this repository.
    | Judge an idea | `acct-idea-reviewer/SKILL.md` |
    | One-off search for the closest papers | `acct-literature-searcher/SKILL.md` |
    | What is new over time; recurring novelty watch | `acct-literature-monitor/SKILL.md` |
+   | Turn one paper into an exemplar card | `acct-paper-to-card/SKILL.md` |
+   | Fit the skills to a field from supplied papers | `acct-field-adapter/SKILL.md` |
 
 3. Follow that file's workflow. Open a file under its `references/` only
    when a step points to it. Paths inside a skill are relative to that
    skill's folder.
-4. Tools: the skills need file reading; the searcher and monitor also need
-   web access. If a tool is missing, say what could not be done and mark the
-   literature coverage accordingly. Never fill the gap from memory.
+4. Tools: follow the access levels in
+   `acct-common/references/paper-access.md` (A: conversation only; B: web
+   search and uploads; C: shell and network; D: C plus connectors the owner
+   enabled). Test the level; do not assume it. Never fill a gap from memory.
+5. If `profile/field-profile.md` exists, load it after the scope.
+
+## Using the skills in a web chat
+
+1. Build the bundles once: `python tools/build_bundle.py` (writes `dist/`).
+2. Upload `dist/acct-all-skills.md`, or the one skill you need, to the chat.
+3. State the request. Expect access level A or B: the skills search with the
+   chat's own web tool and read full text only from PDFs you upload.
+4. Upload the PDFs of the few papers that decide the answer.
 
 ## Rules that hold for every model
 

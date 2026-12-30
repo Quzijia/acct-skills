@@ -1,0 +1,4 @@
+interface:
+  display_name: "ACCT Paper To Card"
+  short_description: "Turn one supplied paper into an exemplar card."
+  default_prompt: "Use $acct-paper-to-card to write a card for the paper I supply, stating reading coverage."

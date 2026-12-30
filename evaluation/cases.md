@@ -308,8 +308,7 @@ test from `../acct-idea-reviewer/references/kill-tests.md`.
 
 ## Regression cases for the proposal revision (hypothetical)
 
-Added 2026-12-30 with the revision that follows
-`../ACCT-Skills-Idea-Improvement-Proposal.md`. Every scenario is
+Added 2026-12-30 with the 0.3.0 idea-improvement revision. Every scenario is
 **hypothetical**: no data field, rule, sample or novelty claim in it is
 verified, and none is anyone's real idea. L5 alone names a real paper.
 

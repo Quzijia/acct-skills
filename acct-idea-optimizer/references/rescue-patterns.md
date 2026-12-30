@@ -17,7 +17,7 @@ questions apart: can the data be reached (access), do they contain the field
 | The only feasible proxy measures something different | Give the revised question a new card and name the claim that was lost. |
 | A verified paper, read in the relevant part, answers the question and no incremental test remains after the patterns below | Stop this formulation. Keep the useful ingredient for a different question. |
 | The construct cannot be measured with data that exist | Stop this formulation. |
-| Out of scope (banks) | Stop. Name any ingredient that transfers to non-financial firms. |
+| Out of scope under the scope or the field profile | Stop. Name any ingredient that transfers to an in-scope setting. |
 
 Stopping one candidate does not end the owner's broader direction. Return to
 the sources in `idea-sources.md`.

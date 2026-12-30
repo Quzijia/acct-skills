@@ -14,7 +14,9 @@ identification strategy and obtainable data is not yet a full idea.
 ## Before reviewing
 
 1. Read `../acct-common/SKILL.md`, `../acct-common/references/research-scope.md`
-   and `../acct-common/references/review-output-standards.md`.
+   and `../acct-common/references/review-output-standards.md`. If
+   `../profile/field-profile.md` exists, load it: it may add scope, examples
+   and extra referee questions, never scores, weights, bands or kill tests.
 2. Restate the idea in the fields of
    `../acct-idea-optimizer/references/idea-card.md`. Fill only what the owner
    supplied; mark the rest `not given`. Do not invent missing parts.

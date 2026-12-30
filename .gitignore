@@ -14,3 +14,19 @@ __MACOSX/
 # Local install record
 .acct-install.json
 .playwright-mcp/
+
+# The owner's monitoring activity stays local.
+monitor/reports/*
+!monitor/reports/.gitkeep
+monitor/seen.md
+
+# Private field profile, built by acct-field-adapter.
+profile/
+
+# Web-chat bundles, built by tools/build_bundle.py.
+dist/
+
+# Connector configuration and secrets are never committed.
+.mcp.json
+.env
+*.key
