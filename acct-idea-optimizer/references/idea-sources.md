@@ -32,14 +32,15 @@ file uses names, ordered differently. Use this table to translate:
 Every developed idea names **two** sources: one that supplies the question
 and one that supplies the means to answer it.
 
-Evidence: all six calibration exemplars combine two sources, for example a
+Evidence: all seven calibration exemplars combine two sources, for example a
 shock plus a theory (`Dai-Dong-Shroff-Tan-2025-...`), an institution plus a
 theory (`Cao-He-Wang-Yin-2026-...`), data plus a prior result to overturn
 (`Du-Zhang-2026-...`), a model plus an inverted belief
-(`Banker-Byzalov-Plehn-Dujowich-2014-...`). The pure follow-ups in the set
+(`Banker-Byzalov-Plehn-Dujowich-2014-...`), an accounting construct lent to
+another field's outcome plus a borrowed design (`He-Tian-Yang-Zuo-2020-...`). The pure follow-ups in the set
 landed outside the top three (`Barinov-Park-Yildizhan-2022-...`,
-`Lee-Sun-Wang-Zhang-2019-...`). Six cases is a small base; treat the rule as
-a strong heuristic.
+`Lee-Sun-Wang-Zhang-2019-...`). Seven cases is a small base; treat the rule
+as a strong heuristic.
 
 A single source is a starting point. Before writing a card, find the second.
 
@@ -98,6 +99,10 @@ handbook chapters; labor and innovation economics measures with public data.
 adjustment costs), `Cao-He-Wang-Yin-2026-...` (first test of a recent theory
 of intervention), `Dai-Dong-Shroff-Tan-2025-...` (hold-up applied to
 reporting), `Lee-Sun-Wang-Zhang-2019-...` (innovation-economics measure).
+
+**In reverse:** lend an accounting construct to explain an outcome in
+another field, for example cost stickiness explaining dividend policy
+(`He-Tian-Yang-Zuo-2020-...`).
 
 **Pair it with:** a rule change that moves the theory's key variable (S3), or
 a home-market institution where the force is unusually strong (S5).
@@ -263,6 +268,7 @@ Prompts for the "means" half of an idea. Each is illustrated by a card in
 | R10 | Add the failures to a sample of successes | Only completed cases are usually observed | `Harhoff-Wagner-2009-...` |
 | R11 | Own effect plus effect on rivals | You want a larger contribution from one design | `Hegde-Ljungqvist-Raj-2022-...` |
 | R12 | Build a comparison portfolio from simple firms | Complexity is the construct | `Cohen-Lou-2012-...` |
+| R13 | Close-vote regression discontinuity (for example, union elections) to shift a cost of adjustment | The construct is chosen by firms, but a narrow vote moves it | `He-Tian-Yang-Zuo-2020-...` |
 
 Check each recipe against `identification-menu.md` for its main threat.
 Examiner-assignment and staggered designs have drawn methodological criticism
@@ -276,11 +282,15 @@ The owner has not yet confirmed them or chosen which to start from; see
 
 | Cluster | Cards |
 |---|---|
-| 1. Labor and adjustment costs | `Banker-Byzalov-Plehn-Dujowich-2014-...`, `Banker-Byzalov-Chen-2013-...`, `Dai-Dong-Shroff-Tan-2025-...`, `Beaumont-Hebert-Lyonnet-2025-...`; edges: `Fedyk-...-2022`, `He-Liao-Wang-2022-...` |
+| 1. Labor and adjustment costs | `Banker-Byzalov-Plehn-Dujowich-2014-...`, `Banker-Byzalov-Chen-2013-...`, `Dai-Dong-Shroff-Tan-2025-...`, `He-Tian-Yang-Zuo-2020-...`, `Beaumont-Hebert-Lyonnet-2025-...`; edges: `Fedyk-...-2022`, `He-Liao-Wang-2022-...` |
 | 2. Analysts and information acquisition | `Du-Zhang-2026-...`, `Cao-He-Wang-Yin-2026-...`, `Gibbons-Iliev-Kalodimos-2021-...`, `Choy-Hope-2026-...` |
 | 3. Firm complexity and linked firms | `Barinov-Park-Yildizhan-2022-...`, `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...` |
 | 4. Patents and examination | `Harhoff-Wagner-2009-...`, `Hegde-Ljungqvist-Raj-2022-...`, `Marco-Sarnoff-deGrazia-2019-...`, `Pairolero-et-al-2022-...`; edge: `Lee-...-2019` |
 | 5. Technology in reporting and auditing | `Blankespoor-deHaan-Li-2026-...`, `Fedyk-Hodson-Khimich-Fedyk-2022-...` |
+
+For cluster 1, also read `../../exemplars/Reading-Shortlist-Labor-Cluster.md`:
+seven abstract-level leads and notes on which synthesis seeds are already
+crowded. Leads are not cards; read the paper before relying on one.
 
 Start the scan from the clusters the owner chose. If none is chosen, say so,
 and scan all five, giving the owner the choice at the end.

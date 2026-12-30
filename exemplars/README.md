@@ -1,6 +1,6 @@
 # Exemplar cards
 
-Twenty papers chosen by the repository owner, each summarized on one card in
+Twenty-one papers chosen by the repository owner, each summarized on one card in
 `cards/`. `Exemplar-Synthesis.md` describes the patterns across them.
 
 Each card states its reading coverage. Sections headed "Reader's assessment"
@@ -17,6 +17,7 @@ useful for idea and design patterns only.
 | Blankespoor-deHaan-Li-2026-Generative-AI-in-Financial-Reporting | Journal of Accounting Research 64(3), 2026 | Calibration | Technology |
 | Du-Zhang-2026-Beyond-Old-Boys-Clubs | Journal of Accounting Research 64(4), 2026 | Calibration | Analysts |
 | Cao-He-Wang-Yin-2026-Government-Brokerage-Analysts | The Accounting Review 101(6), 2026 | Calibration | Analysts |
+| He-Tian-Yang-Zuo-2020-Asymmetric-Cost-Behavior-and-Dividend-Policy | Journal of Accounting Research 58(4), 2020 | Calibration | Labor and costs |
 | Gibbons-Iliev-Kalodimos-2021-Analyst-Information-Acquisition-via-EDGAR | Management Science 2021 | Near-calibration | Analysts |
 | Harhoff-Wagner-2009-Duration-of-Patent-Examination-at-the-EPO | Management Science 2009 | Pattern | Patents |
 | Barinov-Park-Yildizhan-2022-Firm-Complexity-and-PEAD | Review of Accounting Studies 2022 | Pattern | Complexity |
@@ -31,6 +32,10 @@ useful for idea and design patterns only.
 | Gustafson-Henry-Pisciotta-Kim-2025-Disrupted-Roadshow | Working paper 2025 | Pattern | Investor communication |
 | He-Liao-Wang-2022-What-Gets-Measured-Gets-Managed | Working paper (latest found: Stanford GSB, Aug 2023) | Pattern | Performance measurement |
 | Pairolero-et-al-2022-Gender-Gap-in-Patenting-RCT | USPTO working paper 2022 | Pattern | Patents |
+
+`Reading-Shortlist-Labor-Cluster.md` (in this folder, not in `cards/`) lists
+seven further papers for the labor cluster, read at abstract level only. They
+are leads, not cards, and are not used to calibrate the reviewer.
 
 ## Verification log
 

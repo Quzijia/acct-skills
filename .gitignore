@@ -6,3 +6,7 @@ exemplars/inbox/*
 
 # Saved idea cards and reviews: unpublished ideas stay local.
 work/
+
+# Owner's local paper folder (PDFs and macOS metadata)
+papers_for_skills/
+__MACOSX/

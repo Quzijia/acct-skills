@@ -14,7 +14,9 @@ other three skills support it.
 
 The `exemplars/` folder holds 20 cards on papers the owner chose, plus a
 synthesis of how their ideas were built. The optimizer uses them as patterns
-and the reviewer uses the six TAR/JAR/JAE papers among them as anchors.
+and the reviewer uses the seven TAR/JAR/JAE papers among them as anchors.
+`exemplars/Reading-Shortlist-Labor-Cluster.md` lists further leads (abstracts
+only, not cards).
 
 ## Layout
 
@@ -70,8 +72,8 @@ unconfirmed values inferred from the exemplar set.
 
 ## Known limits
 
-- **Small calibration base.** The reviewer's top anchors rest on six
-  published papers, three from one journal. Tax, experimental, purely
+- **Small calibration base.** The reviewer's top anchors rest on seven
+  published papers, four from one journal (JAR). Tax, experimental, purely
   analytical and recent management-accounting work are missing from the
   exemplar set.
 - **JAE's own pages were not read.** Its site refused automated access; the

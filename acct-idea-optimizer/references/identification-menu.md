@@ -27,8 +27,10 @@ current literature; methods in this area move quickly.
 - **Main threats:** firms sort around the threshold; other rules use the
   same threshold; few observations near it.
 - **Believable when:** no bunching in the running variable; covariates
-  smooth at the cutoff; results stable across bandwidths; no other rule
-  changes at the same cutoff.
+  smooth at the cutoff; results stable across bandwidths; placebo cutoffs;
+  no other rule changes at the same cutoff. Close union elections
+  (`He-Tian-Yang-Zuo-2020-...`, recipe R13) are now a common shock in this literature, so a new
+  paper needs a new outcome or a new threshold.
 
 ## Instrumental variables
 

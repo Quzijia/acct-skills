@@ -190,3 +190,17 @@ run the literature searcher before investing in any of them.
   alone; section 8 of the build brief asks for at least five weak cases.
 - Seven of the twenty are finance or innovation papers. They are useful for
   patterns but reflect different journal tastes.
+
+## Note added 2026-12-30
+
+A twenty-first card was added after this synthesis was written:
+`cards/He-Tian-Yang-Zuo-2020-Asymmetric-Cost-Behavior-and-Dividend-Policy.md`
+(Journal of Accounting Research 2020, calibration, labor and costs). It makes
+seven calibration exemplars, four of them in JAR. It also combines two idea
+sources (an accounting construct lent to a finance outcome, plus a borrowed
+regression-discontinuity design on close union elections), consistent with
+section 2. Its card notes that close union elections and wrongful-discharge
+laws are now common shocks to labor adjustment costs, which affects the seed
+"uncertainty meets firing costs" in section 7. See also
+`Reading-Shortlist-Labor-Cluster.md` for further labor-cluster leads.
+The counts and tables above have not been rewritten.

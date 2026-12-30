@@ -123,7 +123,8 @@ fallback; their policies were not read for this file.
 ## Gaps in the exemplar set
 
 The 20 exemplar cards contain no tax, no experimental and no purely analytical
-paper, one auditing paper (not in a top-three journal), and the two
-management-accounting papers in top-three journals are from 2013 and 2014.
+paper, one auditing paper (not in a top-three journal), and the three
+management-accounting papers in top-three journals are from 2013, 2014 and
+2020.
 Lenses for those areas must come from the journals' own pages and from further
 exemplars, not from patterns in the current set.

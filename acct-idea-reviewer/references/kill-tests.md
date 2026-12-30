@@ -40,9 +40,9 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
 
 ## Evidence behind K9 and K10
 
-All six calibration exemplars combine two idea sources, and the pure
+All seven calibration exemplars combine two idea sources, and the pure
 follow-up papers in the exemplar set appeared outside the top three
 (`Barinov-Park-Yildizhan-2022-...` in Review of Accounting Studies;
 `Lee-Sun-Wang-Zhang-2019-...` in a finance journal). See
-`../../exemplars/Exemplar-Synthesis.md`, sections 2 and 4. Six cases is a
+`../../exemplars/Exemplar-Synthesis.md`, sections 2 and 4. Seven cases is a
 small base; treat this as a strong heuristic, not a law.
