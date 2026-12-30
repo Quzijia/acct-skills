@@ -36,7 +36,7 @@ useful for idea and design patterns only.
 | Choy-Hope-2026-Private-Communication-Taxi-Rides | Working paper 2026 | Pattern | Analysts |
 | Gustafson-Henry-Pisciotta-Kim-2025-Disrupted-Roadshow | Working paper 2025 | Pattern | Investor communication |
 | He-Liao-Wang-2022-What-Gets-Measured-Gets-Managed | Working paper (latest found: Stanford GSB, Aug 2023) | Pattern | Performance measurement |
-| Pairolero-et-al-2022-Gender-Gap-in-Patenting-RCT | USPTO working paper 2022 | Pattern | Patents |
+| Pairolero-et-al-2022-Gender-Gap-in-Patenting-RCT | USPTO working paper 2022 (published 2025 in American Economic Journal: Economic Policy 17(3); card is of the working paper) | Pattern | Patents |
 
 `Reading-Shortlist-Labor-Cluster.md` (in this folder, not in `cards/`) lists
 seven further papers for the labor cluster, read at abstract level only. They
@@ -56,6 +56,8 @@ not opened. The cards themselves are unchanged.
 | Du and Zhang, "Beyond Old Boys' Clubs" | Published: Journal of Accounting Research 64(4), 1771-1817, 2026. DOI 10.1111/1475-679x.70044. Crossref gives the online date as 2026-03-03, not February 2026 as on the card. | Crossref DOI record | High |
 | Cao, He, Wang and Yin, "Government-Brokerage Analysts and Market Stabilization" | Published: The Accounting Review 101(6), 267-297, 2026. DOI 10.2308/tar-2019-0605 | Crossref DOI record | High |
 | Pairolero and co-authors, patent-office experiment | The card's warning about the text and the technology-center table disagreeing is left in place; not re-checked. | Card | n/a |
+| Pairolero, Toole, Pappas, deGrazia and Teodorescu, "Closing the Gender Gap in Patenting" (re-check 2026-12-30) | Now published: American Economic Journal: Economic Policy 17(3), 281-310, August 2025. DOI 10.1257/pol.20230253. The card summarises the 2022 USPTO working paper; the published version was not read, so the text-versus-table disagreement noted on the card is still not resolved. | Crossref DOI record | High for publication; disagreement open |
+| He, Liao and Wang, "What Gets Measured Gets Managed" (re-check 2026-12-30) | Still no journal publication: Crossref and OpenAlex list only the NBER working paper (w29775) and two SSRN records. | Crossref, OpenAlex | Medium |
 
 ## Adding cards
 

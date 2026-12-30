@@ -20,9 +20,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 REF = re.compile(r"`((?:\.\./)*[A-Za-z0-9_./-]+\.(?:md|py|json))`")
 SKIP_REF = ("profile/", "work/", "dist/", "monitor/reports", "monitor/seen.md", ".mcp.json")
-EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+# An address ends in a letters-only top-level domain; "pkg@1.2.3" does not.
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 EMAIL_OK = ("noreply@anthropic.com", "users.noreply.github.com", "example.com", "example.org")
-LOCAL = re.compile(r"(?i)\b[a-z]:[\\/](?:users|myfiles)[\\/]|/(?:Users|home)/[a-z0-9_.-]+/")
+LOCAL = re.compile(r"(?i)\b[a-z]:[\\/](?:users|myfiles)[\\/]|(?<![\w.-])/(?:Users|home)/[a-z0-9_.-]+/")
 ACCOUNT = re.compile(r"github\.com/(?!<owner>)([A-Za-z0-9_-]+)/acct-skills")
 TEXT = {".md", ".py", ".yaml", ".yml", ".json", ".txt", ".toml", ""}
 
