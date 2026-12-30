@@ -97,7 +97,7 @@ change:
 - University-hosted PDFs of published papers are often retrievable.
 
 Before settling for the abstract of a paper graded medium or high overlap,
-match it to an open version (SSRN record, arXiv, NBER, repository, author
+match it to an open version (SSRN record, NBER, repository, author
 page): follow section 2a of
 `../../acct-literature-searcher/references/search-sources.md`, or run
 `python ../../acct-literature-searcher/scripts/open_version.py --doi {DOI}`.

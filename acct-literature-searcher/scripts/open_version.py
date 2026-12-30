@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find open, readable versions of a paper (SSRN, arXiv, repositories).
+"""Find open, readable versions of a paper (SSRN, repositories).
 
 Publisher sites refuse automated access, so a published article is matched
 to its open versions through public indexes:
@@ -8,8 +8,8 @@ to its open versions through public indexes:
   python scripts/open_version.py --title "Generative AI for Analysts"
 
 Sources: OpenAlex (all known locations of a work, with version and open
-status), Crossref (SSRN records, DOI prefix 10.2139, matched on title) and
-arXiv (title search). Standard library only. No account, key or email is
+status) and Crossref (SSRN records, DOI prefix 10.2139, matched on title).
+arXiv is left out on purpose: it is not an accounting outlet. Standard library only. No account, key or email is
 sent. Pass public titles and DOIs only, never an unpublished idea.
 
 A title match is a lead: confirm authors and year before treating two
@@ -51,8 +51,13 @@ def show_work(w, out):
     out.append(f"  authors: {authors or 'not listed'}")
     out.append(f"  doi: {w.get('doi')}")
     oa = w.get("open_access") or {}
-    out.append(f"  open status: {oa.get('oa_status')}  best open url: {oa.get('oa_url')}")
+    best = oa.get("oa_url")
+    if best and "arxiv" in best.lower():
+        best = None
+    out.append(f"  open status: {oa.get('oa_status')}  best open url: {best}")
     for loc in w.get("locations", []):
+        if "arxiv" in json.dumps(loc).lower():
+            continue  # arXiv is not used by these skills
         src = (loc.get("source") or {}).get("display_name") or "unnamed source"
         url = loc.get("pdf_url") or loc.get("landing_page_url")
         flag = "open" if loc.get("is_oa") else "closed"
@@ -108,25 +113,6 @@ def crossref_ssrn(title, out, want_abstract):
             out.append("  abstract: " + re.sub(r"<[^>]+>", "", it["abstract"]).strip())
 
 
-def arxiv(title, out):
-    out.append("== arXiv (title search)")
-    q = urllib.parse.quote(f'ti:"{title}"')
-    try:
-        xml = get(f"http://export.arxiv.org/api/query?search_query={q}&max_results=3",
-                  as_json=False)
-    except Exception as e:
-        out.append(f"  not reachable from this Python ({type(e).__name__}); "
-                   "OpenAlex above already lists arXiv versions it knows")
-        return
-    entries = re.findall(r"<entry>(.*?)</entry>", xml, re.S)
-    if not entries:
-        out.append("  no match")
-    for e in entries:
-        t = re.sub(r"\s+", " ", re.search(r"<title>(.*?)</title>", e, re.S).group(1))
-        link = re.search(r"<id>(.*?)</id>", e).group(1)
-        out.append(f"- {t} | {link}")
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--doi")
@@ -140,7 +126,6 @@ def main():
     title = openalex(doi, a.title, out, a.abstract)
     if title:
         crossref_ssrn(title, out, a.abstract)
-        arxiv(title, out)
     sys.stdout.buffer.write(("\n".join(out) + "\n").encode("utf-8"))
 
 

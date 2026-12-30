@@ -31,7 +31,7 @@ journal posts them. A forthcoming paper counts as published work for overlap.
 
 SSRN's own pages usually refuse automated access (HTTP 403). Crossref and
 OpenAlex index SSRN papers (DOI prefix 10.2139) and often carry the abstract:
-`https://api.crossref.org/works/{DOI}`. Also try arXiv, RePEc/IDEAS and
+`https://api.crossref.org/works/{DOI}`. Also try RePEc/IDEAS and
 authors' university pages for full text. PDFs that a page fetcher cannot
 parse can be downloaded and read as files.
 
@@ -46,7 +46,7 @@ Publisher pages and SSRN's own pages refuse automated access. Before
 settling for `abstract only`, match the paper to an open version. Do this
 for every paper that would enter the closest-work table.
 
-One command runs the three index lookups below (checked 2026-12-30):
+One command runs the first two lookups below (checked 2026-12-30):
 
 ```text
 python ../scripts/open_version.py --doi {DOI}
@@ -59,14 +59,13 @@ same calls directly.
 
 | Step | Call | What it gives |
 |---|---|---|
-| 1. All versions of the work | `https://api.openalex.org/works/doi:{DOI}` or `...works?filter=title.search:{title}`; read `locations` and `open_access.oa_url` | Each location with version (`submittedVersion` = working paper, `publishedVersion` = journal) and whether it is open. A published article usually lists its SSRN and arXiv versions here. |
+| 1. All versions of the work | `https://api.openalex.org/works/doi:{DOI}` or `...works?filter=title.search:{title}`; read `locations` and `open_access.oa_url` | Each location with version (`submittedVersion` = working paper, `publishedVersion` = journal) and whether it is open. A published article usually lists its SSRN version here. |
 | 2. SSRN record by title | `https://api.crossref.org/prefixes/10.2139/works?query.title={title}&rows=5` | The SSRN DOI and, for many records, the abstract. |
-| 3. arXiv | `https://export.arxiv.org/api/query?search_query=ti:"{title}"` | A PDF that downloads without restriction (`https://arxiv.org/pdf/{id}`). More accounting and finance papers are posted here since 2024. |
-| 4. NBER | `https://www.nber.org/api/v1/working_page_listing/contentType/working_paper/_/_/search?q={terms}` | Working paper pages; abstracts are open, PDFs often open. |
-| 5. RePEc / IDEAS | `https://ideas.repec.org/cgi-bin/htsearch?q={terms}` | Links to working-paper series and repository copies. |
-| 6. Authors' and university pages | Web search on the exact title in quotes plus `pdf`; the authors' faculty pages; institutional repositories | Often the latest draft. |
+| 3. NBER | `https://www.nber.org/api/v1/working_page_listing/contentType/working_paper/_/_/search?q={terms}` | Working paper pages; abstracts are open, PDFs often open. |
+| 4. RePEc / IDEAS | `https://ideas.repec.org/cgi-bin/htsearch?q={terms}` | Links to working-paper series and repository copies. |
+| 5. Authors' and university pages | Web search on the exact title in quotes plus `pdf`; the authors' faculty pages; institutional repositories | Often the latest draft. |
 
-Reading order: an open PDF (arXiv, NBER, repository, author page, or an
+Reading order: an open PDF (NBER, repository, author page, or an
 open-access journal copy) is read as a file and gives depth `read`, naming
 the version and its date. If only an abstract is reachable (OpenAlex or
 Crossref), the depth is `abstract only`. If nothing is reachable, list the
@@ -75,6 +74,8 @@ in a browser or supply the PDF.
 
 Rules:
 
+- Do not search arXiv or read arXiv copies: accounting researchers do not
+  use it as a working-paper outlet, so it is outside these skills' sources.
 - A title match is a lead. Confirm authors and year before treating a
   working paper and an article as the same paper; titles change between
   versions.

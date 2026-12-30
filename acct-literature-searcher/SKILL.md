@@ -30,7 +30,7 @@ reported even when unwelcome.
    question, construct, setting or design with the idea.
 3. **Read** the research question, setting, design and main result of each
    kept candidate. When the publisher or SSRN page refuses access, first
-   match the paper to an open version (SSRN record, arXiv, NBER, repository,
+   match the paper to an open version (SSRN record, NBER, repository,
    author page) as in `references/search-sources.md` section 2a; run
    `python scripts/open_version.py --doi {DOI}` or `--title "{title}"`.
    If only the abstract can be reached, keep the paper in

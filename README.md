@@ -76,7 +76,7 @@ exemplars/                  21 paper cards, a synthesis, reading shortlists
 monitor/                    the monitor's memory and dated reports
 evaluation/                 test cases and reviewer results
 tools/acct_skills.py        install, update, status, schedule
-acct-literature-searcher/scripts/open_version.py   find SSRN, arXiv and other open versions of a paper
+acct-literature-searcher/scripts/open_version.py   find SSRN and other open versions of a paper
 AGENTS.md                   how any model uses the skills
 work/                       saved idea cards and reviews (never committed)
 ```
@@ -91,7 +91,7 @@ work/                       saved idea cards and reviews (never committed)
   See `evaluation/results.md`.
 - **Publisher sites block automated access.** Searches use
   Crossref and OpenAlex, then match each close paper to an open version
-  (SSRN record, arXiv, NBER, repositories, author pages). Papers with no
+  (SSRN record, NBER, repositories, author pages). Papers with no
   open version are read as abstracts only and listed for you to open. Monitor scans read abstracts only unless a PDF is supplied.
 - **Scans run on request.** The monitor is not scheduled.
 - **Skill files are in English.** Requests and answers work in three
