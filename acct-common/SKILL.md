@@ -1,23 +1,53 @@
 ---
 name: acct-common
-description: "Shared rules for the accounting research skills: evidence discipline, privacy of unpublished ideas, review-output standards, journal lenses for TAR, JAR and JAE, and who owns which deliverable. Load before acct-idea-optimizer, acct-idea-reviewer or acct-literature-searcher. Also use when asked how the accounting skills work together, 会计研究技能规则, 证据规范."
+description: "Shared rules for the accounting research skills: evidence discipline, privacy of unpublished ideas, review-output standards, journal lenses for TAR, JAR and JAE, the owner profile, and which skill owns which deliverable. Load before acct-idea-optimizer, acct-idea-reviewer or acct-literature-searcher. Also use for 'how do the accounting skills work together', 会计研究技能规则, 证据规范."
 ---
 
 # Accounting Research: Shared Rules
 
-> Status: skeleton (v0.1). Workflow text to be written.
+Every accounting skill reads this file first. It is short on purpose: load a
+reference only when the step in front of you needs it.
 
 ## Who owns what
 
-| Request | Owner |
-|---|---|
-| Find or develop ideas | `acct-idea-optimizer` |
-| Judge an idea | `acct-idea-reviewer` |
-| Find closest papers | `acct-literature-searcher` |
+| Request | Owner | Does not do |
+|---|---|---|
+| "Help me find a topic", "develop this idea", 帮我找研究想法 | `acct-idea-optimizer` | Score ideas |
+| "Is this publishable", "review my idea", 这个选题能发TAR吗 | `acct-idea-reviewer` | Rewrite the idea |
+| "Has this been done", "find closest papers", 有没有人做过 | `acct-literature-searcher` | Judge the idea |
+
+A request that asks for two things ("find me ideas and tell me which is best")
+runs both owners in order: optimizer, then searcher, then reviewer. No extra
+permission round is needed between them.
+
+## Handing work back and forth
+
+The optimizer and reviewer may pass an idea between them. Each round must
+resolve a named concern or add new information (a paper read, a design
+changed, a data source confirmed). If a round would only restate the same
+concern, stop and name the observation that would settle it.
+
+## Before any task
+
+1. Read `references/owner-profile.md`. If it is still marked unconfirmed, use
+   its suggested values, say so once, and keep going.
+2. Answer in the working language set in the profile. Chinese text must be
+   saved as UTF-8.
+3. Apply `references/evidence-and-privacy.md` to every claim about a paper,
+   a data set, a rule or a journal, and before any web search.
 
 ## Rules loaded by need
 
-- `references/evidence-and-privacy.md`: evidence discipline, coverage labels, private-idea search rules.
-- `references/review-output-standards.md`: concern IDs, scores vs. confidence, quality gate.
-- `references/journal-lenses.md`: TAR / JAR / JAE lenses and method lenses.
-- `references/owner-profile.md`: the owner's area, method, data and constraints.
+| Need | Reference |
+|---|---|
+| Citing, searching, private ideas, coverage labels | `references/evidence-and-privacy.md` |
+| Scores, concern IDs, confidence, re-review, quality gate | `references/review-output-standards.md` |
+| What TAR, JAR and JAE want; method lenses; fallback outlets | `references/journal-lenses.md` |
+| Owner's area, method, data, clusters, topics to avoid | `references/owner-profile.md` |
+| Real examples of how published ideas were built | `../exemplars/README.md` and `../exemplars/Exemplar-Synthesis.md` |
+
+## Files
+
+Answer in the conversation by default. Save a file only when the owner asks.
+Saved idea cards and reviews go to `work/` at the repository root, which is
+git-ignored so unpublished ideas never reach the remote.

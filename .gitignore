@@ -3,3 +3,6 @@ exemplars/inbox/*
 !exemplars/inbox/.gitkeep
 *.pdf
 *.zip
+
+# Saved idea cards and reviews: unpublished ideas stay local.
+work/

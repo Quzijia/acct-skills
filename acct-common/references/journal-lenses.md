@@ -1,37 +1,129 @@
 # Journal Lenses
 
-> Status: skeleton (v0.1). Content to be written; see ACCT-Skills-Build-Brief.md.
-
-Built from the journals' current aims-and-scope pages, with links and read dates. Pages that could not be reached will be marked as such.
+What TAR, JAR and JAE say they publish, and how to read an idea against them.
+Each journal section is a summary in our own words of the official pages read
+on the date given. Statements under "Working heuristics" are our judgment, not
+the journals' words, and should be checked against recent issues.
 
 ## The Accounting Review (TAR)
 
-_To be written._
+Pages read on 2026-12-30:
+
+- <https://aaahq.org/Research/Journals/The-Accounting-Review> (aims, editors, statistics)
+- <https://aaahq.org/Research/Journals/The-Accounting-Review/Guide-for-Authors> (about the first 40% read directly; the remainder seen only as an automated summary)
+- <https://publications.aaahq.org/accounting-review> could not be reached (HTTP 403).
+
+What the pages say, summarised:
+
+- **Scope:** all areas of accounting, naming accounting information systems,
+  auditing, financial, managerial and tax. Any rigorous method is welcome, and
+  so is work that crosses into other disciplines.
+- **What counts:** the main criterion is how significant the contribution is
+  to the literature; referees weigh that together with the rigour of the
+  analysis and the presentation.
+- **Screening:** the editors check fit with the journal's mission and the
+  format before sending a paper out. The journal says it is not a venue for
+  early-stage feedback. Submissions are screened for research-integrity
+  problems, and disclosure of AI use, conflicts of interest and ORCID iDs is
+  required.
+- **Review:** double-blind.
+- **Data and code (secondhand, from the automated summary):** papers
+  conditionally accepted from 1 July 2026 must supply a data description and
+  code, or a detailed description of the data steps where code cannot be
+  shared. Verify on the guide before relying on it.
+- **Formats:** no registered-report or short-paper track was found in the
+  pages read. The journal page listed no active calls for papers.
+- **Editors at the time of reading:** a senior editor and several editors
+  with area responsibilities are listed on the journal page.
 
 ## Journal of Accounting Research (JAR)
 
-_To be written._
+Pages read on 2026-12-30:
+
+- <https://www.chicagobooth.edu/research/chookaszian/journal-of-accounting-research>
+- the JAR registered-reports page and call-for-papers page linked from it
+- <https://onlinelibrary.wiley.com/journal/1475679x> could not be reached (HTTP 403); the Wiley author guidelines were not read.
+
+What the pages say, summarised:
+
+- **Scope:** original research in every area of accounting, drawing on
+  economics, finance, statistics, psychology and sociology. Analytical,
+  archival, experimental and field methods are all named. Topics listed range
+  over reporting and disclosure, internal accounting, auditing, tax,
+  governance, capital markets, contracting and the profession.
+- **Registered reports:** JAR has run a two-stage process in which the design
+  is reviewed and accepted in principle before results exist, intended to
+  encourage riskier designs that collect new data. Past editions are listed;
+  no current call was shown.
+- **Conference:** an annual conference at Chicago Booth whose papers appear in
+  a later issue. The 2027 conference is for papers by emerging scholars, with
+  a submission deadline of 1 December 2026, which has passed.
+- **Surveys:** a standing call for short proposals for survey papers.
+- **Data and code:** a sharing policy exists as a PDF linked from the page;
+  it was not read.
 
 ## Journal of Accounting and Economics (JAE)
 
-_To be written._
+**Not read.** The aims-and-scope page and guide for authors on ScienceDirect,
+and the Elsevier pages that redirect there, refused automated access on
+2026-12-30. Nothing in this file about JAE comes from the journal.
 
-## Archival lens
+Until the owner pastes or saves the aims-and-scope text:
 
-_To be written._
+- Do not describe JAE's stated scope or policies.
+- Judge JAE fit only from the papers it has published that were actually read.
+  The exemplar set has one: `Banker-Byzalov-Chen-2013-Employment-Protection-and-Cost-Behavior.md`,
+  an archival test of an economic explanation (adjustment costs) for an
+  accounting regularity.
+- To fill this section, open
+  <https://www.sciencedirect.com/journal/journal-of-accounting-and-economics/about/aims-and-scope>
+  in a browser and save the text to `work/jae-aims.txt`, then summarise it here.
 
-## Experimental lens
+## Working heuristics for journal fit
 
-_To be written._
+These are judgments, not journal statements:
 
-## Analytical lens
+- Ask what accounting information does in the idea. If accounting is only the
+  label on a finance or economics result, fit with all three journals is weak.
+- An idea framed around a general question, with the setting as the
+  laboratory, fits better than a setting in search of a question. See the
+  framing in `Cao-He-Wang-Yin-2026-Government-Brokerage-Analysts.md`.
+- A descriptive or measurement paper can fit when it validates a measure that
+  people doubt, is early on an important change, and shares its data
+  (`Blankespoor-deHaan-Li-2026-Generative-AI-in-Financial-Reporting.md`).
 
-_To be written._
+## Method lenses
 
-## Fallback outlets: CAR, RAST
+**Archival.** Is there variation the firm did not choose (a rule, a shock, an
+assignment) or a pattern that rival stories cannot produce? Is the main
+measure validated for this construct, not just used before? Does the sample
+period include the variation the design needs? Current standards expect more
+than cross-sectional association; see the era note in
+`../../exemplars/Exemplar-Synthesis.md`, section 3.
 
-_To be written._
+**Experimental.** Does the manipulation change only the construct of interest?
+Is the participant pool the population whose judgment matters (auditors,
+managers, investors), and if students or online workers, why is that
+acceptable for this question? Is the task rich enough to be credible and
+simple enough to be controlled? What would a null result mean?
 
-## Sources and read dates
+**Analytical.** Is the model tractable at the level needed for the main result?
+Which assumption drives the result, and is it reasonable in the setting
+described? Does the model deliver a prediction an empirical researcher could
+test, or a policy insight a standard setter could use? Is the result more than
+a restatement of an assumption?
 
-_To be written._
+## Fallback outlets
+
+Contemporary Accounting Research and Review of Accounting Studies are the
+fallback outlets when an idea is sound but its contribution or scope is
+smaller than the top three require. Name them only when advising on a
+fallback; their policies were not read for this file.
+
+## Gaps in the exemplar set
+
+The 20 exemplar cards contain no tax, no experimental and no purely analytical
+paper, one auditing paper (not in a top-three journal), and the two
+management-accounting papers in top-three journals are from 2013 and 2014.
+Lenses for those areas must come from the journals' own pages and from further
+exemplars, not from patterns in the current set.
