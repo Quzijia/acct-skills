@@ -2,3 +2,4 @@
 exemplars/inbox/*
 !exemplars/inbox/.gitkeep
 *.pdf
+*.zip
