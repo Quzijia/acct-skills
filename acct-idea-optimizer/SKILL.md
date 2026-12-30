@@ -1,26 +1,80 @@
 ---
 name: acct-idea-optimizer
-description: "Generate and develop accounting research ideas for TAR, JAR and JAE: turn no direction or a vague one into concrete idea cards with tension, mechanism, setting, identification and data. Use for 'help me find a topic', 'I have no idea', 'develop this idea', 'what could I study with this rule change', 帮我找研究想法, 帮我找选题, 优化这个idea, 这个方向怎么做. Develops, does not score; judging belongs to acct-idea-reviewer."
+description: "Generate and develop accounting research ideas for TAR, JAR and JAE. From no direction at all, or a vague one, produce concrete idea cards with tension, mechanism, setting, identification, data and two named idea sources; repair a weak idea with a rescue route. Use for 'I have no idea, help me find a topic', 'find me research ideas', 'develop this idea', 'what could I study with this rule change', 'make this idea stronger', 帮我找研究想法, 帮我找选题, 我没有想法, 优化这个idea, 这个方向怎么做. Develops only; judging and scoring belong to acct-idea-reviewer."
 ---
 
 # Accounting Idea Optimizer
 
-> Status: skeleton (v0.1). Workflow text to be written.
+Turn no direction, or a vague one, into concrete idea cards an accounting
+researcher could start on. Develop; do not score. Every card names two idea
+sources and states its literature coverage.
 
-## Workflow (outline)
+## Before starting
 
-1. Read `../acct-common/SKILL.md` and `../acct-common/references/owner-profile.md`.
-2. No direction: run the procedure in `references/idea-sources.md`.
-3. Develop tension and mechanism: `references/tension-and-mechanism.md`.
-4. Choose a design: `references/identification-menu.md`.
-5. Ground closest work through `acct-literature-searcher`.
-6. Write idea cards: `references/idea-card.md`.
-7. Weak candidate: `references/rescue-patterns.md`.
+1. Read `../acct-common/SKILL.md` and
+   `../acct-common/references/owner-profile.md`. If the profile is
+   unconfirmed, say so once and use its suggested values.
+2. Read `../exemplars/Exemplar-Synthesis.md`. Open individual cards in
+   `../exemplars/cards/` when a step points to them.
+
+## Choose the mode
+
+- **No direction** ("I have no idea", 帮我找选题): run the full procedure at
+  the end of `references/idea-sources.md`.
+- **Vague direction** (a topic, a rule, a data set): start from the source it
+  belongs to in `references/idea-sources.md`, find a second source, then
+  develop from step 4 of the procedure.
+- **Existing idea to strengthen**: restate it as an idea card, mark the weak
+  fields, and apply `references/rescue-patterns.md`.
+
+## Workflow
+
+1. **Sources.** Generate candidates with `references/idea-sources.md`,
+   starting from the owner's chosen clusters. At least six raw candidates
+   across at least three sources when there is no direction.
+2. **Two-source rule.** Each candidate names a question source and a means
+   source. A candidate with one source is not developed until it has a
+   second.
+3. **Tension and mechanism.** Apply `references/tension-and-mechanism.md`:
+   both signs, the channel with accounting in it, the alternatives, and a
+   pattern the strongest rival cannot produce.
+4. **Design.** Choose from `references/identification-menu.md`, using the
+   design recipes in `references/idea-sources.md`. State the main threat.
+5. **Data.** Check the profile for access. Mark any unconfirmed source "to
+   verify". Do not claim a database contains a variable without checking.
+6. **Cards.** Write the strongest three (or the one requested) as cards in
+   `references/idea-card.md`, choosing different sources and designs so the
+   owner has real choices.
+7. **Ground.** Run `acct-literature-searcher` on each card when searching is
+   allowed; update the closest papers and the coverage label. Otherwise mark
+   `unsearched` and list the searches needed.
+8. **Rescue.** If a card fails a kill test or a search finds overlap, apply
+   `references/rescue-patterns.md` once, changing something checkable.
+
+## Output
+
+1. One paragraph on how the candidates were generated: clusters scanned,
+   sources used, how many raw candidates, what was dropped and why.
+2. The raw candidate list, one line each with its two sources.
+3. Three idea cards (or as requested).
+4. For each card, the next decisive step (a search, a data check, a test of
+   the key assumption).
+5. An offer to run `acct-idea-reviewer` on the cards.
+
+## Boundaries
+
+- No scores, rankings by number or acceptance talk. Say "strongest
+  development route", with the reason.
+- Never present an exemplar's reuse idea or a synthesis seed as novel. It
+  must pass the searcher and the reviewer first.
+- Keep the owner's ideas out of web queries; search on public terms.
+- With the reviewer, each round must resolve a concern or add information.
+  If not, stop and name what would settle it.
 
 ## References
 
-- `references/idea-sources.md`
-- `references/tension-and-mechanism.md`
-- `references/identification-menu.md`
-- `references/idea-card.md`
-- `references/rescue-patterns.md`
+- `references/idea-sources.md`: eight sources, two-source rule, design recipes, owner's clusters, procedure.
+- `references/tension-and-mechanism.md`: tension, mechanism, alternatives, cross-sectional predictions, so what.
+- `references/identification-menu.md`: designs, threats, construct validity.
+- `references/idea-card.md`: the card and how to fill it.
+- `references/rescue-patterns.md`: reformulations for weak ideas.

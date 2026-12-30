@@ -1,41 +1,321 @@
 # Idea Sources
 
-> Status: skeleton (v0.1). Content to be written; see ACCT-Skills-Build-Brief.md.
+A systematic way to generate accounting research ideas when the owner has
+none, or to widen a vague direction. The eight sources are ordered by how
+often they appear in the exemplar set (`../../exemplars/Exemplar-Synthesis.md`,
+section 2). Each comes with questions to ask, where to look, and real
+exemplar cards that illustrate it.
 
-A systematic procedure for generating ideas when the owner has none. Each source gets questions to ask, where to look, and one illustration labelled hypothetical.
+Every example below is either a real exemplar card (named by file in
+`../../exemplars/cards/`) or labelled **hypothetical**. The exemplars'
+"Reusable for accounting ideas" sections are unverified opinion: use them as
+prompts, never as novel ideas.
 
-## 1. Rule changes as shocks
+## Source names and the card numbering
 
-_To be written._
+The cards label sources with the numbers of the original build brief. This
+file uses names, ordered differently. Use this table to translate:
 
-## 2. New data
+| Name used here | Number in the cards | Count in exemplar set |
+|---|---|---|
+| S1 New data or new measure | source 2 | 12 of 20 |
+| S2 Borrowed theory or measure | source 4 | 7 |
+| S3 Rule change or outside shock | source 1 | 6 |
+| S4 Conflicting or null findings | source 3 | 5 |
+| S5 Institutional feature of one market | source 6 | 4 |
+| S6 Practitioner puzzle | source 5 | 3 |
+| S7 Future-research sections, follow-ups and editor calls | source 7 | 3 |
+| S8 Assumption inversion | source 8 | 1 |
 
-_To be written._
+## The two-source rule
 
-## 3. Conflicting findings
+Every developed idea names **two** sources: one that supplies the question
+and one that supplies the means to answer it.
 
-_To be written._
+Evidence: all six calibration exemplars combine two sources, for example a
+shock plus a theory (`Dai-Dong-Shroff-Tan-2025-...`), an institution plus a
+theory (`Cao-He-Wang-Yin-2026-...`), data plus a prior result to overturn
+(`Du-Zhang-2026-...`), a model plus an inverted belief
+(`Banker-Byzalov-Plehn-Dujowich-2014-...`). The pure follow-ups in the set
+landed outside the top three (`Barinov-Park-Yildizhan-2022-...`,
+`Lee-Sun-Wang-Zhang-2019-...`). Six cases is a small base; treat the rule as
+a strong heuristic.
 
-## 4. Borrowed theory
+A single source is a starting point. Before writing a card, find the second.
 
-_To be written._
+---
 
-## 5. Practitioner puzzles
+## S1. New data or a new measure
 
-_To be written._
+Something becomes observable that earlier papers had to proxy or assume.
 
-## 6. Institutional features of the home market
+**Ask:**
+- What construct does everyone discuss but nobody measures directly?
+- What activity happens but leaves no public record (meetings, reading,
+  drafting, internal review)? Does any log, location trace, transcript or
+  administrative file record it?
+- What has been newly disclosed, digitised or released (by a regulator, an
+  exchange, a vendor, a freedom-of-information request)?
+- Can a doubted measure be validated, for example by planting known amounts
+  or checking where it should and should not move?
 
-_To be written._
+**Where to look:** regulators' and exchanges' data releases; new fields in
+vendor databases (check the vendor's documentation); text of filings,
+transcripts and comment letters; résumé and job-posting data; location and
+transaction data; the owner's data access in `../../acct-common/references/owner-profile.md`.
 
-## 7. Future-research sections and editor calls
+**Exemplars:** `Gibbons-Iliev-Kalodimos-2021-...` (server logs reveal analyst
+reading), `Choy-Hope-2026-...` (taxi trips reveal private meetings, validated
+against events), `Blankespoor-deHaan-Li-2026-...` (a validated detector of
+AI-written text), `Marco-Sarnoff-deGrazia-2019-...` (a simple text measure,
+released publicly), `Fedyk-Hodson-Khimich-Fedyk-2022-...` (résumés measure an
+unreported input).
 
-_To be written._
+**Pair it with:** a prior result the new measure can overturn (S4), or a
+theory whose central prediction could not be tested before (S2).
 
-## 8. Assumption inversion
+## S2. Borrowed theory or measure
 
-_To be written._
+A prediction or measure from economics, finance, psychology, sociology or
+labor economics that has not been tested where accounting information is the
+mechanism.
 
-## Procedure: six candidates, three sources, three cards
+**Ask:**
+- Which mature theory names a force (hold-up, adjustment costs, limited
+  attention, organization capital) whose accounting consequence nobody has
+  tested?
+- Which recent theory paper makes a two-sided prediction an accounting
+  setting could test?
+- Which measure from another field (technological closeness, occupation
+  mix, a country index) could proxy an accounting construct?
+- Does accounting information sit inside the mechanism, or only on the
+  outcome label? If only the label, see kill test K2.
 
-_To be written._
+**Where to look:** recent theory papers in economics and finance journals;
+handbook chapters; labor and innovation economics measures with public data.
+
+**Exemplars:** `Banker-Byzalov-Chen-2013-...` (labor-economics index for
+adjustment costs), `Cao-He-Wang-Yin-2026-...` (first test of a recent theory
+of intervention), `Dai-Dong-Shroff-Tan-2025-...` (hold-up applied to
+reporting), `Lee-Sun-Wang-Zhang-2019-...` (innovation-economics measure).
+
+**Pair it with:** a rule change that moves the theory's key variable (S3), or
+a home-market institution where the force is unusually strong (S5).
+
+## S3. Rule change or outside shock
+
+New or amended accounting standards, securities, audit or tax regulation,
+exchange rules, enforcement changes, and rules in unrelated policy areas that
+touch accounting staff or users. Also outside events (weather, disruptions)
+that move an activity at random.
+
+**Ask:**
+- Who was treated, who was not, and when?
+- Was the timing plausibly unrelated to the outcome?
+- Does a detail of the rule (a threshold, a uniform parameter, a phase-in)
+  create different intensity across firms?
+- What else changed at the same time (kill test K6)?
+- Is there a group exposed to the same confounds but not the treatment?
+
+**Where to look:** standard setters' and regulators' announcement pages;
+staggered adoption across states, provinces or countries; rules in
+immigration, labor, competition or tax law that touch accounting functions.
+Verify dates and scope from the official text.
+
+**Exemplars:** `Dai-Dong-Shroff-Tan-2025-...` (visa cap cut, accounting roles
+versus other roles), `He-Liao-Wang-2022-...` (staggered performance-measure
+reform; a uniform parameter creates intensity), `Fauver-Hung-Li-Taboada-2017-...`
+(board reforms across 41 countries), `Gustafson-Henry-Pisciotta-Kim-2025-...`
+(weather disrupts an unobserved activity).
+
+**Pair it with:** a borrowed theory that predicts the sign (S2).
+
+## S4. Conflicting or null findings
+
+Two credible papers disagree, or a known null result may be wrong.
+
+**Ask:**
+- What condition would make both papers right?
+- Did the null come from a setting where the effect could not appear (no
+  variation, wrong population, only successful cases observed)?
+- Does a new measure or design hold constant the thing that differed?
+
+**Where to look:** review articles; the "contrary to" sentences in
+introductions; single-country studies with opposite signs.
+
+**Exemplars:** `Du-Zhang-2026-...` (holding access constant reverses a known
+gender gap), `Fauver-Hung-Li-Taboada-2017-...` (cross-country panel explains
+mixed single-country results), `Harhoff-Wagner-2009-...` (adding failed cases
+resolves a conflict), `Beaumont-Hebert-Lyonnet-2025-...` (reconciles two
+acquisition findings).
+
+**Pair it with:** new data (S1) that removes the reason for the conflict.
+
+## S5. Institutional feature of one market
+
+A feature of the owner's home market (see the profile) that creates variation
+or a sharper test. The feature must teach something general, not only
+replicate a known result in another country (kill test K1).
+
+**Ask:**
+- What general question does this feature let us answer better than
+  anywhere else?
+- Which theory predicts something here that is hard to test in the United
+  States?
+- Can the paper open with the general question and introduce the country as
+  the laboratory?
+- Does a contrast between two markets' rules (disclosed versus undisclosed,
+  mandatory versus voluntary) isolate a mechanism?
+
+**Where to look:** the home regulator's and exchanges' rules; state-ownership
+and intervention practices; rules that differ by region or ownership type;
+the owner's data access.
+
+**Exemplars:** `Cao-He-Wang-Yin-2026-...` (state-controlled brokerages; China
+introduced in the third paragraph), `He-Liao-Wang-2022-...` (performance
+measure reform for state-owned firms), `Choy-Hope-2026-...` (contrast with
+mandatory disclosure of site visits).
+
+**Pair it with:** a general theory (S2) with a two-sided prediction.
+
+## S6. Practitioner puzzle
+
+Something preparers, auditors, analysts or regulators do that current theory
+does not explain, or a universal practice with no evidence behind it.
+
+**Ask:**
+- What practice is universal but untested ("everyone does roadshows")?
+- What do practitioners claim (for example, near-total automation) that data
+  could check?
+- What would interviews with partners or regulators predict, and can the
+  predictions shape the tests?
+
+**Where to look:** practitioner surveys and reports; regulator speeches and
+inspection reports; interviews; trade press (as a lead, never as evidence).
+
+**Exemplars:** `Fedyk-Hodson-Khimich-Fedyk-2022-...` (partner interviews shape
+tests), `Gustafson-Henry-Pisciotta-Kim-2025-...` (a universal practice),
+`Pairolero-et-al-2022-...` (a live policy puzzle), and the practitioner claim
+opening `Blankespoor-deHaan-Li-2026-...`.
+
+**Pair it with:** new data (S1) or a shock (S3) that makes the practice
+measurable.
+
+## S7. Future-research sections, follow-ups and editor calls
+
+Questions that published authors, discussants or editors say are open.
+
+**Ask:**
+- Which recent top-three paper lists open questions, and which of them does
+  the owner's data reach?
+- Which follow-up would add a second source rather than only a new setting
+  (kill test K9)?
+- Is there a current journal call, conference theme or registered-report
+  round (see `../../acct-common/references/journal-lenses.md`)?
+
+**Where to look:** conclusions of recent papers in the three journals;
+conference discussant remarks; journal calls for papers.
+
+**Exemplars:** `Blankespoor-deHaan-Li-2026-...` (lists open questions and
+shares data), `He-Liao-Wang-2022-...` (flags an unstudied later reform),
+`Barinov-Park-Yildizhan-2022-...` and `Hegde-Ljungqvist-Raj-2022-...` (follow-ups).
+
+**Caution:** many readers see the same list. Check the literature first; a
+follow-up without a second source tends to land below the top three.
+
+## S8. Assumption inversion
+
+A belief most papers in an area share. Ask where it would fail.
+
+**Ask:**
+- What do textbooks, consultants and papers all assert?
+- Under what condition does the opposite hold, and why did the old belief
+  look right (a distinction the literature blurs)?
+- Can a small model derive the reversal?
+
+**Where to look:** textbook statements; the "it is well known that" sentences
+in introductions; standard setters' basis-for-conclusions documents.
+
+**Exemplar:** `Banker-Byzalov-Plehn-Dujowich-2014-...` (uncertainty leads to
+more rigid, not more flexible, cost structures; variance versus downside
+risk explains the old belief).
+
+**Pair it with:** a model or borrowed theory (S2) that delivers the reversal.
+
+---
+
+## Design recipes
+
+Prompts for the "means" half of an idea. Each is illustrated by a card in
+`../../exemplars/cards/`.
+
+| # | Recipe | Use when | Card |
+|---|---|---|---|
+| R1 | Treated and control share the main selection concern; treatment is exposure of the accounting function | A broad shock hits many firms | `Dai-Dong-Shroff-Tan-2025-...` |
+| R2 | Placebo group and placebo outcome, each aimed at one rival story | Concurrent events threaten the design | `Dai-Dong-Shroff-Tan-2025-...`, `Banker-Byzalov-Plehn-Dujowich-2014-...` |
+| R3 | Hold access constant, compare returns across groups | A gap could be access or ability | `Du-Zhang-2026-...` |
+| R4 | Within-unit reversal when status changes | Fixed differences between groups are the worry | `Cao-He-Wang-Yin-2026-...`, `Cohen-Lou-2012-...` |
+| R5 | Treatment intensity from a detail of the rule itself | A uniform rule meets different firms | `He-Liao-Wang-2022-...` |
+| R6 | Reviewer or examiner habits as an instrument | Cases are assigned without regard to quality | `Hegde-Ljungqvist-Raj-2022-...` |
+| R7 | Random outside disruption of an unobserved activity | The activity cannot be measured | `Gustafson-Henry-Pisciotta-Kim-2025-...` |
+| R8 | Validate a proxy by where it should and should not move | The measure will be doubted | `Choy-Hope-2026-...`, `Blankespoor-deHaan-Li-2026-...` |
+| R9 | Plant known amounts in real data and test detection | A detection tool is the measure | `Blankespoor-deHaan-Li-2026-...` |
+| R10 | Add the failures to a sample of successes | Only completed cases are usually observed | `Harhoff-Wagner-2009-...` |
+| R11 | Own effect plus effect on rivals | You want a larger contribution from one design | `Hegde-Ljungqvist-Raj-2022-...` |
+| R12 | Build a comparison portfolio from simple firms | Complexity is the construct | `Cohen-Lou-2012-...` |
+
+Check each recipe against `identification-menu.md` for its main threat.
+Examiner-assignment and staggered designs have drawn methodological criticism
+since some of these papers were published.
+
+## Owner's clusters
+
+From the exemplar set (`../../exemplars/Exemplar-Synthesis.md`, section 7).
+The owner has not yet confirmed them or chosen which to start from; see
+`../../acct-common/references/owner-profile.md`.
+
+| Cluster | Cards |
+|---|---|
+| 1. Labor and adjustment costs | `Banker-Byzalov-Plehn-Dujowich-2014-...`, `Banker-Byzalov-Chen-2013-...`, `Dai-Dong-Shroff-Tan-2025-...`, `Beaumont-Hebert-Lyonnet-2025-...`; edges: `Fedyk-...-2022`, `He-Liao-Wang-2022-...` |
+| 2. Analysts and information acquisition | `Du-Zhang-2026-...`, `Cao-He-Wang-Yin-2026-...`, `Gibbons-Iliev-Kalodimos-2021-...`, `Choy-Hope-2026-...` |
+| 3. Firm complexity and linked firms | `Barinov-Park-Yildizhan-2022-...`, `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...` |
+| 4. Patents and examination | `Harhoff-Wagner-2009-...`, `Hegde-Ljungqvist-Raj-2022-...`, `Marco-Sarnoff-deGrazia-2019-...`, `Pairolero-et-al-2022-...`; edge: `Lee-...-2019` |
+| 5. Technology in reporting and auditing | `Blankespoor-deHaan-Li-2026-...`, `Fedyk-Hodson-Khimich-Fedyk-2022-...` |
+
+Start the scan from the clusters the owner chose. If none is chosen, say so,
+and scan all five, giving the owner the choice at the end.
+
+The synthesis's section 7 lists six cross-cluster seeds. They are unverified
+and unsearched. They may enter step 2 of the procedure as raw candidates,
+but none may be called worth pursuing before it has passed
+`acct-literature-searcher` and `acct-idea-reviewer`.
+
+---
+
+## Procedure: from no idea to three idea cards
+
+1. **Read the profile.** Area, method, data access, home market, topics to
+   avoid, first-focus clusters. Note which are unconfirmed.
+2. **Scan the sources.** For the chosen clusters, run the questions of each
+   source, starting with S1. Use the cluster's cards as the starting point.
+   Write each raw candidate in one line: question, then the two sources
+   (question source + means source).
+3. **Produce at least six raw candidates across at least three different
+   sources** (counting the question source). Drop any that touch a topic to
+   avoid or need data the owner cannot get.
+4. **Merge duplicates.** Two candidates with the same mechanism and the same
+   variation are one idea, whatever their wording.
+5. **Quick self-screen.** Run kill tests K1, K2, K3, K5, K9 and K10 from
+   `../../acct-idea-reviewer/references/kill-tests.md` as a filter, with
+   their repairs. This is a screen, not a score.
+6. **Choose the strongest three** as development routes, preferring
+   different sources and different designs, so the owner has real choices.
+   Say in one sentence each why it was chosen.
+7. **Develop each into an idea card** (`idea-card.md`), using
+   `tension-and-mechanism.md` and `identification-menu.md`. Each card names
+   two sources and states its literature coverage.
+8. **Ground.** If searching is allowed, run `acct-literature-searcher` on
+   each card and update its closest papers and coverage. Otherwise mark the
+   cards `unsearched` and say what to search.
+9. **Offer review.** Suggest running `acct-idea-reviewer` on the cards. Do
+   not score them here.
