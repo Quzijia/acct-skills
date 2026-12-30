@@ -79,8 +79,12 @@ Rules:
 - A title match is a lead. Confirm authors and year before treating a
   working paper and an article as the same paper; titles change between
   versions.
-- A working-paper version may differ from the published one. Say which
-  version was read; the published version governs when the two disagree.
+- A working-paper version may differ from the published one, and one
+  working paper may differ across its own versions. Count all versions as
+  one paper. Say which version was read, with its date; attribute each claim
+  to that version. The published version governs when two disagree; if
+  none is published, the latest version read governs and the difference is
+  reported.
 - An "open" flag in OpenAlex on a publisher or SSRN link does not mean the
   page will answer an automated request. If it refuses, move to the next
   location. Do not use stealth fetchers, proxies or shadow libraries to get

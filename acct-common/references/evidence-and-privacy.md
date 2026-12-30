@@ -46,7 +46,8 @@ lowers confidence, not the score. A verified overlap lowers the score.
 Every paper named in an output carries one status:
 
 - `read`: the question, setting, design and main result were read in the
-  paper itself (any version; name the version).
+  paper itself (any version; name the version). Full text supplied by the
+  owner counts; say it was supplied.
 - `abstract only`: the full abstract was read. Enough to say what a paper
   claims to do; not enough to assert its design or to call overlap final.
 - `title only`: a lead. Says nothing about content.
@@ -62,6 +63,43 @@ the paper that shows it: the research question, the setting and design, and
 the main result. A title, an abstract snippet or a citation count is not
 enough. A forthcoming or working paper that answers the question is a finding
 and must be reported, even when unwelcome.
+
+## Search effort by request
+
+One definition for all skills. The idea skills refer here; the decision
+rule that uses it is in
+`../../acct-idea-reviewer/references/calibration.md`.
+
+| Request | Search effort | Expected output |
+|---|---|---|
+| "Give me ideas" | A short pass for each shortlisted candidate (a few queries, abstracts of the closest hits), shared across related candidates | Cards labelled `partly searched`, each naming its largest remaining uncertainty |
+| "Has this been done?" | A focused search of the question through `acct-literature-searcher`, including neighbouring terms and working papers | Closest-work table, each claim tied to what was read |
+| "Which idea should I pursue?" / a review | Reuse earlier evidence, then resolve only the papers and gaps that can change the verdict or the ranking | Comparable verdicts; unresolved cases shown separately |
+| "Use only what I supplied" | No external search | What the supplied material supports, and the evidence still needed to decide |
+
+A short pass is discovery, not clearance. It can move a card from
+`unsearched` to `partly searched`; it cannot remove a named doubt.
+
+## Unresolved overlap
+
+An **unresolved overlap** is a specific paper, named by title or link, that
+might answer the question (it appears to share the question, not only the
+construct or the setting) and has not been read in the relevant part.
+
+- It travels with the idea: the card, the closest-work coverage block and
+  the review report each name it until it is read.
+- It overrides an optimistic coverage label. A card labelled `partly
+  searched` or `searched` that still carries one is treated as undecided on
+  contribution.
+- A title match warrants investigation. A close abstract warrants a
+  provisional warning. Only a paper read in the relevant part can settle
+  the overlap either way.
+- When a paper appears after the last search (for example in a monitor
+  report), refresh the affected comparison before relying on the old label.
+- A monitor scan that found nothing does not raise the coverage level.
+- Versions of one paper count once. Attribute each claim to the version
+  actually read, with its date; where versions differ, say so and check the
+  published article if there is one.
 
 ## Data and institutions
 

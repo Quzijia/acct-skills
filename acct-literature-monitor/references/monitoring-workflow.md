@@ -67,7 +67,8 @@ An abstract establishes what a paper claims to do. It does not establish the des
 - Use the report template, or a short update with: date window, sources covered, new or changed findings, and consequence for the owner's ideas.
 - State coverage limits once, plainly.
 - Append every reported paper to `../../monitor/seen.md` with its identifier, status, date first seen and signal.
-- Do not claim an idea is novel because the scan found nothing.
+- Do not claim an idea is novel because the scan found nothing. An empty scan covers its window and sources only; it leaves the coverage label of any idea card where it was, and says nothing about older literature that was never examined.
+- When a scan finds a paper graded `RESEARCH` or `FOLLOW-UP` against a watched idea, name it as an unresolved overlap (`../../acct-common/references/evidence-and-privacy.md`) until it is read, and say that the idea's closest-work comparison needs refreshing before its earlier label is relied on.
 
 ## 7. Trend scouting
 

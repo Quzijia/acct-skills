@@ -7,8 +7,11 @@ quality gate.
 ## Three separate values
 
 - **Dimension score (1 to 5):** how strong the idea is on one dimension.
-- **Weighted score and verdict:** the decision-level result from
-  `../../acct-idea-reviewer/references/rubric.md` and `calibration.md`.
+- **Weighted score, band and final verdict:** the band is what the score
+  alone says; the final verdict is what the decision order in
+  `../../acct-idea-reviewer/references/calibration.md` returns. Report both
+  when they differ, with the reason. Rubric:
+  `../../acct-idea-reviewer/references/rubric.md`.
 - **Confidence (high / medium / low):** how securely the judgment could be
   checked, given the literature coverage, how fully the idea is specified, and
   how well the institutional facts are verified.
@@ -66,11 +69,15 @@ Before returning any output, read it once as the owner would:
 
 1. Sections appear in the promised order; no empty headings.
 2. Tables have the same number of columns in every row.
-3. Scores, verdict and confidence agree with each other and with the bands.
+3. Scores, band, final verdict and confidence agree with each other, with
+   the bands and with the decision order; a brief and a detailed report of
+   the same review agree.
 4. Every concern has its ID, claim, basis, reason and repair.
 5. No generic filler such as "strengthen the motivation" or "add robustness
    tests" without saying exactly what and why.
-6. Every paper named is either verified, supplied, or marked unverified.
+6. Every paper named is either verified, supplied, or marked unverified,
+   with its reading depth; any unresolved overlap on the card appears in the
+   report.
 7. Every illustration that is not a real example is marked hypothetical.
 8. Chinese output uses consistent full-width punctuation; English output uses
    short declarative sentences.

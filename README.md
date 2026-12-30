@@ -87,7 +87,7 @@ work/                       saved idea cards and reviews (never committed)
   published papers, four from one journal.
 - **JAE's own pages were not read.** Its site refused automated access.
 - **Evaluation is limited.** Weak test cases are synthetic, strong cases
-  are also the rubric's anchors, and the latest rubric fixes are untested.
+  are also the rubric's anchors, and the 0.3.0 rule revision was tested only on 15 regression cases written for it.
   See `evaluation/results.md`.
 - **Publisher sites block automated access.** Searches use
   Crossref and OpenAlex, then match each close paper to an open version

@@ -7,7 +7,8 @@ description: "Generate and develop accounting research ideas for TAR, JAR and JA
 
 Turn no direction, or a vague one, into concrete idea cards an accounting
 researcher could start on. Develop; do not score. Every card names two idea
-sources and states its literature coverage.
+sources, states its literature coverage and any unresolved overlap, and
+ends with one cheap check that could change the decision.
 
 ## Before starting
 
@@ -22,9 +23,10 @@ sources and states its literature coverage.
   the end of `references/idea-sources.md`.
 - **Vague direction** (a topic, a rule, a data set): start from the source it
   belongs to in `references/idea-sources.md`, find a second source, then
-  develop from step 4 of the procedure.
-- **Existing idea to strengthen**: restate it as an idea card, mark the weak
-  fields, and apply `references/rescue-patterns.md`.
+  continue from step 4 (grouping) of the procedure.
+- **Existing idea to strengthen**: restate it as an idea card, go to its
+  weakest assumption, and apply `references/rescue-patterns.md`. Do not
+  start a new brainstorming round.
 
 ## Workflow
 
@@ -32,36 +34,49 @@ sources and states its literature coverage.
    starting from clusters 1 to 3 of the scope's cluster priority, or from
    the clusters the request names. At least six raw candidates
    across at least three sources when there is no direction.
-2. **Two-source rule.** Each candidate names a question source and a means
-   source. A candidate with one source is not developed until it has a
-   second.
+2. **Two-source rule.** Each candidate names a question source (whose
+   belief or decision, and its basis) and a means source (what it makes
+   observable; the test lost without it). A candidate with one useful
+   source stays a lead. Never invent a second source to fill a card.
 3. **Tension and mechanism.** Apply `references/tension-and-mechanism.md`:
-   both signs, the channel with accounting in it, the alternatives, and a
-   pattern the strongest rival cannot produce.
-4. **Design.** Choose from `references/identification-menu.md`, using the
-   design recipes in `references/idea-sources.md`. State the main threat.
+   the rival arguments (opposite sign, or same sign with a different
+   timing, persistence, incidence or number), the channel with accounting
+   in it, the strongest rival, and a comparison on which the two differ.
+4. **Design.** State the claim type, who selects exposure, the comparison,
+   the key assumption and the narrowest claim supported
+   (`references/identification-menu.md`, with the design recipes in
+   `references/idea-sources.md`).
 5. **Data.** Label each card's data as CSMAR, WRDS (naming the database),
-   public (naming the source), or "other, availability unknown". Do not claim a database contains a variable without checking.
-6. **Cards.** Write the strongest three (or the one requested) as cards in
-   `references/idea-card.md`, choosing different sources and designs so the
-   owner has real choices.
-7. **Ground.** When searching is allowed, do a short search pass per card
-   (a few queries, abstracts of the closest hits) and fold the results into
-   the card; label it `partly searched`. Run the full
-   `acct-literature-searcher` only on a card the owner wants to pursue. Otherwise mark
-   `unsearched` and list the searches needed.
+   public (naming the source), or "other, availability unknown". Do not
+   claim a database contains a variable without checking.
+6. **Select and write.** Group candidates that teach the same lesson, then
+   write up to three (or the one requested) as cards in
+   `references/idea-card.md`, choosing routes that change different beliefs
+   or separate different mechanisms. Fewer than three is acceptable; say
+   why and name the missing ingredient.
+7. **Ground.** Search effort follows the request, as defined in
+   `../acct-common/references/evidence-and-privacy.md`: for "give me ideas",
+   a short pass per shortlisted candidate, labelled `partly searched`, with
+   any named unread paper recorded as unresolved overlap. A short pass does
+   not clear a card. The full `acct-literature-searcher` runs on a card the
+   owner chooses to pursue. With no searching, mark `unsearched` and list
+   the searches needed.
 8. **Rescue.** If a card fails a kill test or a search finds overlap, apply
    `references/rescue-patterns.md` once, changing something checkable.
 
 ## Output
 
-1. One paragraph on how the candidates were generated: clusters scanned,
-   sources used, how many raw candidates, what was dropped and why.
-2. The raw candidate list, one line each with its two sources.
-3. Three idea cards (or as requested).
-4. For each card, the next decisive step (a search, a data check, a test of
-   the key assumption).
-5. An offer to run `acct-idea-reviewer` on the cards.
+Short by default; expand a part when asked.
+
+1. The raw candidates, one line each with their two sources, and one
+   paragraph on how they were generated (clusters, sources, what was
+   merged).
+2. The chosen cards (up to three, or as requested), each with the reason it
+   was chosen and its next decision.
+3. The most consequential rejection, in a few sentences.
+4. An offer to run `acct-idea-reviewer` on the cards.
+
+Keep a proposed test apart from a completed check.
 
 ## Boundaries
 
@@ -83,6 +98,8 @@ sources and states its literature coverage.
 - `references/tension-and-mechanism.md`: tension, mechanism, alternatives, cross-sectional predictions, so what.
 - `references/identification-menu.md`: designs, threats, construct validity.
 - `references/idea-card.md`: the card and how to fill it.
-- `references/rescue-patterns.md`: reformulations for weak ideas.
+- `references/rescue-patterns.md`: repair or change of question, reformulations.
+- `references/worked-example.md`: a hypothetical idea from vague prompt to pilot decision and re-review.
+- `../acct-common/references/evidence-and-privacy.md`: search effort by request, unresolved overlap.
 - `../acct-idea-reviewer/references/kill-tests.md`: used as a self-screen in the procedure.
 - `../acct-common/references/journal-lenses.md`: for the card's best-fit journal.

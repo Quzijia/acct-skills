@@ -6,6 +6,24 @@ will ask what the specific design cannot rule out. Exemplar cards are in
 `../../exemplars/cards/`. Name an estimator or test only after checking its
 current literature; methods in this area move quickly.
 
+## State the claim before choosing a design
+
+For every card, write four things: who selects exposure (a regulator, the
+firm, the analyst, chance), the comparison, the key assumption, and the
+narrowest claim the design supports. The claim type sets what is needed:
+
+| Main claim | The design must supply |
+|---|---|
+| Causal effect | Treatment, assignment, counterfactual, timing, and an answer to the main threat |
+| Mechanism | A comparison where the channel and its strongest rival predict different patterns |
+| Measurement or descriptive finding | An independent benchmark, or a test that would expose false positives, and coverage |
+| Prediction or pricing | A time-stamped information set, a benchmark, later or held-out observations, known signals addressed |
+
+A measurement idea needs validation, not a natural experiment. If the
+design supports only an association, say so on the card rather than
+claiming an effect. The reviewer scores against the same table
+(`../../acct-idea-reviewer/references/rubric.md`).
+
 ## Difference-in-differences around a rule change
 
 - **Fits:** a rule or shock that treats some units and not others, at a
@@ -16,6 +34,10 @@ current literature; methods in this area move quickly.
   two-way fixed-effects estimator can be biased when effects vary over time
   or across cohorts. Use an estimator built for staggered timing and show
   results by cohort and event time.
+- **Ask also:** who was eligible, whether units could anticipate the rule,
+  and which groups serve as comparison at each date. A pre-trend test with
+  few periods or noisy outcomes has low power and can miss a real
+  divergence; do not treat a flat pre-trend as proof.
 - **Believable when:** treated and control share the main selection concern
   (recipe R1, `Dai-Dong-Shroff-Tan-2025-...`); pre-trends are flat; a placebo
   group and a placebo outcome each address one rival (R2); intensity comes

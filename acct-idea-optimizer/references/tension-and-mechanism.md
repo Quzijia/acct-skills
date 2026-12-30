@@ -12,9 +12,18 @@ State two arguments, each in its own paragraph:
 - **For a negative or null effect:** the force that pushes the other way, or
   the reason the first force may be absent.
 
-If no credible opposing argument exists, the idea lacks tension (kill test
-K3). Move to a margin where the sign is open: a subgroup, a magnitude, a
-setting where the forces trade off.
+Opposite signs are one form of tension, not the only one. A study is also
+worth doing when two mechanisms predict the **same sign** but disagree
+about timing, persistence, incidence (who is affected) or which accounting
+number moves. Then state the two mechanisms and the observation on which
+they differ. For a measurement study the tension may be between two
+readings of a proxy; for a predictive study, whether the signal adds
+information beyond what was available at the forecast date. Do not invent
+an implausible opposite sign to fill the field.
+
+If no credible rival of either kind exists, the idea lacks tension (kill
+test K3). Move to a margin where something is open: a subgroup, a
+magnitude, a setting where the forces trade off.
 
 Tension often sits *inside* one explanation. In
 `../../exemplars/cards/Banker-Byzalov-Chen-2013-...`, higher firing costs both
@@ -50,11 +59,17 @@ information -> measurable accounting outcome
 
 ## Alternative explanations
 
-List every rival story that predicts the same main result. For each, state
-the observation that would separate it from the proposed mechanism:
+Name the strongest plausible rival. Add a second only if it would change
+the design. For each explanation, predict an observable outcome under the
+**same comparison**, and identify the assumption that makes the predictions
+differ:
 
-| Alternative | It predicts | The mechanism predicts | Separating test |
+| Explanation | Predicts under the planned comparison | Assumption that makes it differ | Separating test |
 |---|---|---|---|
+
+If both explanations predict the proposed pattern, record the test as
+**inconclusive** and look for a different comparison. Do not present it as
+a mechanism test.
 
 The strongest ideas have a sign or pattern that simple rival stories cannot
 produce: optimism that reverses with market conditions (`Cao-...-2026`), an
@@ -96,3 +111,10 @@ differently whatever the answer, the question is not yet important.
 
 A good idea has a useful null: it rejects a belief someone holds. If a null
 would teach nothing, reframe (kill test K4).
+
+Say what size of effect would change that belief or decision, in units the
+reader cares about, and how the threshold would be justified. If it is
+unknown, record what is needed to set it. A precise estimate that rules out
+effects of that size is informative; an imprecise estimate near zero leaves
+the question open. At idea stage give the planned interpretation only: no
+invented coefficients, base rates or power calculations.

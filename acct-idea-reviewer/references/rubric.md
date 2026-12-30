@@ -25,6 +25,9 @@ Six dimensions, each scored with a whole number from 1 to 5. Weights sum to
 - **`not assessed` and `N/A`.** `not assessed` when the basis is missing;
   `N/A` when the dimension does not apply. Neither is zero. Report the
   assessed weight coverage.
+- **K4 is scored under tension and mechanism.** An idea whose null would
+  teach nothing, with no repair, scores at most 3 there; the concern type
+  is a gap unless the repair is shown to be impossible.
 - **Each feature is credited once.** A placebo, reversal or other pattern
   that rival stories cannot produce is credited under **identification**.
   Tension and mechanism is about the two-sided argument and the channel.
@@ -69,7 +72,9 @@ calibration papers is a small base; see the revision log in `calibration.md`.
 - **5:** A general question stated before the setting, and a clear increment
   over the closest prior result. Before a search, describing the closest
   prior result and the increment over it is enough; after a search, the
-  increment is stated against named, read papers. A widely held belief or
+  increment is stated against named, read papers ("after a search" means
+  coverage `searched`; under `partly searched` or `supplied-only` the
+  before-search rule applies and the score is provisional). A widely held belief or
   a standard model counts as the prior result. A new question that
   describes no prior result or belief scores at most 4 before a search. The result would change
   what the literature believes, or makes something observable for the first
@@ -90,14 +95,18 @@ calibration papers is a small base; see the revision log in `calibration.md`.
 
 ### Tension and economic mechanism (20)
 
-- **5:** A prediction that could go the other way, with the opposing
-  argument given its own space, and a named mechanism whose channel is
-  spelled out step by step with accounting information in it. Comparable:
+- **5:** A prediction with a credible rival given its own space (the
+  opposite sign, or a second mechanism with the same sign that differs in
+  timing, persistence, incidence or the accounting number that moves), a
+  stated observation on which the two differ, and a named mechanism whose
+  channel is spelled out step by step with accounting information in it.
+  Comparable:
   `Dai-Dong-Shroff-Tan-2025-...`, `Banker-Byzalov-Plehn-Dujowich-2014-...`.
 - **4:** Real tension and a clear mechanism, but one step of the channel is
   asserted rather than argued.
-- **3:** A plausible mechanism, but the opposing argument is weak or only
-  asserted.
+- **3:** A plausible mechanism, but the rival is weak or only asserted, or
+  the rival and the mechanism predict the same pattern in the proposed
+  comparison.
 - **2:** The prediction is close to obvious (K3, K8), or the mechanism is a
   label ("information asymmetry") without a channel.
 - **1:** No tension, no mechanism, or a mechanism that contradicts the
@@ -113,6 +122,23 @@ reversals; the two oldest rely on cross-sectional association. In
 return-predictability and pricing ideas, where outside shocks are not the
 norm, the standard is tests that separate the mechanism from risk and from
 known links (see `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...`).
+
+**Match the standard to the main claim.** Identify the primary claim first;
+keep secondary claims within the evidence they need. Passing K10 sets no
+floor here. The question for every score is: which competing explanation is
+still possible after the proposed test?
+
+| Main claim | Evidence to look for before substantial investment | Common reason to hold the score down |
+|---|---|---|
+| Causal effect | A defined treatment, who assigns it, the counterfactual, the timing, and a specific answer to the main threat | Voluntary adoption and a simultaneous change in demand could produce the same outcome |
+| Mechanism | A comparison in which the proposed channel and its strongest rival imply different patterns | Both channels predict the same heterogeneity |
+| Measurement or descriptive finding | An independent benchmark or a test that would expose false positives, plus an assessment of coverage | The proxy moves mechanically when the reporting format changes |
+| Prediction or pricing | A time-stamped information set, a credible benchmark, evaluation on later or held-out observations, and a plan for known signals | The signal uses data not available at the decision date, or repeats a known predictor |
+
+For a staggered rule change, ask about eligibility, anticipation, timing
+and the comparison groups. A pre-trend test with low power can miss a
+meaningful divergence, so flat pre-trends alone do not close the selection
+concern. A planned placebo is credited only for the rival it addresses.
 
 - **5:** An outside source of variation, or tight within-unit comparisons,
   plus a planned test for each named rival explanation (a placebo group, a
@@ -133,8 +159,9 @@ known links (see `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...`).
 score this dimension as **validation credibility** instead of using `N/A`:
 5 means the measure is validated by a design that would expose its failure
 (planted known amounts, where it should and should not move), as in
-`Blankespoor-deHaan-Li-2026-...`; 4: validation planned against one
-benchmark only; 3: the measure is standard but unvalidated for this
+`Blankespoor-deHaan-Li-2026-...`, with the coverage of the benchmark
+assessed; 4: validation against one benchmark that tests only where the
+measure should move, or whose coverage is not assessed; 3: the measure is standard but unvalidated for this
 construct; 2: no validation and known reasons to doubt the measure; 1: no
 measure of the construct. A bare association question with no measure to
 validate is not descriptive in this sense; score it as association (K10
@@ -188,7 +215,10 @@ match of method and topic to the target journal
 contribution is scored under contribution, not here. If two journals are
 named, score the better fit and name both. For JAE, whose own pages have not
 been read, judge against the general accounting scope and cap fit at 4 until
-the JAE section of the lenses file is filled.
+the JAE section of the lenses file is filled. Remove this cap when that
+section is filled from the journal's own page. Show the fit score beside
+the weighted score in every report, so research quality and outlet fit stay
+visible separately.
 
 - **5:** Accounting information is central to the mechanism, and the method
   and topic are ones the journal states it publishes.
@@ -204,3 +234,7 @@ the JAE section of the lenses file is filled.
 A descriptive idea can score 4 or 5 on contribution only if it validates a
 measure that people doubt, is early on an important change, and shares its
 data (`Blankespoor-deHaan-Li-2026-...`). Otherwise cap contribution at 3.
+This covers measurement ideas as well as descriptive facts. When the idea
+does not say whether these three hold, treat them as `not given`, ask, and
+score contribution provisionally at 3; the trial flag in `calibration.md`
+then applies as for any other idea.

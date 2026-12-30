@@ -8,6 +8,10 @@ them as independent referees or as a consensus.
 
 - What do we learn that the closest papers do not already show? Say it in
   one sentence; if that is impossible, that is the main concern.
+- Whose belief or decision motivates the question, and is its basis
+  supplied, verified, inferred or unknown?
+- Is any named paper still unread that could answer the question? Carry it
+  into the report as an unresolved overlap.
 - So what: who would change a belief or a decision (standard setters,
   regulators, investors, auditors, managers, researchers)?
 - Is the question general, with the setting as the laboratory? Or is it a
@@ -19,7 +23,11 @@ them as independent referees or as a consensus.
 
 ## Identification referee
 
+- What is the primary claim: a causal effect, a mechanism, a measurement
+  or descriptive finding, or a prediction? Apply the matching row of the
+  claim table in `rubric.md`.
 - What variation identifies the effect, and who chose it?
+- After the proposed test, which competing explanation is still possible?
 - Selection: who is treated, and could the same traits drive the outcome?
 - Confounding events: what else changed at the same time, for the same
   units? Name it if known.
@@ -35,8 +43,9 @@ them as independent referees or as a consensus.
 
 ## Theory referee
 
-- Tension: is there a credible argument for each sign? Is the opposing
-  argument given its own space?
+- Tension: is there a credible rival, either the opposite sign or a second
+  mechanism with the same sign that differs in timing, persistence,
+  incidence or the number that moves? Is it given its own space?
 - Mechanism: which force is at work (information asymmetry, agency,
   contracting, proprietary costs, litigation and reputation, monitoring,
   incentives, attention limits)? Is the channel spelled out step by step?

@@ -30,7 +30,46 @@ file uses names, ordered differently. Use this table to translate:
 ## The two-source rule
 
 Every developed idea names **two** sources: one that supplies the question
-and one that supplies the means to answer it.
+and one that supplies the means to answer it. Use the S1 to S8 identifier
+and name together. When importing a source from an exemplar card, translate
+its number once with the table above.
+
+**The question source.** State the belief, unresolved disagreement or
+decision that motivates the question. Say whose belief it is and label its
+basis as supplied, verified, inferred or unknown. If the belief is
+conjectural, present it as a hypothesis.
+
+**The means source.** Explain what it makes observable, comparable or
+distinguishable. Then remove it mentally. If the same test and the same
+interpretation survive unchanged, it is not a second source; keep looking.
+A data vendor, a different year or a borrowed label earns no credit by
+itself. Two labels attached to one object (a data set and a variable inside
+it) are one source. Standard data counts as a means source only when the
+field used gives an observation the earlier tests lacked.
+
+A candidate with one useful source may remain a **lead**. Say what would
+make it developable. Never invent another source to complete a card.
+
+| Pairing (hypothetical) | What changes when the second source is removed? | Decision |
+|---|---|---|
+| A familiar disclosure question plus a new vendor carrying the same variables | Only the supplier changes | Merge with the existing lead |
+| A disagreement about analyst attention plus time-stamped forecast revisions around competing announcements | The ordering needed to tell delayed updating from persistent disagreement is lost | Keep, if the timestamps can be verified |
+| A claim about state ownership plus a China indicator | The design still cannot separate political incentives from selection into ownership | Find the institutional contrast before drafting a card |
+
+**Generate alternatives before selecting one.** Start from the same
+accounting decision and vary the reason an answer is unknown. Hypothetical
+prompts for "how do analysts process revised earnings guidance" (novelty
+and data access open):
+
+| Starting point | Candidate question | First observation to seek |
+|---|---|---|
+| S8 Assumption inversion | Could more precise guidance slow updating when the revision conflicts with management's narrative? | Cases where the number and the accompanying language point opposite ways |
+| S1 New data or new measure | Does apparent forecast inertia arise because some analysts update the range before the point estimate? | Time-stamped reports with both a range and a point forecast for one horizon |
+| S5 Institutional feature of one market | Does the timing of a correction depend on whether the firm must reconcile it with prior guidance? | Verified differences in reconciliation duties, and comparable corrections on each side |
+
+Each row starts a different investigation. Apply the rule above before
+promoting any row to a card. If a data dictionary can settle a premise,
+check it before treating the premise as a puzzle.
 
 Evidence: all seven calibration exemplars combine two sources, for example a
 shock plus a theory (`Dai-Dong-Shroff-Tan-2025-...`), an institution plus a
@@ -42,7 +81,8 @@ landed outside the top three (`Barinov-Park-Yildizhan-2022-...`,
 `Lee-Sun-Wang-Zhang-2019-...`). Seven cases is a small base; treat the rule
 as a strong heuristic.
 
-A single source is a starting point. Before writing a card, find the second.
+A single source is a starting point. Before writing a card, find the
+second, or keep the candidate as a lead.
 
 ---
 
@@ -320,19 +360,45 @@ but none may be called worth pursuing before it has passed
    sources** (counting the question source). Drop any that are out of scope (banks, or a
    sample of banks) or that propose an experimental or analytical design.
    Flag any that rest on data of unknown availability.
-4. **Merge duplicates.** Two candidates with the same mechanism and the same
-   variation are one idea, whatever their wording.
-5. **Quick self-screen.** Run kill tests K1, K2, K3, K5, K9, K10 and K11 from
-   `../../acct-idea-reviewer/references/kill-tests.md` as a filter, with
-   their repairs. This is a screen, not a score.
-6. **Choose the strongest three** as development routes, preferring
-   different sources and different designs, so the owner has real choices.
-   Say in one sentence each why it was chosen.
-7. **Develop each into an idea card** (`idea-card.md`), using
-   `tension-and-mechanism.md` and `identification-menu.md`. Each card names
-   two sources and states its literature coverage.
-8. **Ground.** If searching is allowed, run `acct-literature-searcher` on
-   each card and update its closest papers and coverage. Otherwise mark the
-   cards `unsearched` and say what to search.
-9. **Offer review.** Suggest running `acct-idea-reviewer` on the cards. Do
-   not score them here.
+4. **Group candidates.** Compare the prior belief, the accounting
+   mechanism, the source of variation and the decisive observation. Merge
+   candidates that would teach the same lesson with the same comparison,
+   whatever their wording. Keep two candidates in one setting when their
+   competing explanations predict different observations.
+5. **Check scope and feasibility.** Apply the scope and the quick tests K1,
+   K2, K3, K5, K9, K10 and K11 from
+   `../../acct-idea-reviewer/references/kill-tests.md`, with their repairs.
+   This is a screen, not a score. Flag a material data uncertainty, and keep
+   apart "the source is unverified" and "the construct cannot be measured".
+6. **Check likely overlap early.** Use the exemplar cards and the latest
+   monitor report, then, when searching is allowed, a short public search
+   for each serious candidate (effort: "Give me ideas" in
+   `../../acct-common/references/evidence-and-privacy.md`). Reuse results
+   across related candidates. A title is a lead; an abstract can justify
+   further reading; neither clears a candidate.
+7. **Select up to three routes.** Prefer routes that would change different
+   beliefs or separate different mechanisms. Say in one sentence each why
+   it was chosen. If two routes rest on the same unverified data source,
+   disclose that shared risk.
+8. **Develop only the survivors** into cards (`idea-card.md`), using
+   `tension-and-mechanism.md` and `identification-menu.md`. Each card
+   carries its coverage label, any unresolved overlap, and one cheap check
+   that could change the decision. If fewer than three survive, say why and
+   name the missing ingredient; do not pad the list.
+9. **Offer review.** Suggest running `acct-idea-reviewer` on the cards.
+   Scores and investment verdicts stay with the reviewer; a full
+   `acct-literature-searcher` run is for a card the owner chooses to pursue.
+
+The order of this procedure governs; the workflow in `../SKILL.md` lists
+what each step applies. When the owner supplies the candidates, they count
+as the raw list: group and screen them, and do not top the list up unless
+asked. If the owner says a data source is not available to them, treat it
+as unavailable, not as "unknown".
+
+A supplied idea skips steps 2 to 4: go directly to its weakest assumption.
+A request to review one idea never starts a new brainstorming round.
+
+**Default output is short:** a one-line list of raw candidates, the chosen
+cards, and a short account of the most consequential rejection. Expand the
+search log or the design discussion when asked. Always keep a proposed test
+apart from a completed check.

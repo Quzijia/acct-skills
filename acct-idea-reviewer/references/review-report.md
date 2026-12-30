@@ -13,10 +13,22 @@ Method, target journal, and literature coverage label.
 
 ### 2. Verdict
 
-Verdict, weighted score with assessed coverage, development potential, and
-confidence, each on its own line. Then one paragraph on the deciding reasons.
-Say "this is advice on whether to invest further work, not a prediction of
-acceptance" once.
+Each on its own line:
+
+```text
+Band: {band} ({weighted score}; assessed weight {n} of 100)
+Final verdict: {verdict} ({decision-order step and concern ID, if it differs from the band})
+Journal fit: {score} ({journal})
+Development potential: high / medium / low
+Confidence: high / medium / low
+Literature coverage: {label} ({date}); unresolved overlap: {paper, or "none"}
+Next action: {one check}; continue if {result}; stop or change if {result}
+```
+
+Then one paragraph on the deciding reasons. If a trial flag applies
+(`calibration.md`) and the verdict is still `develop`, give the reason for
+the exception here. Say "this is advice on whether to invest further work,
+not a prediction of acceptance" once.
 
 ### 3. Kill tests
 
@@ -29,8 +41,10 @@ in one line.
 ### 4. Closest work and contribution
 
 The closest-work table from `acct-literature-searcher`, or the supplied
-papers, with coverage stated. Then the increment in one sentence per close
-paper. If unsearched, say what search would decide the contribution.
+papers, with coverage stated and the version and reading depth of each
+paper. Then the increment in one sentence per close paper. Name any
+unresolved overlap and the next source to read. If unsearched, say what
+search would decide the contribution.
 
 ### 5. Tension and mechanism
 
@@ -39,8 +53,9 @@ alternative explanation and what observation separates it.
 
 ### 6. Identification, data and measurement
 
-What the design identifies, the main threats, what it cannot rule out, and
-whether the data are obtainable and the measures valid. Method adjustments
+The primary claim and its type; what the design identifies; which competing
+explanation is still possible after the proposed test; what it cannot rule
+out; and whether the data are obtainable and the measures valid. Method adjustments
 for experiments and analytical ideas apply.
 
 ### 7. Concerns
@@ -66,23 +81,40 @@ Then the weighted score, coverage and comparable calibration exemplar(s).
 ### 9. What would change the verdict
 
 The two or three repairs most likely to move the verdict, in priority order,
-and the rescue route if the verdict is `pivot-with-rescue-route` or below.
+what would lift a readiness restriction, and the rescue route if the verdict
+is `pivot-with-rescue-route` or below.
 These are diagnoses, not a rewrite; development belongs to the optimizer.
+
+## Out-of-scope report
+
+For a K11 idea, in place of sections 2 to 9:
+
+```text
+out of scope (K11): {reason in one sentence}
+Ingredient that would transfer to non-financial firms: {from the card, or "none identified"}
+```
+
+No scores, band, verdict, confidence or ranking. Do not invent a
+transferable ingredient when the card gives too little to name one.
 
 ## Brief report
 
 Five blocks:
 
-1. **Verdict:** verdict (with the band verdict in brackets if
-   `needs-literature-search` replaced it), weighted score and assessed
-   weight,
-   development potential, confidence.
+1. **Verdict:** final verdict, with the band in brackets whenever the two
+   differ and the reason in a few words; weighted score and assessed
+   weight; development potential; confidence.
 2. **Strengths:** the one or two that matter, with basis.
 3. **Concerns:** kill-test failures with IDs, then the decisive concerns in
    short form: ID, claim attacked, smallest repair. The basis and reason may
    be one clause each.
-4. **Literature coverage:** the label and what was not checked.
-5. **Next step:** the single repair most likely to change the verdict.
+4. **Literature coverage:** the label, what was not checked, and any
+   unresolved overlap by name.
+5. **Next step:** the single check most likely to change the verdict, with
+   what result means continue and what result means stop.
+
+The brief and the detailed report must give the same band, final verdict
+and basis.
 
 ## Re-review
 
@@ -92,4 +124,6 @@ Add a table at the top:
 |---|---|---|---|
 
 Then report only the sections affected by the change. Keep IDs; never
-renumber.
+renumber. If the card is resubmitted with no new evidence, do not rescore:
+say which concern is still open and what would settle it. A review request
+does not license rewriting the idea.

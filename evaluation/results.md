@@ -225,6 +225,79 @@ target and default window for cited-by scans.
 **Not verified:** the fixes made after these tests have not been re-tested.
 All tests used one model family.
 
+## Proposal revision and regression run (2026-12-30, version 0.3.0)
+
+The rules were revised following `../ACCT-Skills-Idea-Improvement-Proposal.md`
+(revision log in `../acct-idea-reviewer/references/calibration.md`). Weights
+and bands were not changed.
+
+**What was run.** One blind run of the 15 regression cases G1 to G4, L1 to
+L4, R1 to R5, H1 and H2 from `cases.md`: scenarios shuffled, group labels
+and expected behaviour removed, no searching, one model family, one
+session. The model read the skill files and answered each case.
+
+**Result.** The answer matched the expected behaviour in 15 of 15 cases.
+In particular:
+
+- L1: band `develop` at 4.35, contribution one level down gives 4.10;
+  final verdict `needs-literature-search`.
+- L2: band `develop` at 4.65, one level down gives 4.40 (band unchanged);
+  the named unread paper still produced `needs-literature-search`, K7
+  `cannot judge`.
+- R1: band `develop` at 4.40 kept visible; final verdict `revise` on
+  readiness, naming the design concern.
+- R4: the two cards were not ranked; the card without a design was
+  `incomplete`.
+- G1, G2, G4: fewer than three cards, no invented second source.
+- H1, H2: no rescoring without new information; an empty scan left the
+  card `unsearched`.
+
+**What this does and does not show.** It shows the written rules produce
+the intended decision on cases written for those rules, by the same hand,
+on the same day. It does not show the revision improves decisions on real
+ideas. Not done:
+
+- L5 (the live-search overlap test) was not run.
+- The strong, tier and weak cases (S, T, W) were not re-run under the new
+  rules, so it is unknown how many published exemplars now receive `revise`
+  through the readiness conditions or the trial flags. The two oldest
+  calibration papers score 2 or 3 on identification and are likely to.
+- The proposal's pilot (12 unseen cases, current against revised rules, two
+  accounting researchers judging) was not run. It needs real proposals and
+  human judges.
+- The trial flags (contribution or credibility below 4) were not compared
+  against the qualitative readiness rule alone.
+- Two proposal items were not applied: reading arXiv copies (the owner
+  excluded arXiv from these skills), and filling the JAE lens from the
+  journal's page (the page refuses automated access; the fit cap stays).
+
+**Instruction problems the run exposed, and changes made after it** (not
+re-tested):
+
+- "Local" and "substantive" repair defined in the readiness rule.
+- `incomplete` and the ranking rule reconciled; an `incomplete` idea reports
+  a provisional score without a band verdict.
+- The search rule's two questions reworded; an unexamined named literature
+  has a slot in the report; a provisional band is labelled while an
+  unresolved overlap stands.
+- "Close abstract" and "unresolved overlap" require a shared question, not
+  only a shared construct.
+- Contribution 5 under `partly searched` follows the before-search rule.
+- Validation credibility 5 and 4 separated; the descriptive contribution
+  cap stated to cover measurement ideas, with unstated conditions treated
+  as `not given`.
+- K4 scored under tension and mechanism.
+- Out-of-scope report form added to `review-report.md`.
+- Two labels on one data object are one idea source; supplied candidate
+  lists are not topped up; procedure order governs the optimizer workflow.
+- A bare idea with no request goes to the reviewer in brief form.
+- Supplied full text counts as `read`; rewording that adds a missing
+  definition counts as new information.
+
+Left open: the confidence rule gives a point when "the design rests on no
+rule or event", so confidence can fall after a weak association design is
+repaired with an unverified rule.
+
 ## Overall
 
 - The reviewer separates published top-three ideas from synthetic weak ideas

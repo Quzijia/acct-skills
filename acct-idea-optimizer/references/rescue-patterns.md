@@ -4,17 +4,20 @@ Concrete reformulations for an idea that a kill test or the reviewer found
 weak. A rescue keeps the useful ingredient and changes the weak part. Use
 "abandon" only when no meaningful version remains, and say why.
 
-## When to rescue and when to stop
+## A repair or a change of question
 
-Rescue when a specific change preserves the question's value. Stop a
-candidate, without a rescue pass, when:
+Rescue when a specific change preserves the question's value. Keep three
+questions apart: can the data be reached (access), do they contain the field
+(availability), and does the field measure the construct (validity).
 
-- a verified paper answers the question and no increment remains after
-  trying the patterns below;
-- the construct cannot be measured with data that exist;
-- the idea depends on data of unknown availability and no substitute
-  setting in CSMAR or the listed WRDS databases exists;
-- it is out of scope (banks).
+| What is known | What to do |
+|---|---|
+| Access is unknown, but a named source or a public substitute could work (the scope counts openly downloadable records as available) | Keep a conditional lead. Name the source, field or example record to inspect. |
+| A source exists, but its timing or unit is wrong | Explain the mismatch. Test a substitute against the original construct. |
+| The only feasible proxy measures something different | Give the revised question a new card and name the claim that was lost. |
+| A verified paper, read in the relevant part, answers the question and no incremental test remains after the patterns below | Stop this formulation. Keep the useful ingredient for a different question. |
+| The construct cannot be measured with data that exist | Stop this formulation. |
+| Out of scope (banks) | Stop. Name any ingredient that transfers to non-financial firms. |
 
 Stopping one candidate does not end the owner's broader direction. Return to
 the sources in `idea-sources.md`.
@@ -22,6 +25,15 @@ the sources in `idea-sources.md`.
 Each rescue must change something the reviewer can check. Rewording the same
 idea is not a rescue, and resubmitting it to the reviewer without new
 information breaks the progress rule in `../../acct-common/SKILL.md`.
+
+**After one repair,** send back: the original concern ID, the assumption
+that changed, the new evidence, and the uncertainty that remains. Only the
+affected dimensions are reopened. If the change is only verbal, stop and
+name what would resolve the concern. A move from a causal effect to a
+descriptive association is a change of claim: say so plainly to the owner.
+
+A worked example, from a vague prompt to a pilot decision and a re-review,
+is in `worked-example.md` (hypothetical).
 
 ## Patterns
 

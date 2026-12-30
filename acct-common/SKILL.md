@@ -17,6 +17,9 @@ reference only when the step in front of you needs it.
 | "Has this been done", "find closest papers", 有没有人做过 | `acct-literature-searcher` | Judge the idea |
 | "What is new in my area", "has anyone done this recently", 最新研究, 选题撞车检查 | `acct-literature-monitor` | One-off deep retrieval (searcher) or judging (reviewer) |
 
+An idea stated with no request ("here is my idea: ...") goes to
+`acct-idea-reviewer` in brief form, with an offer to develop it.
+
 A request that asks for two things ("find me ideas and tell me which is best")
 runs both owners in order: optimizer, then searcher, then reviewer. No extra
 permission round is needed between them.
@@ -62,7 +65,8 @@ position, email, co-authors or unpublished ideas. Write "the researcher" or
 ## Files
 
 Answer in the conversation by default. Save a file only when the owner asks;
-the exception is `acct-literature-monitor`, which always saves its report and
+the exception is `acct-literature-monitor`, which, each time it runs a scan (not when it
+only answers a question about an earlier scan), always saves its report and
 updates `monitor/seen.md`.
 Saved idea cards and reviews go to `work/` at the repository root, which is
 git-ignored so unpublished ideas never reach the remote.

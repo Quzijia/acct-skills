@@ -27,7 +27,10 @@ reported even when unwelcome.
    conference programmes, then forward citations of the closest known paper.
    Record each query.
 2. **Screen** by title and abstract. Keep a candidate when it shares two of
-   question, construct, setting or design with the idea.
+   question, construct, setting or design with the idea. Also keep a paper
+   that asks the same research question in any setting or method, and one
+   that uses the same scarce institutional shock (a design lead; sharing a
+   shock alone is not duplication).
 3. **Read** the research question, setting, design and main result of each
    kept candidate. When the publisher or SSRN page refuses access, first
    match the paper to an open version (SSRN record, NBER, repository,
@@ -56,7 +59,8 @@ In this order:
    appear to, labelled as such.
 4. **What remains new:** the specific question, setting, design or
    mechanism no paper read covers.
-5. **Coverage:** label, sources searched, queries used, unread leads.
+5. **Coverage:** label, sources searched, queries used, unread leads, and
+   any unresolved overlap with the next source to read.
 
 Hand the result to `acct-idea-optimizer` or `acct-idea-reviewer` when they
 asked for it. Do not score the idea or rewrite it.

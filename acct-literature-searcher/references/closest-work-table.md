@@ -24,6 +24,12 @@ Title-only leads go in the coverage block, not in the table.
 - **What remains new:** what the idea adds that this paper does not. If
   nothing, write "nothing found" and report it under "papers that hurt".
 
+**Discovery is not evidence.** A matching title is a lead to investigate. A
+close abstract is a provisional warning. A statement that a paper answers
+the question needs the question, setting, design and result read, and a
+sentence on why no incremental test survives. One paper in several versions
+is one row; name the version read and note any difference that matters.
+
 Order rows from closest to least close. Three to ten rows is normal; there
 is no quota.
 
@@ -50,7 +56,13 @@ Sources searched: (journals, SSRN, conference programmes, forward citations)
 Sources not searched, and why:
 Queries used:
 Unread leads: (title, outlet, why not read)
+Unresolved overlap: (a named paper that might answer the question and was
+  not read in the relevant part; "none" if none) and the next source to read
 ```
+
+"Unresolved overlap" is defined in
+`../../acct-common/references/evidence-and-privacy.md`. It is carried into
+the idea card and the review report unchanged.
 
 ## Example row (hypothetical)
 
