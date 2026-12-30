@@ -99,7 +99,16 @@ work/                       saved idea cards and reviews (never committed)
 - **Verdicts are advice on whether to invest more work**, never a prediction
   of acceptance.
 
+## Acknowledgements
+
+Thanks to [CCFA-Skills](https://github.com/mikubaka88/CCFA-Skills) by
+mikubaka88 and its contributors. We used that skill family, built for
+computer-science conference papers, as the reference for building this one
+for accounting research: the thin-entry, deep-reference structure, the
+separation of judging from developing, the evidence rules and the anchored
+review format all come from its design. The accounting content is new.
+
 ## License
 
-Adapted from an MIT-licensed project; see [NOTICE.md](NOTICE.md) and
-[LICENSE](LICENSE).
+MIT. CCFA-Skills is MIT licensed, and its copyright notice is kept in
+[LICENSE](LICENSE); see also [NOTICE.md](NOTICE.md).

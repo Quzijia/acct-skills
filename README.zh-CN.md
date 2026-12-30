@@ -87,6 +87,14 @@ work/                       保存的选题卡片与评审（不会提交）
 - **仅在 Claude 上测试过。** 技能是纯文本指令，其他模型应当可用，但尚未比较效果。
 - **结论只是“是否值得继续投入”的建议**，不是对录用的预测。
 
+## 致谢
+
+感谢 mikubaka88 及其贡献者的 [CCFA-Skills](https://github.com/mikubaka88/CCFA-Skills)。
+我们参考了这套面向计算机会议论文的技能，来构建这套会计研究技能：入口精简、知识下沉到
+参考文件的结构，评审与完善分离，证据规则，以及带锚点的评审格式，都来自它的设计。
+会计部分的内容是新写的。
+
 ## 许可
 
-改编自一个 MIT 许可的项目，见 [NOTICE.md](NOTICE.md) 和 [LICENSE](LICENSE)。
+MIT。CCFA-Skills 采用 MIT 许可，其版权声明保留在 [LICENSE](LICENSE) 中；另见
+[NOTICE.md](NOTICE.md)。

@@ -87,6 +87,14 @@ work/                       儲存的選題卡片與評審（不會提交）
 - **僅在 Claude 上測試過。** 技能是純文字指令，其他模型應當可用，但尚未比較效果。
 - **結論只是「是否值得繼續投入」的建議**，不是對錄用的預測。
 
+## 致謝
+
+感謝 mikubaka88 及其貢獻者的 [CCFA-Skills](https://github.com/mikubaka88/CCFA-Skills)。
+我們參考了這套面向電腦科學會議論文的技能，來建構這套會計研究技能：入口精簡、知識下沉到
+參考檔案的結構，評審與完善分離，證據規則，以及帶錨點的評審格式，都來自它的設計。
+會計部分的內容是新寫的。
+
 ## 授權
 
-改編自一個 MIT 授權的專案，見 [NOTICE.md](NOTICE.md) 和 [LICENSE](LICENSE)。
+MIT。CCFA-Skills 採用 MIT 授權，其版權聲明保留在 [LICENSE](LICENSE) 中；另見
+[NOTICE.md](NOTICE.md)。
