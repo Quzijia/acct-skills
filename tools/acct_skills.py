@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+SRC = REPO / "skills"  # skills and the shared folders they read
 SKILLS = [
     "acct-common",
     "acct-idea-optimizer",
@@ -35,7 +36,7 @@ SKILLS = [
 # Folders the skills read through relative paths. monitor/ is also written to.
 # profile/ is private (git-ignored) and is created on install if missing.
 SHARED = ["exemplars", "monitor", "profile"]
-PROFILE = REPO / "profile"
+PROFILE = SRC / "profile"
 # Optional connectors documented in docs/mcp-setup.md: name fragments to look for.
 CONNECTORS = {
     "browser the owner drives": ["playwright", "chrome-devtools", "claude-in-chrome"],
@@ -105,7 +106,7 @@ def place(target, mode, names, replace_existing):
     target.mkdir(parents=True, exist_ok=True)
     PROFILE.mkdir(exist_ok=True)
     for name in names:
-        src, dst = REPO / name, target / name
+        src, dst = SRC / name, target / name
         if not src.is_dir():
             raise SystemExit("Missing folder in repository: %s" % src)
         if dst.exists() or is_link(dst):

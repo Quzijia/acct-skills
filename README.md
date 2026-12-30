@@ -52,7 +52,8 @@ python tools/acct_skills.py install --agent claude
 | Agent | Command | What you get |
 |---|---|---|
 | Claude Code plugin | `/plugin marketplace add <owner>/<repo>`, then `/plugin install acct-skills@acct-skills` | All seven skills, invoked as `/acct-skills:acct-idea-reviewer` and so on |
-| Gemini CLI extension | `gemini extensions install https://github.com/<owner>/<repo>` | The repository with `GEMINI.md` loaded as context; the skills are followed through `AGENTS.md`, not registered as native skills |
+| Codex plugin | `codex plugin marketplace add <owner>/<repo>`, then install "Accounting Research Skills" from the Plugins directory | The seven skills from `skills/` |
+| Gemini CLI extension | `gemini extensions install https://github.com/<owner>/<repo>` | The seven skills from `skills/`, with `GEMINI.md` loaded as context |
 
 A plugin or extension is a read-only copy that is replaced on every update,
 so anything written beside the skills is lost: the field profile, the
@@ -60,17 +61,17 @@ monitor's memory and saved work. Use it to try the skills. For regular use,
 clone the repository and run the installer above, which links the skills to
 your working copy and keeps those folders.
 
-The installer links the seven skill folders plus `exemplars/`, `monitor/` and
-the private `profile/`
+Everything installable lives under `skills/`: the seven skills and the
+three folders they read. The installer links all ten
 into the agent's skills folder, so the repository stays the single source.
 Add `--mode copy` if links are not possible. Start a new session afterwards.
 
 Tested: link and copy installs on Windows into Claude Code, and the Claude
 Code plugin manifest with `claude plugin validate`. The Codex and Gemini
-folder locations and the Gemini extension file follow those tools'
-documentation as read on 2026-12-30; neither has been run end to end. Codex's
-own plugin format needs skills under a `skills/` folder, so no Codex plugin
-is shipped; use the installer.
+folder locations, the Codex plugin files and the Gemini extension file
+follow those tools' documentation as read on 2026-12-30; none of them has
+been run end to end, and the Codex marketplace entry uses a local path form
+that its documentation describes but does not show as an example.
 
 ## Update
 
@@ -88,11 +89,11 @@ command prints a cron line to add).
 
 ## Fit the skills to your field
 
-The published scope (`acct-common/references/research-scope.md`) is neutral:
+The published scope (`skills/acct-common/references/research-scope.md`) is neutral:
 any accounting area, public data, TAR, JAR and JAE. To fit the skills to
 your field, give `acct-field-adapter` papers from your area (PDFs in
-`exemplars/inbox/`, or uploaded in a chat). It writes a card per paper and a
-field profile into `profile/`, which is git-ignored and never published.
+`skills/exemplars/inbox/`, or uploaded in a chat). It writes a card per paper and a
+field profile into `skills/profile/`, which is git-ignored and never published.
 Every skill loads the profile after the default scope.
 
 - Fewer than 5 papers give cards only; 5 to 9 a provisional profile; 10 or
@@ -106,7 +107,7 @@ Every skill loads the profile after the default scope.
 
 Publisher sites refuse automated requests, so the searcher and monitor work
 at the access level the session really has
-(`acct-common/references/paper-access.md`):
+(`skills/acct-common/references/paper-access.md`):
 
 | Level | The session has | What to expect |
 |---|---|---|
@@ -135,22 +136,22 @@ matter. Expect level A or B there.
 ## Layout
 
 ```text
-acct-common/                shared rules, research scope, journal lenses
-acct-idea-optimizer/        idea generation and development
-acct-idea-reviewer/         idea assessment
-acct-literature-searcher/   closest-work search (one-off)
-acct-literature-monitor/    recurring watch of new work
-acct-paper-to-card/         one supplied paper into an exemplar card
-acct-field-adapter/         private field profile from your papers
-exemplars/                  21 paper cards, a synthesis, reading shortlists
-monitor/                    the monitor's memory and reports (local, not published)
-profile/                    your field profile and watchlist (local, not published)
+skills/acct-common/                shared rules, research scope, journal lenses
+skills/acct-idea-optimizer/        idea generation and development
+skills/acct-idea-reviewer/         idea assessment
+skills/acct-literature-searcher/   closest-work search (one-off)
+skills/acct-literature-monitor/    recurring watch of new work
+skills/acct-paper-to-card/         one supplied paper into an exemplar card
+skills/acct-field-adapter/         private field profile from your papers
+skills/exemplars/                  21 paper cards, a synthesis, reading shortlists
+skills/monitor/                    the monitor's memory and reports (local, not published)
+skills/profile/                    your field profile and watchlist (local, not published)
 evaluation/                 test cases and reviewer results
 docs/mcp-setup.md           optional connectors: setup, checks, removal
 tools/acct_skills.py        install, update, status, schedule, connectors, profile
 tools/build_bundle.py       bundles for web chat apps (writes dist/)
 tools/check_repo.py         checks run before publishing
-acct-literature-searcher/scripts/open_version.py   find SSRN and other open versions of a paper
+skills/acct-literature-searcher/scripts/open_version.py   find SSRN and other open versions of a paper
 AGENTS.md                   how any model uses the skills
 work/                       saved idea cards and reviews (never committed)
 ```

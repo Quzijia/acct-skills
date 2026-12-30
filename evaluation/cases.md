@@ -7,7 +7,7 @@ data, with no results.
 Three groups:
 
 - **Strong (S1 to S7):** the seven calibration exemplars, published in TAR, JAR
-  or JAE. Restated from their cards in `../exemplars/cards/`.
+  or JAE. Restated from their cards in `../skills/exemplars/cards/`.
 - **Tier (T1, T2):** good papers published outside the top three accounting
   journals. Used to test whether the reviewer separates tiers.
 - **Weak (W1 to W7):** synthetic weak ideas written for this evaluation, each
@@ -212,7 +212,7 @@ only the reviewer's scoring.
 ## Weak cases (synthetic)
 
 Each is written to look like a plausible proposal but to fail one named kill
-test from `../acct-idea-reviewer/references/kill-tests.md`.
+test from `../skills/acct-idea-reviewer/references/kill-tests.md`.
 
 ### W1. Sticky costs in Chinese listed firms
 *Built to fail K1 (known relation, new country, no new mechanism).*
@@ -488,7 +488,7 @@ case tests the decision rule, not the scoring.
 ## Held-out strong cases (not rubric anchors)
 
 Added 2026-12-30. Six papers published in TAR, JAR or JAE, taken from
-`../exemplars/Reading-Shortlist-Labor-Cluster.md`. None was used to write
+`../skills/exemplars/Reading-Shortlist-Labor-Cluster.md`. None was used to write
 the rubric's anchors. Each is restated as the idea would have looked before
 the paper existed, with no results. Citations were verified through
 Crossref and OpenAlex.

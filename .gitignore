@@ -1,6 +1,6 @@
 # Owner drops paper PDFs here; never commit them.
-exemplars/inbox/*
-!exemplars/inbox/.gitkeep
+skills/exemplars/inbox/*
+!skills/exemplars/inbox/.gitkeep
 *.pdf
 *.zip
 
@@ -16,12 +16,12 @@ __MACOSX/
 .playwright-mcp/
 
 # The owner's monitoring activity stays local.
-monitor/reports/*
-!monitor/reports/.gitkeep
-monitor/seen.md
+skills/monitor/reports/*
+!skills/monitor/reports/.gitkeep
+skills/monitor/seen.md
 
 # Private field profile, built by acct-field-adapter.
-profile/
+skills/profile/
 
 # Web-chat bundles, built by tools/build_bundle.py.
 dist/

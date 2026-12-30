@@ -11,7 +11,7 @@ the same journal description and answers normally. Standard library only;
 nothing about the owner is sent.
 
 The output is the publisher's text: summarise it in your own words in
-acct-common/references/journal-lenses.md, with the page and the date.
+skills/acct-common/references/journal-lenses.md, with the page and the date.
 """
 import argparse
 import html

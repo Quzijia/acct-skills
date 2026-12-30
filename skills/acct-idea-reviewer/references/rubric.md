@@ -54,7 +54,7 @@ Anchors describe the **shape** of an idea at each level. The exemplar cards
 named as comparables illustrate those shapes; they are not "closest work" for
 an idea being reviewed unless the idea asks the same question. In ordinary
 use, if an exemplar card does answer the idea's question, it counts as
-supplied closest work under K7. In the evaluation in `../../evaluation/`,
+supplied closest work under K7. In the evaluation in `../../../evaluation/`,
 cases restated from cards are judged as if the card did not exist.
 
 The descriptions of 5 draw on what the seven calibration exemplars share

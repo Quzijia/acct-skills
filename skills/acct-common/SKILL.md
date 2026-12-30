@@ -74,6 +74,6 @@ position, email, co-authors or unpublished ideas. Write "the researcher" or
 Answer in the conversation by default. Save a file only when the owner asks;
 the exception is `acct-literature-monitor`, which, each time it runs a scan (not when it
 only answers a question about an earlier scan), always saves its report and
-updates `monitor/seen.md` (both git-ignored).
+updates `skills/monitor/seen.md` (both git-ignored).
 Saved idea cards and reviews go to `work/` at the repository root, which is
 git-ignored so unpublished ideas never reach the remote.

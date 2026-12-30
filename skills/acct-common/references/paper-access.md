@@ -51,9 +51,9 @@ the abstracts or PDFs of the closest three to five papers.
   only, it is still level B.
 
 **Level C: shell and network.**
-- Run `acct-literature-searcher/scripts/open_version.py` and the calls in
+- Run `skills/acct-literature-searcher/scripts/open_version.py` and the calls in
   section 3 directly.
-- Download open PDFs into `exemplars/inbox/` (never committed; a temporary
+- Download open PDFs into `skills/exemplars/inbox/` (never committed; a temporary
   folder if the repository must not be written to) and read them as files.
   Reading a PDF needs a PDF library or an installed command-line extractor
   (for example `pdftotext`); the Python standard library has neither. Check

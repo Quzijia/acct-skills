@@ -19,26 +19,27 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DIST = REPO / "dist"
-SKILLS = sorted(p.name for p in REPO.glob("acct-*") if (p / "SKILL.md").exists())
-SYNTHESIS = REPO / "exemplars" / "Exemplar-Synthesis.md"
+SRC = REPO / "skills"
+SKILLS = sorted(p.name for p in SRC.glob("acct-*") if (p / "SKILL.md").exists())
+SYNTHESIS = SRC / "exemplars" / "Exemplar-Synthesis.md"
 PRIVATE = ("profile", "work", "monitor", "dist")
 REF = re.compile(r"`((?:\.\./)*[A-Za-z0-9_./-]+\.(?:md|py))`")
 
 
 def files_of(skill):
-    d = REPO / skill
+    d = SRC / skill
     return [d / "SKILL.md"] + sorted((d / "references").glob("*.md")) + sorted((d / "scripts").glob("*.py"))
 
 
 def rel(p):
-    return p.relative_to(REPO).as_posix()
+    return p.relative_to(SRC).as_posix() if SRC in p.parents else p.relative_to(REPO).as_posix()
 
 
 def rewrite(text, base):
     def fix(m):
         target = (base / m.group(1)).resolve()
         try:
-            r = target.relative_to(REPO).as_posix()
+            r = target.relative_to(SRC).as_posix()
         except ValueError:
             return m.group(0)
         return "`%s`" % r if target.exists() or r.split("/")[0] in PRIVATE else m.group(0)
@@ -81,12 +82,12 @@ def zip_skill(skill):
     wanted = {}
     for f in files_of(skill):
         text = f.read_text(encoding="utf-8")
-        depth = len(f.relative_to(REPO / skill).parts) - 1
+        depth = len(f.relative_to(SRC / skill).parts) - 1
         if f.suffix == ".md":
             for m in REF.finditer(text):
                 target = (f.parent / m.group(1)).resolve()
                 try:
-                    r = target.relative_to(REPO)
+                    r = target.relative_to(SRC)
                 except ValueError:
                     continue
                 if r.parts[0] == skill or r.parts[0] in PRIVATE or not target.is_file():
@@ -101,7 +102,7 @@ def zip_skill(skill):
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for key, val in wanted.items():
             if isinstance(key, tuple):
-                z.writestr("%s/%s" % (skill, key[1].relative_to(REPO / skill).as_posix()), val)
+                z.writestr("%s/%s" % (skill, key[1].relative_to(SRC / skill).as_posix()), val)
             else:
                 z.write(val, "%s/_shared/%s" % (skill, key))
     return out

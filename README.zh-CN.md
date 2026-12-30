@@ -50,19 +50,20 @@ python tools/acct_skills.py install --agent claude
 | 智能体 | 命令 | 得到什么 |
 |---|---|---|
 | Claude Code 插件 | `/plugin marketplace add <owner>/<repo>`，然后 `/plugin install acct-skills@acct-skills` | 全部七个技能，以 `/acct-skills:acct-idea-reviewer` 等形式调用 |
-| Gemini CLI 扩展 | `gemini extensions install https://github.com/<owner>/<repo>` | 仓库内容，并把 `GEMINI.md` 作为上下文加载；技能通过 `AGENTS.md` 使用，不会注册为原生技能 |
+| Codex 插件 | `codex plugin marketplace add <owner>/<repo>`，然后在插件目录中安装“Accounting Research Skills” | `skills/` 中的七个技能 |
+| Gemini CLI 扩展 | `gemini extensions install https://github.com/<owner>/<repo>` | `skills/` 中的七个技能，并把 `GEMINI.md` 作为上下文加载 |
 
 插件和扩展是只读副本，每次更新都会被替换，所以写在技能旁边的内容会丢失：领域画像、
 追踪记录和保存的工作。适合试用。日常使用请克隆仓库并运行上面的安装器，它把技能链接到
 你的工作副本，这些目录得以保留。
 
-安装器把七个技能目录以及 `exemplars/`、`monitor/` 和私有的 `profile/` 链接到智能体的 skills
+安装器把七个技能目录以及 `skills/exemplars/`、`skills/monitor/` 和私有的 `skills/profile/` 链接到智能体的 skills
 目录，仓库始终是唯一来源。无法创建链接时加上 `--mode copy`。安装后请开启新会话。
 
 已测试：Windows 上向 Claude Code 的链接安装和复制安装，以及用 `claude plugin validate`
-校验 Claude Code 插件清单。Codex 和 Gemini 的目录位置及 Gemini 扩展文件依据这两个工具
-2026-12-30 的文档，均未完整实测。Codex 自己的插件格式要求技能放在 `skills/` 目录下，
-因此没有提供 Codex 插件，请使用安装器。
+校验 Claude Code 插件清单。Codex 和 Gemini 的目录位置、Codex 插件文件和 Gemini 扩展文件
+依据这两个工具 2026-12-30 的文档，均未完整实测；Codex 市场条目使用的本地路径写法在其文档中
+有说明但没有示例。
 
 ## 更新
 
@@ -79,9 +80,9 @@ Linux 上会打印一行 cron 配置供你添加）。
 
 ## 按你的领域调整
 
-仓库中发布的范围（`acct-common/references/research-scope.md`）是中性的：任何会计领域、
+仓库中发布的范围（`skills/acct-common/references/research-scope.md`）是中性的：任何会计领域、
 公开数据、TAR/JAR/JAE。要让技能适配你的领域，把你领域的论文交给 `acct-field-adapter`
-（PDF 放在 `exemplars/inbox/`，或在聊天中上传）。它为每篇论文写一张卡片，并在 `profile/`
+（PDF 放在 `skills/exemplars/inbox/`，或在聊天中上传）。它为每篇论文写一张卡片，并在 `skills/profile/`
 中生成领域画像；该目录被 git 忽略，不会发布。每个技能在默认范围之后加载这份画像。
 
 - 少于 5 篇只生成卡片；5 到 9 篇生成“暂定”画像；10 篇以上（其中 5 篇通读）生成完整画像。
@@ -92,7 +93,7 @@ Linux 上会打印一行 cron 配置供你添加）。
 ## 论文获取与可选连接器
 
 出版商网站拒绝自动访问，因此检索和追踪技能按会话实际具备的获取级别工作
-（`acct-common/references/paper-access.md`）：
+（`skills/acct-common/references/paper-access.md`）：
 
 | 级别 | 会话具备 | 可以期待 |
 |---|---|---|
@@ -117,16 +118,16 @@ python tools/build_bundle.py
 ## 目录结构
 
 ```text
-acct-common/                共享规则、研究范围、期刊视角
-acct-idea-optimizer/        选题生成与完善
-acct-idea-reviewer/         选题评审
-acct-literature-searcher/   最接近文献检索（一次性）
-acct-literature-monitor/    新文献持续追踪
-acct-paper-to-card/         把一篇论文做成范例卡片
-acct-field-adapter/         根据你的论文建立私有领域画像
-exemplars/                  21 张论文卡片、综合分析、阅读清单
-monitor/                    追踪技能的记录与报告（仅本地，不发布）
-profile/                    你的领域画像和追踪清单（仅本地，不发布）
+skills/acct-common/                共享规则、研究范围、期刊视角
+skills/acct-idea-optimizer/        选题生成与完善
+skills/acct-idea-reviewer/         选题评审
+skills/acct-literature-searcher/   最接近文献检索（一次性）
+skills/acct-literature-monitor/    新文献持续追踪
+skills/acct-paper-to-card/         把一篇论文做成范例卡片
+skills/acct-field-adapter/         根据你的论文建立私有领域画像
+skills/exemplars/                  21 张论文卡片、综合分析、阅读清单
+skills/monitor/                    追踪技能的记录与报告（仅本地，不发布）
+skills/profile/                    你的领域画像和追踪清单（仅本地，不发布）
 evaluation/                 测试案例与评审结果
 docs/mcp-setup.md           可选连接器：设置、检查、移除
 tools/acct_skills.py        安装、更新、状态、定时、连接器、画像

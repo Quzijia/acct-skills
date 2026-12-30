@@ -1,6 +1,6 @@
 # Field Profile Format
 
-The file `profile/field-profile.md` at the repository root. Every skill
+The file `skills/profile/field-profile.md` in the `skills/` folder. Every skill
 loads it after the default scope. Keep it under about 200 lines.
 
 ## Thresholds
@@ -58,7 +58,7 @@ or JAE. Listed for the owner's information: the reviewer's rubric anchors
 do not change)
 ```
 
-`profile/watchlist.local.md` holds the monitor's public watch terms,
+`skills/profile/watchlist.local.md` holds the monitor's public watch terms,
 tracked papers, authors and series, and "Ideas under watch" in public terms,
 under the same headings as
 `../../acct-literature-monitor/references/watchlist.md`. It replaces the
@@ -85,7 +85,7 @@ Rules for inference:
 - Above about 20 cards, cite papers by first author and year to stay within
   the length limit.
 
-`profile/profile-log.md` holds one row per run: date, papers used, reading
+`skills/profile/profile-log.md` holds one row per run: date, papers used, reading
 depth, what was added.
 
 ## How each skill uses the profile

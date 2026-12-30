@@ -63,7 +63,7 @@ model for length and tone: about one page, plain sentences, bullets.
    "Identification" from a section that was not read.
 3. Outlet and year verified, or marked "not verified".
 4. No sentence copied from the paper.
-5. If saved to `exemplars/cards/`: add a row to the table in
+5. If saved to `skills/exemplars/cards/`: add a row to the table in
    `../../exemplars/README.md` (outlet, role, cluster). Role is
    "Calibration" only for a verified TAR, JAR or JAE paper; otherwise
    "Pattern".

@@ -37,7 +37,7 @@ def tracked():
 
 def main():
     problems = []
-    for skill in sorted(REPO.glob("acct-*/SKILL.md")):
+    for skill in sorted(REPO.glob("skills/acct-*/SKILL.md")):
         text = skill.read_text(encoding="utf-8")
         n = len(text.splitlines())
         if n > 120:
@@ -46,7 +46,7 @@ def main():
         keys = re.findall(r"^([A-Za-z_-]+):", m.group(1), re.M) if m else []
         if sorted(keys) != ["description", "name"]:
             problems.append("%s: frontmatter keys %s (need name, description)" % (skill.relative_to(REPO), keys))
-    for f in sorted(list(REPO.glob("acct-*/SKILL.md")) + list(REPO.glob("acct-*/references/*.md"))):
+    for f in sorted(list(REPO.glob("skills/acct-*/SKILL.md")) + list(REPO.glob("skills/acct-*/references/*.md"))):
         for ref in sorted(set(REF.findall(f.read_text(encoding="utf-8")))):
             if "/" not in ref and not (f.parent / ref).exists():
                 continue  # a bare file name mentioned in prose
@@ -57,18 +57,18 @@ def main():
                 r = ref
             if any(s in r for s in SKIP_REF) or "{" in ref:
                 continue
-            if not target.exists() and not (REPO / ref).exists():
+            if not target.exists() and not (REPO / ref).exists() and not (REPO / "skills" / ref).exists():
                 problems.append("%s: names missing file %s" % (f.relative_to(REPO), ref))
     version = (REPO / "VERSION").read_text(encoding="utf-8").strip()
-    for manifest in (".claude-plugin/plugin.json", "gemini-extension.json"):
+    for manifest in (".claude-plugin/plugin.json", "gemini-extension.json", "plugin.json"):
         m = REPO / manifest
         if m.exists():
             import json
             data = json.loads(m.read_text(encoding="utf-8"))
             if data.get("version") != version:
                 problems.append("%s: version %s differs from VERSION %s" % (manifest, data.get("version"), version))
-            listed = sorted(s.lstrip("./") for s in data.get("skills", []))
-            have = sorted(p.parent.name for p in REPO.glob("acct-*/SKILL.md"))
+            listed = sorted(s.split("/")[-1] for s in data.get("skills", []))
+            have = sorted(p.parent.name for p in REPO.glob("skills/acct-*/SKILL.md"))
             if "skills" in data and listed != have:
                 problems.append("%s: skills list does not match the skill folders" % manifest)
     files = tracked()
@@ -96,7 +96,7 @@ def main():
         for p in problems:
             print("  " + p)
         sys.exit(1)
-    print("OK: %d tracked files checked, %d skills" % (len(files), len(list(REPO.glob("acct-*/SKILL.md")))))
+    print("OK: %d tracked files checked, %d skills" % (len(files), len(list(REPO.glob("skills/acct-*/SKILL.md")))))
 
 
 if __name__ == "__main__":

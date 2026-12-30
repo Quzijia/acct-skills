@@ -7,26 +7,26 @@ natively, and for anyone working inside this repository.
 
 ## How to use the skills without native skill support
 
-1. Read `acct-common/SKILL.md` and `acct-common/references/research-scope.md`.
+1. Read `skills/acct-common/SKILL.md` and `skills/acct-common/references/research-scope.md`.
 2. Pick the skill by the request:
 
    | Request | Read and follow |
    |---|---|
-   | Find or develop research ideas | `acct-idea-optimizer/SKILL.md` |
-   | Judge an idea | `acct-idea-reviewer/SKILL.md` |
-   | One-off search for the closest papers | `acct-literature-searcher/SKILL.md` |
-   | What is new over time; recurring novelty watch | `acct-literature-monitor/SKILL.md` |
-   | Turn one paper into an exemplar card | `acct-paper-to-card/SKILL.md` |
-   | Fit the skills to a field from supplied papers | `acct-field-adapter/SKILL.md` |
+   | Find or develop research ideas | `skills/acct-idea-optimizer/SKILL.md` |
+   | Judge an idea | `skills/acct-idea-reviewer/SKILL.md` |
+   | One-off search for the closest papers | `skills/acct-literature-searcher/SKILL.md` |
+   | What is new over time; recurring novelty watch | `skills/acct-literature-monitor/SKILL.md` |
+   | Turn one paper into an exemplar card | `skills/acct-paper-to-card/SKILL.md` |
+   | Fit the skills to a field from supplied papers | `skills/acct-field-adapter/SKILL.md` |
 
 3. Follow that file's workflow. Open a file under its `references/` only
    when a step points to it. Paths inside a skill are relative to that
    skill's folder.
 4. Tools: follow the access levels in
-   `acct-common/references/paper-access.md` (A: conversation only; B: web
+   `skills/acct-common/references/paper-access.md` (A: conversation only; B: web
    search and uploads; C: shell and network; D: C plus connectors the owner
    enabled). Test the level; do not assume it. Never fill a gap from memory.
-5. If `profile/field-profile.md` exists, load it after the scope.
+5. If `skills/profile/field-profile.md` exists, load it after the scope.
 
 ## Using the skills in a web chat
 
@@ -47,11 +47,14 @@ natively, and for anyone working inside this repository.
 
 ## Working on the repository itself
 
+- Skills and the folders they read (`exemplars/`, `monitor/`, `profile/`)
+  all live under `skills/` as siblings, so the relative paths between them
+  hold wherever the folder is installed. Do not move one out.
 - Each `SKILL.md` stays under 120 lines; knowledge lives in `references/`.
 - Frontmatter holds only `name` and `description`.
 - After changing the reviewer's rubric, kill tests or bands, rerun the
   blind evaluation described in `evaluation/results.md` and log the change in
-  `acct-idea-reviewer/references/calibration.md`.
+  `skills/acct-idea-reviewer/references/calibration.md`.
 - Bump `VERSION` when skill behavior changes, and set the same version in
-  `.claude-plugin/plugin.json` and `gemini-extension.json`
+  `.claude-plugin/plugin.json`, `plugin.json` and `gemini-extension.json`
   (`python tools/check_repo.py` fails if they differ).

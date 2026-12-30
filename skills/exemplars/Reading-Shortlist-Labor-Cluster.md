@@ -6,7 +6,7 @@ text could not be retrieved automatically. Do not use them to calibrate the
 reviewer until the full paper has been read and a proper card written.
 
 To turn an entry into a card: download the PDF, place it in
-`exemplars/inbox/`, and ask for a card in the standard format.
+`skills/exemplars/inbox/`, and ask for a card in the standard format.
 
 ## Top-three accounting journals
 
@@ -69,4 +69,4 @@ the same paper under a changed title: OpenAlex resolves the article and SSRN
 record 4100807 to one work, with the same four authors. The article was not
 read. Entry 3: OpenAlex lists the publisher copy as closed, not open access.
 Entries 1 to 6 are restated as held-out cases HO1 to HO6 in
-`../evaluation/cases.md`, mostly from abstracts.
+`../../evaluation/cases.md`, mostly from abstracts.

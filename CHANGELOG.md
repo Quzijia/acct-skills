@@ -2,6 +2,11 @@
 
 Built from the git history. Newest first. Versions are those in `VERSION`.
 
+## 0.5.0 (2026-12-30)
+
+- Layout change: the seven skills and the folders they read (`exemplars/`, `monitor/`, `profile/`) now live under `skills/`, the location Codex plugins and Gemini extensions require. Relative paths between them are unchanged. Re-run the installer after updating.
+- Codex plugin files (`plugin.json`, `.agents/plugins/marketplace.json`) added.
+
 ## 0.4.2 (2026-12-30)
 
 - Evaluation: field-adapter test on five auditing papers; six held-out strong cases (HO1 to HO6) from the labor shortlist, mostly at abstract level.

@@ -228,7 +228,7 @@ All tests used one model family.
 ## Proposal revision and regression run (2026-12-30, version 0.3.0)
 
 The rules were revised in the 0.3.0 idea-improvement revision
-(revision log in `../acct-idea-reviewer/references/calibration.md`). Weights
+(revision log in `../skills/acct-idea-reviewer/references/calibration.md`). Weights
 and bands were not changed.
 
 **What was run.** One blind run of the 15 regression cases G1 to G4, L1 to
@@ -376,7 +376,7 @@ automated request. They have not yet been run through the reviewer.
 
 Instruction problems these runs exposed, fixed afterwards and not re-tested:
 cards are drafts until the owner agrees to save; a provisional profile
-drafts and holds the other sections; the optimizer reads `profile/cards/`;
+drafts and holds the other sections; the optimizer reads `skills/profile/cards/`;
 S5 no longer names two markets; anchors are TAR, JAR and JAE only; an
 abstract-only paper does not count towards the thresholds; an installed
 command-line PDF extractor counts for reading a PDF; the local watchlist
