@@ -86,7 +86,7 @@ work/                       saved idea cards and reviews (never committed)
 - **Small calibration base.** The reviewer's top anchors rest on seven
   published papers, four from one journal.
 - **JAE's scope comes from the publisher's catalogue page.** Its guide for
-  authors on ScienceDirect refused automated access and was not read.
+  authors is summarised from a paraphrase the owner supplied, not read directly.
 - **Evaluation is limited.** Weak test cases are synthetic, strong cases
   are also the rubric's anchors, and the 0.3.0 rule revision was tested only on 15 regression cases written for it.
   See `evaluation/results.md`.

@@ -97,12 +97,44 @@ How to use it:
   `Banker-Byzalov-Chen-2013-Employment-Protection-and-Cost-Behavior.md`: an
   archival test of an economic explanation (adjustment costs) for an
   accounting regularity. It matches the stated orientation.
-- Not known from the journal: submission policies, fees, data and code
-  requirements, article types, editors. Do not state them. To add them,
-  open
-  <https://www.sciencedirect.com/journal/journal-of-accounting-and-economics/publish/guide-for-authors>
-  in your own browser, save the text to `work/jae-guide.txt`, and
-  summarise it here.
+
+**Guide for authors: supplied, not read by the skills.** The owner supplied a
+paraphrased summary of the guide for authors on ScienceDirect and of
+Elsevier's research data guidelines, checked 2026-12-30 and saved as
+`work/jae-guide.txt` (git-ignored). The points below come from that
+summary, not from the pages themselves. Recheck the current guide, and any
+request from the editor, at submission.
+
+- **Research data and code:** the journal applies Elsevier's "Option B".
+  Authors are encouraged to deposit supporting materials (data, software,
+  analysis code, models, protocols) in a suitable repository and link the
+  data set at submission. Where sharing is not feasible, the restriction is
+  explained at submission and that statement accompanies the published
+  paper. There is no blanket duty to publish every data set or code file.
+  Citing data sets in the text and reference list is encouraged.
+- **Submission:** all authors approve; no simultaneous submission
+  elsewhere; a preprint is permitted. Unsolicited new manuscripts carry a
+  submission fee of USD 750; resubmissions are free. Editors may decline a
+  paper before external review.
+- **Review:** double-anonymized. The identifying title page is separate
+  from the manuscript, and supplements carry no identifying details.
+- **Format:** editable source files (LaTeX also needs a PDF); an abstract
+  of at most 250 words; 1 to 7 English keywords; a separate highlights file
+  of 3 to 5 bullets, each at most 85 characters with spaces.
+- **Declarations:** competing interests and funding; use of generative AI
+  in preparing the manuscript is disclosed before the references at
+  initial submission (routine grammar, spelling and reference checks are
+  exempt).
+
+What this means for an idea:
+
+- A design that depends on licensed data (CSMAR, WRDS) is not ruled out:
+  a redistribution restriction is explained, not disqualifying. Judge
+  access, measurement quality and redistribution rights separately.
+- For licensed data, plan to record the product, extraction date, fields,
+  joins, sample filters and access route, and to keep reproducible scripts
+  with a README. Check what the licence permits before promising to share.
+- Not known: article types and editors. Do not state them.
 
 ## Working heuristics for journal fit
 

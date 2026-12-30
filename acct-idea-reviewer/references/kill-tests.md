@@ -30,6 +30,10 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
   data set counts only if it changes what can be learned: a new mechanism, a
   newly observable construct, or a test the original could not run. A new
   variable dropped into an established template is not a second source.
+- **K5 is about measurement, not sharing.** K5 fails when the variable
+  cannot be measured with data the owner can get. A licence that forbids
+  redistributing the data is not a K5 failure; note it under data and
+  measurement as a sharing restriction to explain at submission.
 - **K6 needs facts.** A confounding event must be named and dated from a
   source. "Something else might have happened" is not a K6 failure; it is a
   question for the identification lens. When a specific candidate confound
