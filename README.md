@@ -22,6 +22,14 @@ answer comes back in the same language.
 `acct-common` holds the shared rules and the default scope; the others
 load it themselves.
 
+Examples for the monitor:
+
+- "What is new in cost behavior research in the last 30 days?"
+- "Check whether anyone has recently done this idea: <public terms>."
+- "Which new papers cite Banker, Byzalov and Chen 2013?"
+
+Scans run only when asked; nothing is scheduled.
+
 ## Install (one command)
 
 Needs Git and Python 3.8 or later. From the repository folder:

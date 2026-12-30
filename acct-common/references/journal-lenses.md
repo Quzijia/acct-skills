@@ -151,10 +151,11 @@ These are judgments, not journal statements:
 
 ## Scope note
 
-The research scope is archival financial accounting and capital markets.
-Lenses for tax, auditing-only, experimental and analytical work are outside
-the current scope and need not be developed further; the short experimental
-and analytical lenses below are kept only for reading other people's papers.
+The lenses in this file were written for archival financial accounting and
+capital-markets work, the area of the exemplar set. The default scope is now
+any accounting area, so lenses for tax, auditing, experimental and
+analytical work are thin: the short experimental and analytical notes below
+are a starting point, and a field profile may add questions for its area.
 
 ## Method lenses
 

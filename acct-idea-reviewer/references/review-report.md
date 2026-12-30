@@ -91,7 +91,7 @@ For a K11 idea, in place of sections 2 to 9:
 
 ```text
 out of scope (K11): {reason in one sentence}
-Ingredient that would transfer to non-financial firms: {from the card, or "none identified"}
+Ingredient that would transfer to an in-scope setting: {from the card, or "none identified"}
 ```
 
 No scores, band, verdict, confidence or ranking. Do not invent a

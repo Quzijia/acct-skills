@@ -169,7 +169,7 @@ found in run 2"):
 | K7 and K10 boundaries | Stated | `kill-tests.md` |
 | JAE fit unreachable | Capped at 4 until JAE's page is read | `rubric.md` |
 | Two journals, model plus archival test | Score better fit; credit model under mechanism | `rubric.md` |
-| Counts disagreed (20 vs 21 cards, unnamed calibration set) | Corrected; seven calibration papers listed | `rubric.md`, `journal-lenses.md`, `owner-profile.md` |
+| Counts disagreed (20 vs 21 cards, unnamed calibration set) | Corrected; seven calibration papers listed | `rubric.md`, `journal-lenses.md`, the scope file (then `owner-profile.md`, now `research-scope.md`) |
 
 **Not yet verified:** these run-2 fixes have not been tested by a third
 blind run. The K4 change should lift S2 and S3 slightly; whether it also
