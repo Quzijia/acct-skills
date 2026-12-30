@@ -29,7 +29,11 @@ reported even when unwelcome.
 2. **Screen** by title and abstract. Keep a candidate when it shares two of
    question, construct, setting or design with the idea.
 3. **Read** the research question, setting, design and main result of each
-   kept candidate. If only the abstract can be reached, keep the paper in
+   kept candidate. When the publisher or SSRN page refuses access, first
+   match the paper to an open version (SSRN record, arXiv, NBER, repository,
+   author page) as in `references/search-sources.md` section 2a; run
+   `python scripts/open_version.py --doi {DOI}` or `--title "{title}"`.
+   If only the abstract can be reached, keep the paper in
    the table marked `abstract only` with provisional overlap; a title alone
    stays an unread lead.
 4. **Fill** the table in `references/closest-work-table.md`. Separate what

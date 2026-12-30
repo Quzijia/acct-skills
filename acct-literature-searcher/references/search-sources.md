@@ -40,6 +40,56 @@ papers, often years before publication. Search titles and abstracts with the
 query clusters below, sorted by date. Note the version date of each paper
 read; working papers change.
 
+## 2a. Finding a readable version of a blocked paper
+
+Publisher pages and SSRN's own pages refuse automated access. Before
+settling for `abstract only`, match the paper to an open version. Do this
+for every paper that would enter the closest-work table.
+
+One command runs the three index lookups below (checked 2026-12-30):
+
+```text
+python ../scripts/open_version.py --doi {DOI}
+python ../scripts/open_version.py --title "{exact public title}" --abstract
+```
+
+The script is in this skill's `scripts/` folder (path shown relative to this
+file) and needs only Python 3.8+. An agent that cannot run Python makes the
+same calls directly.
+
+| Step | Call | What it gives |
+|---|---|---|
+| 1. All versions of the work | `https://api.openalex.org/works/doi:{DOI}` or `...works?filter=title.search:{title}`; read `locations` and `open_access.oa_url` | Each location with version (`submittedVersion` = working paper, `publishedVersion` = journal) and whether it is open. A published article usually lists its SSRN and arXiv versions here. |
+| 2. SSRN record by title | `https://api.crossref.org/prefixes/10.2139/works?query.title={title}&rows=5` | The SSRN DOI and, for many records, the abstract. |
+| 3. arXiv | `https://export.arxiv.org/api/query?search_query=ti:"{title}"` | A PDF that downloads without restriction (`https://arxiv.org/pdf/{id}`). More accounting and finance papers are posted here since 2024. |
+| 4. NBER | `https://www.nber.org/api/v1/working_page_listing/contentType/working_paper/_/_/search?q={terms}` | Working paper pages; abstracts are open, PDFs often open. |
+| 5. RePEc / IDEAS | `https://ideas.repec.org/cgi-bin/htsearch?q={terms}` | Links to working-paper series and repository copies. |
+| 6. Authors' and university pages | Web search on the exact title in quotes plus `pdf`; the authors' faculty pages; institutional repositories | Often the latest draft. |
+
+Reading order: an open PDF (arXiv, NBER, repository, author page, or an
+open-access journal copy) is read as a file and gives depth `read`, naming
+the version and its date. If only an abstract is reachable (OpenAlex or
+Crossref), the depth is `abstract only`. If nothing is reachable, list the
+paper under "Unread leads" with the links found, so the owner can open it
+in a browser or supply the PDF.
+
+Rules:
+
+- A title match is a lead. Confirm authors and year before treating a
+  working paper and an article as the same paper; titles change between
+  versions.
+- A working-paper version may differ from the published one. Say which
+  version was read; the published version governs when the two disagree.
+- An "open" flag in OpenAlex on a publisher or SSRN link does not mean the
+  page will answer an automated request. If it refuses, move to the next
+  location. Do not use stealth fetchers, proxies or shadow libraries to get
+  around a refusal.
+- Unpaywall needs an email address in each request and Semantic Scholar and
+  CORE rate-limit requests without a key (both returned HTTP 429 on
+  2026-12-30). Do not send the owner's email to any of them.
+- Record in the coverage block which papers were matched to an open
+  version and which were not.
+
 ## 3. Conference programmes
 
 Recent programmes show what is in the pipeline but not yet on SSRN. Look for

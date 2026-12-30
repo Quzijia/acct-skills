@@ -96,8 +96,16 @@ change:
 - SSRN refuses automated access to both abstract pages and PDFs.
 - University-hosted PDFs of published papers are often retrievable.
 
-When full text cannot be retrieved, say so, grade from the abstract as
-provisional, and list the paper for the owner to download.
+Before settling for the abstract of a paper graded medium or high overlap,
+match it to an open version (SSRN record, arXiv, NBER, repository, author
+page): follow section 2a of
+`../../acct-literature-searcher/references/search-sources.md`, or run
+`python ../../acct-literature-searcher/scripts/open_version.py --doi {DOI}`.
+Do not use stealth fetchers or shadow libraries to get around a refusal.
+
+When full text still cannot be retrieved, say so, grade from the abstract as
+provisional, and list the paper with the links found for the owner to
+download.
 
 ## Source quality
 
