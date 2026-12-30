@@ -1,8 +1,57 @@
 # Closest-Work Table
 
-> Status: skeleton (v0.1). Guidance to be written.
+The searcher's main output. One row per paper that was read in the relevant
+part. Unread leads go in the coverage block, not in the table.
 
 | Paper (year, outlet, link) | Question | Setting and design | What it already shows | Overlap with the idea | What remains new |
 |---|---|---|---|---|---|
 
-Working papers count. A forthcoming paper that answers the question is a finding and must be reported.
+## How to fill each column
+
+- **Paper (year, outlet, link):** authors, year, outlet with status
+  (published / forthcoming / working paper, with version date), and a
+  stable link (DOI or SSRN page).
+- **Question:** the paper's own research question, in one sentence.
+- **Setting and design:** country, period, sample, data source, and the
+  identification (for example, "staggered DiD on state adoption, 2001 to
+  2015, Compustat").
+- **What it already shows:** the main finding and the mechanism tests that
+  succeeded. Facts from the paper only.
+- **Overlap with the idea:** which of question, construct, setting, design
+  and mechanism coincide. This column is inference; say so where unclear.
+- **What remains new:** what the idea adds that this paper does not. If
+  nothing, write "nothing found" and report it under "papers that hurt".
+
+Order rows from closest to least close. Three to ten rows is normal; there
+is no quota.
+
+## Overlap levels
+
+Use one word in the verdict paragraph:
+
+- **Answered:** a paper asks the same question in a comparable setting with
+  a credible design. The idea needs a new question, setting or mechanism.
+- **Partly answered:** the question is asked but in another setting, with a
+  weaker design, or without the mechanism. The increment must be stated
+  against this paper.
+- **Open:** no paper read asks the question. This is a finding about the
+  search, not proof of novelty; the coverage label limits it.
+
+## Coverage block
+
+```text
+Coverage: searched / partly searched / supplied-only / unsearched
+Date of search:
+Sources searched: (journals, SSRN, conference programmes, forward citations)
+Sources not searched, and why:
+Queries used:
+Unread leads: (title, outlet, why not read)
+```
+
+## Example row (hypothetical)
+
+| Paper (year, outlet, link) | Question | Setting and design | What it already shows | Overlap with the idea | What remains new |
+|---|---|---|---|---|---|
+| Author A and Author B (20XX, journal, DOI) | Does X raise Y? | US, 2000 to 2015, cross-sectional | X associated with Y | Same construct and outcome | A shock to X; a mechanism test |
+
+This row is invented to show the format. Real rows must be verified papers.
