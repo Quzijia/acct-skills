@@ -198,9 +198,9 @@ acquisition findings).
 
 ## S5. Institutional feature of one market
 
-A feature of China or of the United States (the two markets in the research
-scope) that creates variation or a sharper test, including a comparison
-between the two: the same activity under different rules (for example,
+A feature of one market (any market the scope or the field profile allows)
+that creates variation or a sharper test, including a comparison between
+two markets: the same activity under different rules (for example,
 disclosed versus undisclosed meetings, state versus private intermediaries). The feature must teach something general, not only
 replicate a known result in another country (kill test K1).
 
@@ -318,7 +318,9 @@ since some of these papers were published.
 
 ## Clusters
 
-These are the clusters of the exemplar set. The priority among them comes
+These are the clusters of the exemplar set. When a field profile exists,
+its clusters replace this table and its cards are in `../../profile/cards/`.
+With no profile and a request that names no topic, scan all six and say so. The priority among them comes
 from the field profile (`../../profile/field-profile.md`) when one exists,
 or from the request. With neither, start from the clusters the request is
 closest to and say which were used. Use the others as sources of designs

@@ -61,7 +61,9 @@ do not change)
 `profile/watchlist.local.md` holds the monitor's public watch terms,
 tracked papers, authors and series, and "Ideas under watch" in public terms,
 under the same headings as
-`../../acct-literature-monitor/references/watchlist.md`. It is shown to the
+`../../acct-literature-monitor/references/watchlist.md`. It replaces the
+default list; tracked papers are the profile's cards unless the owner also
+wants the exemplar cards kept. It is shown to the
 owner with the profile before anything is written.
 
 Rules for inference:

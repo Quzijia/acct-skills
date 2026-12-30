@@ -2,6 +2,11 @@
 
 Built from the git history. Newest first. Versions are those in `VERSION`.
 
+## 0.4.2 (2026-12-30)
+
+- Evaluation: field-adapter test on five auditing papers; six held-out strong cases (HO1 to HO6) from the labor shortlist, mostly at abstract level.
+- Fixes from those runs; stale scope wording corrected; monitor example prompts restored in the READMEs.
+
 ## 0.4.1 (2026-12-30)
 
 - Install on more platforms: a Claude Code plugin and marketplace manifest (`.claude-plugin/`), a Gemini CLI extension file (`gemini-extension.json`), and installer targets for Codex (`~/.agents/skills`) and Gemini (`~/.gemini/skills`).

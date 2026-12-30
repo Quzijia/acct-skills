@@ -27,13 +27,17 @@ folder. Deleting `../profile/` restores the defaults.
 
 1. **Count and access.** Say how many papers were supplied and how each was
    read (full text / partial / abstract only).
-2. **One card per paper** with `acct-paper-to-card`, saved to
-   `../profile/cards/`.
+2. **One card per paper** with `acct-paper-to-card`. Cards are drafts shown
+   in the conversation; they are saved to `../profile/cards/` in step 7,
+   after the owner agrees. A paper given only by title or DOI is not
+   fetched: ask the owner for the file. A paper with only an abstract gets
+   a lead note and does not count towards the thresholds.
 3. **Apply the thresholds** in `references/profile-format.md`: fewer than 5
    papers, cards only; 5 to 9, a provisional profile; 10 or more with at
    least 5 read in full, a full profile; otherwise provisional.
 4. **Synthesise** across the cards into the sections of
-   `references/profile-format.md`. Mark every statement that rests on fewer
+   `references/profile-format.md` that the threshold allows; for a
+   provisional profile, draft the other sections and hold them back. Mark every statement that rests on fewer
    than three papers.
 5. **Verify** any journal added beyond TAR, JAR and JAE: its ISSN through
    Crossref (`https://api.crossref.org/journals/{ISSN}`), or "not verified".
@@ -42,7 +46,7 @@ folder. Deleting `../profile/` restores the defaults.
    the owner to confirm the cluster priority and to name any exclusions;
    never infer an exclusion from what is missing. Write only after the
    owner agrees.
-7. **Write** `../profile/field-profile.md`, `../profile/watchlist.local.md`
+7. **Write** the cards, `../profile/field-profile.md`, `../profile/watchlist.local.md`
    (public terms only) and a row in `../profile/profile-log.md`.
 8. **Web chat:** with no file system, return the profile as one Markdown
    file for the user to keep and upload with the skill bundle next time.
@@ -58,7 +62,7 @@ weights and bands, verdict labels. A reviewer tuned to one person's taste
 becomes lenient; the standard stays fixed for everyone.
 
 Calibration anchors: a supplied paper becomes an anchor only if it is
-published or forthcoming in a top journal and that is verified. The user's
+published or forthcoming in TAR, JAR or JAE and that is verified. The user's
 own drafts and working papers are never anchors, and are never searched for
 or sent anywhere.
 

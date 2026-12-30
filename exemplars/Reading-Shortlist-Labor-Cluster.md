@@ -59,3 +59,14 @@ To turn an entry into a card: download the PDF, place it in
 - **Labor-law shocks to cost stickiness are well used.** Close union elections (He and co-authors 2020, now a card) and wrongful-discharge laws (at least one working paper and a 2025 article in Accounting and Business Research on stickiness and income smoothing) already serve as shocks to labor adjustment costs. The seed "uncertainty meets firing costs" would need a new shock or a new outcome.
 - **Technology and labor cost stickiness is partly taken.** A 2026 article in Economic Analysis and Policy reports that artificial-intelligence adoption reduces labor cost stickiness in Chinese listed firms. The seed "technology and the junior workforce" needs a sharper angle, for example the accounting function specifically.
 - **Junior accounting staff and reporting quality is an active area.** Entries 6 and 7, the immigration paper, and a 2026 study of accounting-staff turnover all sit here. The seed "labor rules and reporting" is promising but crowded, so the specific rule matters.
+
+## Note added 2026-12-30
+
+Entry 6: the 2022 working paper "Rank-and-File Accounting Employee Incentives
+and Financial Reporting Quality" and the Journal of Accounting and Economics
+article (78(1), 2024, article 101672, DOI 10.1016/j.jacceco.2024.101672) are
+the same paper under a changed title: OpenAlex resolves the article and SSRN
+record 4100807 to one work, with the same four authors. The article was not
+read. Entry 3: OpenAlex lists the publisher copy as closed, not open access.
+Entries 1 to 6 are restated as held-out cases HO1 to HO6 in
+`../evaluation/cases.md`, mostly from abstracts.

@@ -343,6 +343,45 @@ depth for fetch-tool text, level-B priorities, PDF reading at level C, the
 Crossref call, profile thresholds and inference rules). Those fixes are not
 re-tested.
 
+## Field adapter on another field, and held-out cases (2026-12-30, version 0.4.2)
+
+**Field adapter on auditing.** A fresh agent found five auditing papers
+(two JAE, one TAR, one RAST, one AJPT; 2020 to 2025) with open repository
+copies, verified each through Crossref, read the introduction, design and
+main results of each as a file, and ran the adapter on them. Target
+journals given: TAR, JAR, JAE, CAR, AJPT. Data given: Audit Analytics,
+Compustat and CRSP through WRDS; public PCAOB inspection reports and Form AP.
+
+| | Default scope, no profile | Auditing profile loaded |
+|---|---|---|
+| Profile status | none | provisional (5 papers, 5 read in full) |
+| Clusters the optimizer scanned | the six exemplar clusters | five auditing clusters, in the proposed priority |
+| First six raw candidates | analysts, cost behavior, state-owned firms, complicated firms | all six on auditing: inspection deficiencies, accountant supply, fee discounting, partner experience, participating firms, audit-firm mergers |
+| Data labels on candidates | "availability unknown" or public | Audit Analytics, Compustat, public PCAOB sources |
+| Monitor watch terms | no auditing term | five auditing clusters, the five papers tracked, CAR, AJPT and RAST added |
+
+The optimizer's first ideas and the monitor's terms changed completely, as
+intended. Idea-source order and the design menu did not change, because a
+provisional profile carries no such sections. No exclusion was inferred.
+All twelve candidates are hypothetical and unsearched.
+
+Not measured: reviewer scores with and without the profile. The profile
+cannot change scores by rule, and it carries no section the rubric reads,
+but no reviewer run was made to confirm it.
+
+**Held-out cases HO1 to HO6** were added to `cases.md` from six TAR, JAR and
+JAE papers on the labor shortlist that are not rubric anchors. Five rest on
+abstracts or the authors' summaries, because every open copy refused an
+automated request. They have not yet been run through the reviewer.
+
+Instruction problems these runs exposed, fixed afterwards and not re-tested:
+cards are drafts until the owner agrees to save; a provisional profile
+drafts and holds the other sections; the optimizer reads `profile/cards/`;
+S5 no longer names two markets; anchors are TAR, JAR and JAE only; an
+abstract-only paper does not count towards the thresholds; an installed
+command-line PDF extractor counts for reading a PDF; the local watchlist
+replaces the default.
+
 ## Overall
 
 - The reviewer separates published top-three ideas from synthetic weak ideas

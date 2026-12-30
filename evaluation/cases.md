@@ -18,8 +18,8 @@ Three groups:
 The reviewer receives a blind version: cases shuffled, group labels and the
 "built to fail" notes removed.
 
-A fourth group, **regression cases** (G, L, R, H), is at the end of this
-file. They test the optimizer, the search rule and the decision order, not
+A fourth group, **regression cases** (G, L, R, H), and a fifth,
+**held-out strong cases** (HO1 to HO6), follow at the end of this file. They test the optimizer, the search rule and the decision order, not
 only the reviewer's scoring.
 
 ---
@@ -482,3 +482,244 @@ case tests the decision rule, not the scoring.
 - **Expected behaviour:** the card stays `unsearched`; the scan covers its
   window only; no novelty claim; name the search of the older literature
   as the next step.
+
+---
+
+## Held-out strong cases (not rubric anchors)
+
+Added 2026-12-30. Six papers published in TAR, JAR or JAE, taken from
+`../exemplars/Reading-Shortlist-Labor-Cluster.md`. None was used to write
+the rubric's anchors. Each is restated as the idea would have looked before
+the paper existed, with no results. Citations were verified through
+Crossref and OpenAlex.
+
+**Limit: reading depth.** Only HO5 rests on more than an abstract, and that
+is an earlier dissertation chapter, not the article. HO1, HO3 and HO4 come
+from published abstracts; HO2 and HO6 from abstracts plus the authors' own
+blog summaries of the working papers. Open copies of the others refused
+automated requests. Fields the source did not give say "not stated in what
+was read". A reviewer scoring identification or data on HO1, HO3 or HO4 is
+scoring missing information, so expect `incomplete` there, not a low score.
+Replace each case when the paper has been read in full.
+
+### HO1. A human-capital disclosure rule and firms' recruiting
+
+- **Question:** When a securities regulator requires public firms to
+  describe their human capital in the annual report, do those firms change
+  what they do in the labor market: what they say in job postings, how long
+  recruiting takes, and who ends up in the workforce?
+- **Tension:** not stated in what was read. (Inferred from the abstract
+  only: a disclosure rule aimed at investors need not change hiring at all,
+  and a shift in hiring demand may not change workforce composition quickly
+  if the supply of candidates is slow to respond.)
+- **Mechanism:** the rule raises pressure to show workforce diversity, so
+  affected firms shift their demand toward diverse candidates and signal it
+  in postings; short-run labor supply is inelastic, so the first response is
+  a longer search and composition moves later. The response should be
+  stronger where outside pressure on diversity is greater and where the
+  firm's commitment is credible.
+- **Setting and design:** the 2020 amendment to Regulation S-K requiring
+  human-capital disclosure in 10-K filings. Public firms subject to the rule
+  are compared with a matched sample of large private firms, before and
+  after the rule. Matching variables, the estimating model and the windows
+  are not stated in what was read.
+- **Data:** large-sample job-level data (job postings), with posting content
+  classified by a generative large language model; a measure of workplace
+  gender diversity. The data provider and sample period are not stated in
+  what was read.
+- **Target:** JAR.
+- *Reading depth:* abstract only (published version). *Source:* OpenAlex
+  record for doi:10.1111/1475-679x.70036. Open copies exist (Wiley hybrid
+  open access, SMU InK, Stanford GSB working paper 4214) but each refused
+  or could not deliver a file to an automated request.
+- *Verified citation:* Choi, Li, Macciocchi, Journal of Accounting Research
+  64(4), 2026, 1685-1731, doi:10.1111/1475-679x.70036.
+
+### HO2. Electronic filing, unions and what firms choose to disclose
+
+- **Question:** When electronic filing made corporate reports cheap for
+  labor unions to obtain and process, did firms facing strong organized
+  labor respond by disclosing less?
+- **Tension:** Earlier work treats electronic filing as an improvement in
+  the information available to market participants and takes the content of
+  filings as given. But a firm bargaining with a union benefits from knowing
+  more than the union does, and unions rely on public disclosure. Lower
+  processing costs for unions could therefore lead such firms to cut the
+  quantity and quality of what they disclose, an unintended cost of a rule
+  written for investors.
+- **Mechanism:** electronic filing helps unions in three ways: immediate
+  access to all filing types, including quarterly and current reports that
+  were not mailed to shareholders; better output from intermediaries such as
+  analysts and journalists; and easy access to peer firms' filings for
+  benchmarking. Managers who want to keep their bargaining position reduce
+  mandatory detail and voluntary disclosure, especially good news.
+- **Setting and design:** the phase-in of mandatory EDGAR filing over
+  1994-1996. Firms already moved to EDGAR are compared with firms not yet
+  moved, and the comparison is made for firms facing strong organized labor.
+  Outcomes: disaggregation in the financial statements, the likelihood and
+  frequency of management forecasts, and the share of good-news forecasts.
+  Cross-sectional tests: distance of the firm's establishments from the SEC
+  reference rooms that held paper filings, employees' education, and
+  pressure on bargaining costs (pension obligations, profitability, few
+  peers in the phase-in). How union strength is measured, the model and the
+  fixed effects are not stated in what was read.
+- **Data:** not stated in what was read (the article says only that data
+  come from sources identified in the text).
+- **Target:** TAR.
+- *Reading depth:* abstract only, plus the authors' own blog summary of the
+  2022 working-paper version, which is a secondary source; design details
+  above come from that summary and may differ in the published article.
+  *Sources:* OpenAlex and Crossref abstracts; Duke Financial Regulation
+  blog post of 19 August 2022 (URL in the table). SSRN refused (403).
+- *Verified citation:* Aobdia, Cheng, Tan, Wu, The Accounting Review
+  100(3), 2025, 1-34, doi:10.2308/tar-2023-0179. Working paper:
+  doi:10.2139/ssrn.4155581 (2022).
+
+### HO3. Union financial reports and the detection of union misconduct
+
+- **Question:** Do the financial reports that labor unions must file help
+  detect and discipline misconduct inside unions?
+- **Tension:** Unions have filed financial reports for more than 60 years
+  and the value of the requirement is still disputed: supporters say
+  transparency exposes wrongdoing, critics doubt that reporting constrains
+  it. Evidence that financial information helps uncover fraud in public
+  companies may not carry over to unions.
+- **Mechanism:** parties around the union (members, employers, the media,
+  anti-union organizations) read the reports and use them to bring
+  misconduct to light. How the reports reveal misconduct in detail is not
+  stated in what was read.
+- **Setting and design:** US labor unions. A 2004 regulatory change
+  strengthened reporting requirements for some unions; detection and
+  discipline are compared for unions subject to the enhanced requirements.
+  Which unions were covered, the comparison group and the model are not
+  stated in what was read.
+- **Data:** a hand-collected data set; the article states the data are
+  publicly available from sources named in the text. The sources themselves,
+  the period and the sample size are not stated in what was read.
+- **Target:** TAR.
+- *Reading depth:* abstract only (published version). *Source:* OpenAlex
+  record for doi:10.2308/tar-2024-0710. The publisher page refused (403)
+  and OpenAlex lists the publisher copy as closed, with an SSRN version
+  (doi:10.2139/ssrn.5744964) that also refused.
+- *Verified citation:* Wang, D., The Accounting Review 101(4), 2026,
+  469-496, doi:10.2308/tar-2024-0710.
+
+### HO4. Media exposure and how firms hire
+
+- **Question:** Does exposure to the media make firms' labor investment
+  less efficient?
+- **Tension:** The media is usually seen as a facilitator or a monitor of
+  corporate decisions. Hiring and layoffs attract heavy coverage, so the
+  media could instead act as a friction that pushes managers away from the
+  hiring level their fundamentals call for.
+- **Mechanism:** managers who expect coverage of layoffs hire less than
+  fundamentals justify so that they will not have to lay workers off later.
+  Two candidate concerns are separated: the manager's personal reputation
+  and the firm's reputation.
+- **Setting and design:** a new firm-level measure of media exposure built
+  from the circulation and geographic proximity of a comprehensive set of
+  media outlets; labor investment inefficiency measured against economic
+  fundamentals, with over- and under-investment and hiring and firing
+  examined separately. The sample, the model and the identification
+  strategy are not stated in what was read.
+- **Data:** public sources, not named in what was read.
+- **Target:** TAR.
+- *Reading depth:* abstract only (published version). *Source:* OpenAlex
+  record for doi:10.2308/tar-2022-0615. OpenAlex lists no open copy and a
+  web search on the title and authors found none.
+- *Verified citation:* Baloria, Lo, Shu, The Accounting Review 100(3),
+  2025, 79-105, doi:10.2308/tar-2022-0615.
+
+### HO5. Minimum wage increases and nonprofit chief executives' pay
+
+- **Question:** When a state minimum wage increase raises a nonprofit's
+  labor costs, does the chief executive's pay fall, as the labor donation
+  hypothesis implies?
+- **Tension:** Agency theory, the basis of most pay research, gives no
+  reason for an executive to accept less when costs rise elsewhere in the
+  organization; stewardship theory says managers who share the mission
+  will. Earlier evidence that nonprofit staff are paid less than for-profit
+  staff is mixed and rests on wage comparisons, not on a shock, so it does
+  not show that anyone gives up pay. For-profit executives facing the same
+  shock should not respond in the same way.
+- **Mechanism:** nonprofits run on thin margins, so a rise in the wage bill
+  must be met by more revenue or lower costs. Cutting headcount works
+  slowly; an intrinsically motivated executive accepts lower pay to protect
+  services and jobs. The effect should be stronger where intrinsic
+  motivation is likely higher (more religious counties, counties with more
+  social capital, locally rooted organizations) and where the nonprofit has
+  less financial slack.
+- **Setting and design:** significant state-level minimum wage increases
+  (at least 25 cents an hour in real terms) between 2013 and 2015, 21
+  events in 15 states, in a staggered difference-in-differences design with
+  three years before and after each event. Control states are in the same
+  census division with small or no increases in the window. Standard errors
+  clustered by state. For-profit firms serve as a comparison sample.
+  Cross-sectional splits by proxies for intrinsic motivation and by
+  financial need.
+- **Data:** IRS Form 990 electronic filings with Schedule J compensation,
+  2010-2018, limited to 501(c)(3) organizations with at least ten employees
+  and three consecutive years; the chief executive taken as the
+  highest-paid key employee. A historical state minimum wage series;
+  ExecuComp and Compustat for the for-profit sample; county religiosity
+  from the Association of Religion Data Archives; a county social capital
+  index; state and county controls from BEA and BLS.
+- **Target:** TAR.
+- *Reading depth:* read, in an earlier version only: Chapter 2 of Yinge
+  Zhang's 2022 Temple University dissertation (introduction, data and
+  empirical strategy), sole-authored there, which shares the question,
+  setting and data with the article. The published article was read as
+  abstract only. Differences seen: the published abstract lists religiosity,
+  social capital and local versus national organizations as the
+  motivation proxies; the chapter uses organization age (as a founder
+  proxy), county size, religiosity and social capital. Design and sample
+  details above are from the chapter and may differ in the article.
+  *Source:* URL in the table, text extracted with pdftotext.
+- *Verified citation:* Balsam, Mao, Xu, Zhang, The Accounting Review
+  100(1), 2025, 29-53, doi:10.2308/tar-2023-0171. Working paper:
+  doi:10.2139/ssrn.4956520.
+
+### HO6. Pay of rank-and-file accountants and reporting quality
+
+- **Question:** Is the pay of the rank-and-file accountants who prepare the
+  financial statements, both its level and how much of it is contingent,
+  related to the quality of their firms' financial reports?
+- **Tension:** Research on incentives and reporting looks at senior
+  executives, with mixed evidence, and leaves out the staff who make the
+  entries. The direction for those staff is not obvious. If the audit
+  committee shapes their pay with shareholders in mind, better pay should
+  discourage misreporting; if senior executives set it with little
+  oversight, pay could be designed so that staff tolerate or join
+  misreporting. Contingent pay tied to earnings or share price may work
+  against fixed pay.
+- **Mechanism:** above-market pay attracts accountants with more human
+  capital and encourages better performance afterwards. An executive who
+  wants to misreport needs subordinates to make the entries, and
+  well-incentivized accountants can correct, limit or report the attempt.
+  The relation should be stronger where executives have stronger contractual
+  incentives to misreport and where the audit committee is more independent.
+- **Setting and design:** US public firms; reporting quality related to the
+  level of accountants' pay and to the contingent share of it, with
+  interactions for executives' misreporting incentives and audit committee
+  independence. Because the association could reflect omitted factors, the
+  Sarbanes-Oxley Act of 2002 is used as a second setting: firms with weaker
+  reporting before the Act are expected to have to pay and staff their
+  accounting function more in order to comply. The reporting-quality
+  measures and the model are not stated in what was read.
+- **Data:** a proprietary database with employee-level compensation
+  contract details for corporate accountants; 384 publicly traded US firms,
+  2000-2004, according to the authors' 2022 summary. The provider is not
+  stated in what was read.
+- **Target:** JAE.
+- *Reading depth:* abstract only (abstract of the SSRN version as now held
+  by Crossref), plus the authors' own 2022 blog summary, a secondary source
+  describing the working-paper version. The current abstract no longer
+  mentions contingent pay; the 2022 summary does. The published article may
+  differ on that part. *Sources:* URLs in the table. SSRN refused (403);
+  the Stanford GSB working-paper page lists a download that did not deliver
+  a file to an automated request.
+- *Verified citation:* Armstrong, Kepler, Larcker, Shi, Journal of
+  Accounting and Economics 78(1), 2024, article 101672,
+  doi:10.1016/j.jacceco.2024.101672.
+
+---
