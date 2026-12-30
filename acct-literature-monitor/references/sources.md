@@ -6,14 +6,40 @@ the address used in the report.
 
 ## Target journals
 
-| Journal | What to check | ISSN (verify before using in a query) |
-|---|---|---|
-| The Accounting Review | latest issue; early access or forthcoming list | 0001-4826 |
-| Journal of Accounting Research | latest issue; early view | 0021-8456 |
-| Journal of Accounting and Economics | latest issue; articles in press | 0165-4101 |
-| Review of Accounting Studies | latest issue; online first | 1380-6653 |
-| Contemporary Accounting Research | latest issue; early view | 0823-9150 |
-| Management Science (accounting department) | recent accounting papers | 0025-1909 |
+ISSNs and access were checked on 2026-12-30. ISSNs were confirmed against
+Crossref's journal records. "Blocked" means the page returned HTTP 403 to an
+ordinary automated request; open it in a browser instead.
+
+| Journal | ISSN print / electronic (verified) | Early-view or forthcoming page | Automated access |
+|---|---|---|---|
+| The Accounting Review | 0001-4826 / 1558-7967 | https://publications.aaahq.org/accounting-review (issues and early access) | Blocked |
+| Journal of Accounting Research | 0021-8456 / 1475-679X | https://onlinelibrary.wiley.com/toc/1475679x/0/0 (Early View) | Blocked |
+| Journal of Accounting and Economics | 0165-4101 (print only on record) | https://www.sciencedirect.com/journal/journal-of-accounting-and-economics/articles-in-press | Blocked |
+| Review of Accounting Studies | 1380-6653 / 1573-7136 | https://link.springer.com/journal/11142/online-first | Reachable |
+| Contemporary Accounting Research | 0823-9150 / 1911-3846 | https://onlinelibrary.wiley.com/toc/19113846/0/0 (Early View) | Blocked |
+| Management Science (accounting department) | 0025-1909 / 1526-5501 | https://pubsonline.informs.org/toc/mnsc/0/0 (Articles in Advance) | Blocked |
+
+The early-view addresses for the blocked sites follow each publisher's
+standard pattern and could not be opened to confirm; check them in a browser.
+
+**Working route that does not need the publisher sites:** Crossref lists new
+and early-view articles for each journal with DOIs, and often abstracts:
+
+```text
+https://api.crossref.org/journals/{ISSN}/works?filter=from-created-date:{YYYY-MM-DD},until-created-date:{YYYY-MM-DD},type:journal-article&rows=200
+```
+
+Run it a second time with `from-online-pub-date` / `until-online-pub-date`
+and merge by DOI. Drop front matter ("Editorial Board", "Issue Information").
+Elsevier (JAE) and some Springer records carry no abstract; grade those by
+title only and say so.
+
+For working papers, the same service lists SSRN (DOI prefix 10.2139) and NBER
+(prefix 10.3386) records: `https://api.crossref.org/prefixes/10.2139/works?query.bibliographic={terms}&filter=from-created-date:...`.
+SSRN records have no usable posting date, so filter on the created date. The
+keyword match is loose: most hits are irrelevant, and narrow topics such as
+Chinese state-owned enterprises are poorly covered. Treat it as a first
+screen, not as coverage.
 
 Also relevant for the owner's clusters, depending on topic: Journal of
 Financial Economics, Review of Financial Studies, Journal of Finance, Research
