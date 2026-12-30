@@ -14,9 +14,9 @@ useful for idea and design patterns only.
 | Banker-Byzalov-Plehn-Dujowich-2014-Demand-Uncertainty-and-Cost-Behavior | The Accounting Review 2014 | Calibration | Labor and costs |
 | Banker-Byzalov-Chen-2013-Employment-Protection-and-Cost-Behavior | Journal of Accounting and Economics 2013 | Calibration | Labor and costs |
 | Dai-Dong-Shroff-Tan-2025-Immigration-Policy-and-Financial-Misconduct | Journal of Accounting Research 2025 | Calibration | Labor and costs |
-| Blankespoor-deHaan-Li-2026-Generative-AI-in-Financial-Reporting | Journal of Accounting Research, forthcoming | Calibration | Technology |
-| Du-Zhang-2026-Beyond-Old-Boys-Clubs | Journal of Accounting Research 2026 | Calibration | Analysts |
-| Cao-He-Wang-Yin-2026-Government-Brokerage-Analysts | The Accounting Review, forthcoming | Calibration | Analysts |
+| Blankespoor-deHaan-Li-2026-Generative-AI-in-Financial-Reporting | Journal of Accounting Research 64(3), 2026 | Calibration | Technology |
+| Du-Zhang-2026-Beyond-Old-Boys-Clubs | Journal of Accounting Research 64(4), 2026 | Calibration | Analysts |
+| Cao-He-Wang-Yin-2026-Government-Brokerage-Analysts | The Accounting Review 101(6), 2026 | Calibration | Analysts |
 | Gibbons-Iliev-Kalodimos-2021-Analyst-Information-Acquisition-via-EDGAR | Management Science 2021 | Near-calibration | Analysts |
 | Harhoff-Wagner-2009-Duration-of-Patent-Examination-at-the-EPO | Management Science 2009 | Pattern | Patents |
 | Barinov-Park-Yildizhan-2022-Firm-Complexity-and-PEAD | Review of Accounting Studies 2022 | Pattern | Complexity |
@@ -26,15 +26,26 @@ useful for idea and design patterns only.
 | Beaumont-Hebert-Lyonnet-2025-Build-or-Buy | Review of Financial Studies 2025 | Pattern | Labor and costs |
 | Hegde-Ljungqvist-Raj-2022-Quick-or-Broad-Patents | Review of Financial Studies 2022 | Pattern | Patents |
 | Marco-Sarnoff-deGrazia-2019-Patent-Claims-and-Patent-Scope | Research Policy 2019 | Pattern | Patents |
-| Fedyk-Hodson-Khimich-Fedyk-2022-AI-and-the-Audit-Process | SSRN 2022; publication to be verified | Pattern | Technology |
+| Fedyk-Hodson-Khimich-Fedyk-2022-AI-and-the-Audit-Process | Review of Accounting Studies 27(3), 2022 | Pattern | Technology |
 | Choy-Hope-2026-Private-Communication-Taxi-Rides | Working paper 2026 | Pattern | Analysts |
 | Gustafson-Henry-Pisciotta-Kim-2025-Disrupted-Roadshow | Working paper 2025 | Pattern | Investor communication |
-| He-Liao-Wang-2022-What-Gets-Measured-Gets-Managed | NBER working paper 2022; publication to be verified | Pattern | Performance measurement |
+| He-Liao-Wang-2022-What-Gets-Measured-Gets-Managed | Working paper (latest found: Stanford GSB, Aug 2023) | Pattern | Performance measurement |
 | Pairolero-et-al-2022-Gender-Gap-in-Patenting-RCT | USPTO working paper 2022 | Pattern | Patents |
 
 ## Verification log
 
-Nothing verified yet. See section 4 of `ACCT-Skills-Next-Steps.md`.
+Checks from section 4 of `ACCT-Skills-Next-Steps.md`, run 2026-12-30. The main
+evidence is Crossref metadata deposited by publishers; publisher pages were
+not opened. The cards themselves are unchanged.
+
+| Paper | Finding | Evidence | Confidence |
+|---|---|---|---|
+| Fedyk, Hodson, Khimich and Fedyk, "Is Artificial Intelligence Improving the Audit Process?" | Published: Review of Accounting Studies 27(3), 938-985, 2022. DOI 10.1007/s11142-022-09697-x. An SSRN version carries a different title, "Is Artificial Intelligence Making Audit Firms More Efficient?" | Crossref search | High |
+| He, Liao and Wang, "What Gets Measured Gets Managed" | No journal publication found. Latest version found: Stanford GSB Research Paper 4135, August 2023. | Crossref, IDEAS/RePEc, author's faculty page (publication list partly hidden); NBER page refused access | Medium: a retitled publication could be missed |
+| Blankespoor, deHaan and Li, "Generative AI in Financial Reporting" | Published: Journal of Accounting Research 64(3), 1189-1232, 2026. DOI 10.1111/1475-679x.70050 | Crossref DOI record | High |
+| Du and Zhang, "Beyond Old Boys' Clubs" | Published: Journal of Accounting Research 64(4), 1771-1817, 2026. DOI 10.1111/1475-679x.70044. Crossref gives the online date as 2026-03-03, not February 2026 as on the card. | Crossref DOI record | High |
+| Cao, He, Wang and Yin, "Government-Brokerage Analysts and Market Stabilization" | Published: The Accounting Review 101(6), 267-297, 2026. DOI 10.2308/tar-2019-0605 | Crossref DOI record | High |
+| Pairolero and co-authors, patent-office experiment | The card's warning about the text and the technology-center table disagreeing is left in place; not re-checked. | Card | n/a |
 
 ## Adding cards
 

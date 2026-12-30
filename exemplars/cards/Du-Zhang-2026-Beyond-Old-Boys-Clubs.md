@@ -58,3 +58,6 @@ Opens with the known disadvantage and names the gap in one sentence. Explains th
 - The "hold access constant, compare returns" design fits other groups: junior versus senior, local versus foreign, different brokerage sizes.
 - Other structured contact points with identifiable participants: analyst days, site visits where disclosed, earnings-call question order.
 - Pairs with the taxi-ride and regulatory-filings papers in this set as three ways analysts obtain information.
+
+## Note added 2026-12-30
+Crossref records this paper as published in Journal of Accounting Research 64(4), 1771-1817 (2026), DOI 10.1111/1475-679x.70044, with an online date of 2026-03-03 rather than February 2026 as stated above. See the verification log in `../README.md`.
