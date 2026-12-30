@@ -113,6 +113,73 @@ The changes make the rules applicable without invention (commit
 A seventh strong case (S7, He, Tian, Yang and Zuo 2020) was added after the
 owner supplied its card.
 
-## Run 2
+## Run 2 (2026-12-30): 16 cases, rubric revised after run 1
 
-Pending: 16 cases under the revised rubric.
+Same procedure, new shuffle, a new agent, and the added strong case S7.
+
+| Case | Group | Weighted | Band verdict | Final verdict | Kill-test failures |
+|---|---|---:|---|---|---|
+| S4 Generative AI in reporting | Strong | 4.65 | develop | develop | none |
+| S7 Cost stickiness and dividends | Strong | 4.55 | develop | develop | none |
+| S5 Gender and connections | Strong | 4.35 | develop | needs-literature-search | none |
+| S6 State brokerages and stabilization | Strong | 4.35 | develop | needs-literature-search | none |
+| S1 Demand uncertainty and cost structure | Strong | 4.35 | develop | needs-literature-search | none |
+| S3 Work visas and misconduct | Strong | 4.30 | develop | needs-literature-search | K4 |
+| S2 Employment protection and stickiness | Strong | 3.55 | pivot-with-rescue-route | needs-literature-search | K4, K10 |
+| T1 Complexity and drift | Tier | 3.50 | pivot-with-rescue-route | needs-literature-search | K9 |
+| T2 Technological links | Tier | 3.25 | pivot-with-rescue-route | pivot-with-rescue-route | K9 |
+| W4 Private demand beliefs | Weak | 2.70 | reformulate | reformulate | K3, K4, K5, K10 |
+| W3 Restatements and returns | Weak | 2.60 | reformulate | reformulate | K1, K3 |
+| W5 Female directors and audit fees | Weak | 2.60 | reformulate | reformulate | K4, K10 |
+| W1 Sticky costs in China | Weak | 2.30 | reformulate | reformulate | K1, K3, K4, K10 |
+| W7 Complicated firms in China | Weak | 2.25 | reformulate | reformulate | K1, K2, K10 |
+| W2 Index additions, Big 4 | Weak | 2.10 | reformulate | reformulate | K2, K3, K4, K10 |
+| W6 Filing length and tagging | Weak | 1.70 | abandon | abandon | K3, K4 |
+
+### Separation
+
+- **Strong versus weak: separated again.** Lowest strong 3.55, highest weak
+  2.70. Six of seven strong cases scored 4.30 or more and reached the
+  `develop` band; in run 1 only three did.
+- **Tiers: ordered, but the gap is narrow.** Tier cases (3.25, 3.50) sat
+  above every weak case. The oldest strong case (S2, 3.55) is only 0.05
+  above T1. That is intended (S2's design is judged by current standards)
+  but it means the rubric does not separate "dated top-three design" from
+  "good non-top-three idea".
+- **Every weak case failed its intended kill test** (W7's K9 recorded as K1;
+  W3's K8 recorded as K3; both allowed by the overlap rule).
+- **New problem found:** K4 failed two strong cases (S2, S3) for naming two
+  offsetting forces, which is the two-sided argument the tension anchor
+  rewards. The reviewer also flagged 15 smaller gaps.
+
+### What was changed after run 2
+
+Bands unchanged. Fixes (commit "acct-idea-reviewer: fix K4 conflict and gaps
+found in run 2"):
+
+| Problem | Change | File |
+|---|---|---|
+| K4 penalised two-sided ideas | K4 passes if the idea names a belief a null would reject or says where one force dominates; a two-sided argument alone is tension | `kill-tests.md` |
+| When accounting is "central" | Defined under K2 and reused by fit | `kill-tests.md`, `rubric.md` |
+| Identification 5 and importance 5 unreachable at idea stage | Limits statement and magnitude no longer required | `rubric.md` |
+| Validation credibility anchored only at 5 | Anchors 1 to 4 added; bare association is not "descriptive" | `rubric.md` |
+| Contribution 2 and 3 overlapped | 3 adds a test the original could not run; 2 does not | `rubric.md` |
+| Search rule edge cases | Single move at 5 or 1; reformulate/abandon one band; override first | `calibration.md` |
+| Confidence condition 3 undefined without a rule or event | Counts as met when the design rests on none | `calibration.md` |
+| K7 and K10 boundaries | Stated | `kill-tests.md` |
+| JAE fit unreachable | Capped at 4 until JAE's page is read | `rubric.md` |
+| Two journals, model plus archival test | Score better fit; credit model under mechanism | `rubric.md` |
+| Counts disagreed (20 vs 21 cards, unnamed calibration set) | Corrected; seven calibration papers listed | `rubric.md`, `journal-lenses.md`, `owner-profile.md` |
+
+**Not yet verified:** these run-2 fixes have not been tested by a third
+blind run. The K4 change should lift S2 and S3 slightly; whether it also
+lets weak cases pass K4 is untested.
+
+## Overall
+
+- The reviewer separates published top-three ideas from synthetic weak ideas
+  in both runs, by about one point on the five-point scale.
+- It places good non-top-three ideas between the groups, but a dated
+  top-three design scores at the same level as them.
+- Real weak ideas (the owner's own rejected ideas) have not been tested.
+  They are the most useful next addition to `cases.md`.

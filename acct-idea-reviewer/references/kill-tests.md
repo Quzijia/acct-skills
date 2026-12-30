@@ -9,9 +9,9 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
 | ID | Test: the idea fails if... | Repair to attempt |
 |---|---|---|
 | K1 | It re-estimates a known relation in a new country or period with no new mechanism. | Find what the new setting lets you observe or vary that the original could not, and make that the question. |
-| K2 | It is a finance or economics result with an accounting label added: accounting information plays no role in the mechanism. | Put accounting in the channel: a measurement rule, a disclosure, an auditor, a contract written on accounting numbers. |
+| K2 | It is a finance or economics result with an accounting label added. Accounting counts as central when the mechanism works through how accounting numbers are produced, used, audited or reported (cost behavior, earnings, forecasts, disclosure). It fails when accounting is only a sample split, filter or control with no channel. | Put accounting in the channel: a measurement rule, a disclosure, an auditor, a contract written on accounting numbers. |
 | K3 | The prediction has no credible opposing argument. | State the strongest argument for the opposite sign or a null. If none exists, the question is the wrong one; move to a margin where the sign is open. |
-| K4 | A null result would teach nothing: either nobody holds a belief a null would reject, or the idea names two offsetting forces without saying which dominates where, so a null cannot be told apart from the forces cancelling. | Reframe so that a null rejects a belief someone holds; or name the subsample where one force should dominate, so each sign and the null are informative. |
+| K4 | A null result would teach nothing. The idea **passes** if it names a belief someone holds that a null would reject, **or** says where one force should dominate. It **fails** only when it does neither: for example, two offsetting forces with no prediction of which wins where, so a null cannot be told apart from cancelling. A two-sided argument by itself is tension, not a K4 failure. | Reframe so that a null rejects a belief someone holds; or name the subsample where one force should dominate, so each sign and the null are informative. |
 | K5 | The key variable cannot be measured with data the owner can get. | Name a proxy that the owner's data contain and say how to validate it, or move to a setting where the variable is disclosed. |
 | K6 | A confounding event coincides with the shock. | Find a control group exposed to the confound but not the treatment, a placebo outcome the confound would move, or a second shock at another date. |
 | K7 | The closest paper already answers the question. | State the increment against that paper exactly. If none remains, change the question, the mechanism or the design. |
@@ -37,7 +37,12 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
   one level, and do not lower the identification score for it.
 - **Background knowledge.** K1 and K8 may be judged from background
   knowledge stated as inference (see `rubric.md`, scoring rules). K7 needs a
-  paper read.
+  paper read. K7 `cannot judge` under unsearched coverage has no separate
+  confidence effect: the coverage condition in `calibration.md` already
+  counts it.
+- **K10 boundary.** A within-unit change chosen by the units, or one placebo
+  aimed at the main rival, passes K10; identification is then scored 3 or
+  above under `rubric.md`. Pure cross-sectional association fails.
 - **K7 needs reading.** A K7 failure requires a paper read in the relevant
   part. A title that looks close is a lead, and the test is `cannot judge`.
 - **K10 is judged by current standards.** Older calibration papers

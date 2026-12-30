@@ -26,6 +26,10 @@ Use `needs-literature-search` when **both** hold:
 2. moving the contribution score one level up or down would change the band
    verdict.
 
+When contribution is at 5 or 1, only one move exists; use it. `reformulate`
+and `abandon` count as one band for this test. A decisive-flaw override
+takes precedence over `needs-literature-search`.
+
 Report it as, for example, "`needs-literature-search` (band: `revise`,
 provisional 4.05)", and name the searches that would decide it.
 
@@ -68,13 +72,16 @@ Report separately from the verdict:
 - **Medium:** the best ingredient survives a substantial reformulation.
 - **Low:** little remains after the strongest rescue route.
 
+Potential is deliberately independent of the band: a weak current
+formulation can have high potential when one specific repair would fix it.
+
 ## Confidence
 
 | Condition met | Count |
 |---|---|
 | Literature coverage is `searched` | 1 |
 | The idea specifies question, setting, design and data | 1 |
-| The institutional facts that carry the design are verified | 1 |
+| The institutional facts that carry the design are verified, or the design rests on no rule or event | 1 |
 
 Three: **high**. Two: **medium**. One or none: **low**. Using background
 knowledge for an anchor or kill test lowers confidence by one level. A K6
@@ -93,3 +100,4 @@ refers to when the two differ.
 |---|---|---|
 | 2026-12-30 | Initial bands from the source design. | Starting point. |
 | 2026-12-30 | Bands unchanged. Defined "contribution decides" (one-level rule); thresholds include lower bound; whole-number scores; reformulate versus abandon tied to keeping the original question; confidence rule made explicit. | Evaluation run 1 (`../../evaluation/results.md`) separated strong, tier and weak cases with the original bands, but the reviewer had to invent these rules to apply them. |
+| 2026-12-30 | After run 2: K4 no longer fails two-sided ideas that name a belief a null would reject; K2 and fit define when accounting is central; identification 5 no longer requires a limits statement; importance 5 no longer requires a magnitude; validation-credibility anchors 1 to 4; one-level search rule edge cases; JAE fit capped at 4 until its page is read; seven calibration exemplars listed. Bands unchanged. | Run 2 separated groups again, but K4 penalised two strong cases for the two-sided argument the rubric rewards. |

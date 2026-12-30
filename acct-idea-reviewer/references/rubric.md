@@ -50,7 +50,10 @@ use, if an exemplar card does answer the idea's question, it counts as
 supplied closest work under K7. In the evaluation in `../../evaluation/`,
 cases restated from cards are judged as if the card did not exist.
 
-The descriptions of 5 draw on what the seven calibration exemplars share;
+The descriptions of 5 draw on what the seven calibration exemplars share
+(Banker-Byzalov-Plehn-Dujowich 2014, Banker-Byzalov-Chen 2013, Dai-Dong-
+Shroff-Tan 2025, Blankespoor-deHaan-Li 2026, Du-Zhang 2026, Cao-He-Wang-Yin
+2026, He-Tian-Yang-Zuo 2020);
 the descriptions of 2 and 3 draw on what kept other exemplar papers out of
 that group (`../../exemplars/Exemplar-Synthesis.md`, sections 3 and 4). Seven
 calibration papers is a small base; see the revision log in `calibration.md`.
@@ -69,10 +72,11 @@ calibration papers is a small base; see the revision log in `calibration.md`.
   is stated against the main prior result but a nearby literature is not
   addressed.
 - **3:** A real but modest increment: a new setting or measure for a known
-  question, with some added insight but no second source of novelty.
+  question that adds one test the original could not run (a mechanism test,
+  a new construct, a sub-question), but no second source of novelty.
   Comparable: `Barinov-Park-Yildizhan-2022-...`.
-- **2:** An extension of one paper to a new setting or period with no second
-  source of novelty, or a new entry in an established template whose
+- **2:** The same question and design as one paper, moved to a new setting
+  or period with no added test, or a new entry in an established template whose
   increment rests on one new variable. Comparable: `Lee-Sun-Wang-Zhang-2019-...`
   as an accounting idea.
 - **1:** A verified paper already answers the question in a comparable
@@ -104,8 +108,8 @@ known links (see `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...`).
 
 - **5:** An outside source of variation, or tight within-unit comparisons,
   plus a planned test for each named rival explanation (a placebo group, a
-  placebo outcome, a reversal), and a statement of what the design cannot
-  show. Comparable: `Dai-...-2025`, `Cao-...-2026`, `He-Tian-Yang-Zuo-2020-...`.
+  placebo outcome, a reversal). A statement of what the design cannot show
+  strengthens the case but is not required at idea stage. Comparable: `Dai-...-2025`, `Cao-...-2026`, `He-Tian-Yang-Zuo-2020-...`.
 - **4:** A credible source of variation and rival tests, with one
   unaddressed threat, for example a candidate concurrent event without a
   planned test.
@@ -121,9 +125,18 @@ known links (see `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...`).
 score this dimension as **validation credibility** instead of using `N/A`:
 5 means the measure is validated by a design that would expose its failure
 (planted known amounts, where it should and should not move), as in
-`Blankespoor-deHaan-Li-2026-...`. Causal side claims in such an idea (for
+`Blankespoor-deHaan-Li-2026-...`; 4: validation planned against one
+benchmark only; 3: the measure is standard but unvalidated for this
+construct; 2: no validation and known reasons to doubt the measure; 1: no
+measure of the construct. A bare association question with no measure to
+validate is not descriptive in this sense; score it as association (K10
+applies). Causal side claims in such an idea (for
 example "adoption follows cost and benefit") are scored as cross-sectional
 association, and do not lower the validation score.
+
+**Mixed designs.** When a formal model motivates an archival test, score
+identification on the archival test and credit the model under tension and
+mechanism.
 
 **Method adjustments.** For experiments, score whether the manipulation
 isolates the construct and whether the participant pool fits. For
@@ -134,9 +147,10 @@ key assumption is defended and its relaxation discussed.
 ### Importance of the question (15)
 
 - **5:** A named group (standard setters, regulators, investors, auditors,
-  managers, researchers) would change a decision or belief, and the idea says
-  what magnitude would matter to them.
-- **4:** Clear importance to one group; magnitude not yet framed.
+  managers, researchers) would change a named decision or belief, and the
+  question is general beyond the setting.
+- **4:** Clear importance to one group, but the decision affected is not
+  named or the question is tied to one setting.
 - **3:** Of interest mainly to researchers in one sub-literature.
 - **2:** The "so what" is asserted, not shown.
 - **1:** No one would act differently whatever the answer.
@@ -158,9 +172,13 @@ Analytical ideas: score whether predictions map to observable quantities;
 
 ### Journal fit (10)
 
-Judge only the role of accounting information and the match of method and
-topic to the target journal (`../../acct-common/references/journal-lenses.md`).
-The size of the contribution is scored under contribution, not here.
+Judge only the role of accounting information (as defined under K2) and the
+match of method and topic to the target journal
+(`../../acct-common/references/journal-lenses.md`). The size of the
+contribution is scored under contribution, not here. If two journals are
+named, score the better fit and name both. For JAE, whose own pages have not
+been read, judge against the general accounting scope and cap fit at 4 until
+the JAE section of the lenses file is filled.
 
 - **5:** Accounting information is central to the mechanism, and the method
   and topic are ones the journal states it publishes.
