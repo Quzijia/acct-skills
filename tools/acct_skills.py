@@ -2,7 +2,8 @@
 """Install, update and check the ACCT skills for any agent that reads SKILL.md folders.
 
     python tools/acct_skills.py install --agent claude
-    python tools/acct_skills.py install --agent codex
+    python tools/acct_skills.py install --agent codex     (~/.agents/skills)
+    python tools/acct_skills.py install --agent gemini    (~/.gemini/skills)
     python tools/acct_skills.py install --target /path/to/agent/skills
     python tools/acct_skills.py update
     python tools/acct_skills.py status
@@ -48,8 +49,14 @@ def agent_dir(agent):
     home = Path.home()
     if agent == "claude":
         return home / ".claude" / "skills"
-    if agent == "codex":
+    if agent in ("codex", "agents"):
+        # Codex reads $HOME/.agents/skills (its documentation, checked 2026-12-30);
+        # several other agents read the same shared folder.
+        return home / ".agents" / "skills"
+    if agent == "codex-legacy":
         return Path(os.environ.get("CODEX_HOME", home / ".codex")) / "skills"
+    if agent == "gemini":
+        return home / ".gemini" / "skills"
     raise SystemExit("Unknown agent '%s'. Use --target <skills folder> instead." % agent)
 
 
@@ -249,7 +256,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("install", help="link or copy the skills into an agent's skills folder")
-    i.add_argument("--agent", choices=["claude", "codex"])
+    i.add_argument("--agent", choices=["claude", "codex", "gemini", "agents", "codex-legacy"])
     i.add_argument("--target", help="any agent's skills folder")
     i.add_argument("--mode", choices=["link", "copy"], default="link")
     i.add_argument("--force", action="store_true", help="replace existing non-link folders")

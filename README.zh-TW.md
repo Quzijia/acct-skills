@@ -31,15 +31,30 @@ python tools/acct_skills.py install --agent claude
 | 智慧代理 | 指令 |
 |---|---|
 | Claude Code | `python tools/acct_skills.py install --agent claude` |
-| Codex（GPT） | `python tools/acct_skills.py install --agent codex` |
+| Codex（GPT） | `python tools/acct_skills.py install --agent codex`（連結到 Codex 文件指定的 `~/.agents/skills`） |
+| Gemini CLI | `python tools/acct_skills.py install --agent gemini`（連結到 `~/.gemini/skills`） |
 | 其他有 skills 目錄的代理 | `python tools/acct_skills.py install --target <該目錄>` |
-| Gemini CLI 及沒有 skills 目錄的代理 | 無需安裝：在儲存庫目錄中開啟，代理會讀取 `GEMINI.md` / `AGENTS.md` |
+| 沒有 skills 目錄的代理 | 無需安裝：在儲存庫目錄中開啟，代理會讀取 `AGENTS.md` |
+| 網頁聊天應用 | `python tools/build_bundle.py`，然後上傳 `dist/` 中的檔案 |
+
+### 不複製儲存庫的安裝方式：外掛和擴充
+
+| 智慧代理 | 指令 | 得到什麼 |
+|---|---|---|
+| Claude Code 外掛 | `/plugin marketplace add <owner>/<repo>`，然後 `/plugin install acct-skills@acct-skills` | 全部七個技能，以 `/acct-skills:acct-idea-reviewer` 等形式呼叫 |
+| Gemini CLI 擴充 | `gemini extensions install https://github.com/<owner>/<repo>` | 儲存庫內容，並把 `GEMINI.md` 作為上下文載入；技能透過 `AGENTS.md` 使用，不會註冊為原生技能 |
+
+外掛和擴充是唯讀副本，每次更新都會被取代，所以寫在技能旁邊的內容會遺失：領域畫像、
+追蹤紀錄和儲存的工作。適合試用。日常使用請複製儲存庫並執行上面的安裝程式，它把技能連結到
+你的工作副本，這些目錄得以保留。
 
 安裝程式把七個技能目錄以及 `exemplars/`、`monitor/` 和私有的 `profile/` 連結到代理的 skills
 目錄，儲存庫始終是唯一來源。無法建立連結時加上 `--mode copy`。安裝後請開啟新的工作階段。
 
-已測試：Windows 上的連結安裝和複製安裝。Claude 與 Codex 的目錄位置採用這兩個
-工具文件中的預設值；Gemini 的方式依賴 Gemini CLI 讀取 `GEMINI.md`，尚未完整實測。
+已測試：Windows 上向 Claude Code 的連結安裝和複製安裝，以及用 `claude plugin validate`
+驗證 Claude Code 外掛清單。Codex 和 Gemini 的目錄位置及 Gemini 擴充檔案依據這兩個工具
+2026-12-30 的文件，均未完整實測。Codex 自己的外掛格式要求技能放在 `skills/` 目錄下，
+因此沒有提供 Codex 外掛，請使用安裝程式。
 
 ## 更新
 

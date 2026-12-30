@@ -33,18 +33,36 @@ python tools/acct_skills.py install --agent claude
 | Agent | Command |
 |---|---|
 | Claude Code | `python tools/acct_skills.py install --agent claude` |
-| Codex (GPT) | `python tools/acct_skills.py install --agent codex` |
+| Codex (GPT) | `python tools/acct_skills.py install --agent codex` (links into `~/.agents/skills`, the folder Codex's documentation names) |
+| Gemini CLI | `python tools/acct_skills.py install --agent gemini` (links into `~/.gemini/skills`) |
 | Any agent with a skills folder | `python tools/acct_skills.py install --target <that folder>` |
-| Gemini CLI and agents without skill folders | No install: open the repository folder; the agent reads `GEMINI.md` / `AGENTS.md` |
+| Agents without skill folders | No install: open the repository folder; the agent reads `AGENTS.md` |
+| Web chat apps | `python tools/build_bundle.py`, then upload a file from `dist/` |
+
+### Install without cloning: plugins and extensions
+
+| Agent | Command | What you get |
+|---|---|---|
+| Claude Code plugin | `/plugin marketplace add <owner>/<repo>`, then `/plugin install acct-skills@acct-skills` | All seven skills, invoked as `/acct-skills:acct-idea-reviewer` and so on |
+| Gemini CLI extension | `gemini extensions install https://github.com/<owner>/<repo>` | The repository with `GEMINI.md` loaded as context; the skills are followed through `AGENTS.md`, not registered as native skills |
+
+A plugin or extension is a read-only copy that is replaced on every update,
+so anything written beside the skills is lost: the field profile, the
+monitor's memory and saved work. Use it to try the skills. For regular use,
+clone the repository and run the installer above, which links the skills to
+your working copy and keeps those folders.
 
 The installer links the seven skill folders plus `exemplars/`, `monitor/` and
 the private `profile/`
 into the agent's skills folder, so the repository stays the single source.
 Add `--mode copy` if links are not possible. Start a new session afterwards.
 
-Tested: link and copy installs on Windows. The Claude and Codex folder
-locations follow those tools' documented defaults; the Gemini route relies
-on Gemini CLI reading `GEMINI.md` and has not been run end to end.
+Tested: link and copy installs on Windows into Claude Code, and the Claude
+Code plugin manifest with `claude plugin validate`. The Codex and Gemini
+folder locations and the Gemini extension file follow those tools'
+documentation as read on 2026-12-30; neither has been run end to end. Codex's
+own plugin format needs skills under a `skills/` folder, so no Codex plugin
+is shipped; use the installer.
 
 ## Update
 

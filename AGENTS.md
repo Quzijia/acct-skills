@@ -52,4 +52,6 @@ natively, and for anyone working inside this repository.
 - After changing the reviewer's rubric, kill tests or bands, rerun the
   blind evaluation described in `evaluation/results.md` and log the change in
   `acct-idea-reviewer/references/calibration.md`.
-- Bump `VERSION` when skill behavior changes.
+- Bump `VERSION` when skill behavior changes, and set the same version in
+  `.claude-plugin/plugin.json` and `gemini-extension.json`
+  (`python tools/check_repo.py` fails if they differ).

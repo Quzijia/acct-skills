@@ -1,0 +1,18 @@
+{
+  "name": "acct-skills",
+  "displayName": "Accounting Research Skills",
+  "description": "Accounting research skills for TAR, JAR and JAE: idea generation, idea review, literature search and monitoring, paper cards and field adaptation",
+  "version": "0.4.1",
+  "skills": [
+    "./acct-common",
+    "./acct-idea-optimizer",
+    "./acct-idea-reviewer",
+    "./acct-literature-searcher",
+    "./acct-literature-monitor",
+    "./acct-paper-to-card",
+    "./acct-field-adapter"
+  ],
+  "author": {
+    "name": "ACCT Skills maintainers"
+  }
+}

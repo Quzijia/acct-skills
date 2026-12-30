@@ -8,7 +8,9 @@
 3. Every file a skill names by relative path exists (private, generated and
    placeholder paths excepted).
 4. No PDF, key file, .env or .mcp.json is tracked by git.
-5. No personal-detail pattern in tracked text files: an email address, a
+5. Plugin and extension manifests carry the version in VERSION and list
+   every skill folder.
+6. No personal-detail pattern in tracked text files: an email address, a
    local user folder path, or a named account in a repository address.
 Standard library only.
 """
@@ -57,6 +59,18 @@ def main():
                 continue
             if not target.exists() and not (REPO / ref).exists():
                 problems.append("%s: names missing file %s" % (f.relative_to(REPO), ref))
+    version = (REPO / "VERSION").read_text(encoding="utf-8").strip()
+    for manifest in (".claude-plugin/plugin.json", "gemini-extension.json"):
+        m = REPO / manifest
+        if m.exists():
+            import json
+            data = json.loads(m.read_text(encoding="utf-8"))
+            if data.get("version") != version:
+                problems.append("%s: version %s differs from VERSION %s" % (manifest, data.get("version"), version))
+            listed = sorted(s.lstrip("./") for s in data.get("skills", []))
+            have = sorted(p.parent.name for p in REPO.glob("acct-*/SKILL.md"))
+            if "skills" in data and listed != have:
+                problems.append("%s: skills list does not match the skill folders" % manifest)
     files = tracked()
     for f in files:
         name = f.name.lower()

@@ -1,0 +1,14 @@
+{
+  "name": "acct-skills",
+  "description": "Accounting research skills",
+  "owner": {
+    "name": "ACCT Skills maintainers"
+  },
+  "plugins": [
+    {
+      "name": "acct-skills",
+      "source": "./",
+      "description": "Seven accounting research skills (acct-*)"
+    }
+  ]
+}

@@ -2,6 +2,11 @@
 
 Built from the git history. Newest first. Versions are those in `VERSION`.
 
+## 0.4.1 (2026-12-30)
+
+- Install on more platforms: a Claude Code plugin and marketplace manifest (`.claude-plugin/`), a Gemini CLI extension file (`gemini-extension.json`), and installer targets for Codex (`~/.agents/skills`) and Gemini (`~/.gemini/skills`).
+- Acknowledgement of manual checking and feedback; verification log updated; check script false positives fixed.
+
 ## 0.4.0 (2026-12-30)
 
 - Paper access by platform: access levels A to D, sources by level, journal feeds, a dated test log (`acct-common/references/paper-access.md`).
