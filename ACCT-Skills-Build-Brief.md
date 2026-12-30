@@ -12,7 +12,7 @@ skills are therefore the product; everything else exists to support them.
 
 ## Setup (done once by the owner, in PowerShell on Windows)
 
-The private repository is `https://github.com/Quzijia/acct-skills`. The GitHub
+The private repository is `https://github.com/<owner>/<repo>`. The GitHub
 command-line tool (`gh`) is not installed on this machine and is not required;
 plain `git` is enough.
 
@@ -21,7 +21,7 @@ git --version
 cd D:\MyFiles\acc-skills
 git clone https://github.com/mikubaka88/CCFA-Skills.git .
 git remote rename origin upstream
-git remote add origin https://github.com/Quzijia/acct-skills.git
+git remote add origin https://github.com/<owner>/<repo>.git
 git push -u origin HEAD
 git remote -v
 ```
@@ -31,8 +31,8 @@ Notes for the owner:
 - If `git --version` fails, install Git for Windows from
   `https://git-scm.com/download/win` and reopen PowerShell.
 - The folder must be empty for `git clone ... .` to work.
-- The first push opens a browser window; sign in to GitHub as `Quzijia`.
-- Afterwards `origin` must point to `Quzijia/acct-skills` and `upstream` to the
+- The first push opens a browser window; sign in to GitHub as the repository owner.
+- Afterwards `origin` must point to `<owner>/<repo>` and `upstream` to the
   original project.
 - Then save this file in the folder, run `claude`, and say: "Read
   ACCT-Skills-Build-Brief.md and follow it. Show me your plan before the first
@@ -47,20 +47,9 @@ Notes for Claude Code:
 - This is a Windows machine. Use commands that work in the shell you are given,
   and check file encodings are UTF-8 when writing Chinese text.
 
-## 0. Owner profile (the owner fills this in before you start)
+## 0. Research scope
 
-If any line below is still blank when you begin, ask the owner once, in a
-single question, then record the answers in `acct-common/references/owner-profile.md`.
-
-```text
-Area (financial reporting / audit / tax / managerial / other):
-Method (archival / experimental / analytical / mixed):
-Data access (e.g. WRDS, Compustat, CRSP, Audit Analytics, CSMAR, hand-collected):
-Home market or institutional setting of special interest:
-Topics already worked on:
-Topics to avoid:
-Working language for outputs (English / Chinese / both):
-```
+See `acct-common/references/research-scope.md`.
 
 ## 1. Scope
 
@@ -144,7 +133,7 @@ acct-common/
     evidence-and-privacy.md
     review-output-standards.md
     journal-lenses.md
-    owner-profile.md
+    research-scope.md
 acct-idea-optimizer/
   SKILL.md
   references/
@@ -207,7 +196,7 @@ that is clearly marked as hypothetical.
 5. **Practitioner puzzles.** Something preparers, auditors, analysts or
    regulators do that current theory does not explain.
 6. **Institutional features of the owner's home market.** Use
-   `owner-profile.md`. The feature must teach something general, not only
+   `research-scope.md`. The feature must teach something general, not only
    replicate a known result in another country.
 7. **Future-research sections and editor calls.** Recent review articles,
    conference discussant remarks, special-issue calls.

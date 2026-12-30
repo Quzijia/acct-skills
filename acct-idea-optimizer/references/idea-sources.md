@@ -63,7 +63,7 @@ Something becomes observable that earlier papers had to proxy or assume.
 **Where to look:** regulators' and exchanges' data releases; new fields in
 vendor databases (check the vendor's documentation); text of filings,
 transcripts and comment letters; résumé and job-posting data; location and
-transaction data; the owner's data access in `../../acct-common/references/owner-profile.md`.
+transaction data; the data listed in `../../acct-common/references/research-scope.md`.
 
 **Exemplars:** `Gibbons-Iliev-Kalodimos-2021-...` (server logs reveal analyst
 reading), `Choy-Hope-2026-...` (taxi trips reveal private meetings, validated
@@ -158,8 +158,10 @@ acquisition findings).
 
 ## S5. Institutional feature of one market
 
-A feature of the owner's home market (see the profile) that creates variation
-or a sharper test. The feature must teach something general, not only
+A feature of China or of the United States (the two markets in the research
+scope) that creates variation or a sharper test, including a comparison
+between the two: the same activity under different rules (for example,
+disclosed versus undisclosed meetings, state versus private intermediaries). The feature must teach something general, not only
 replicate a known result in another country (kill test K1).
 
 **Ask:**
@@ -172,7 +174,7 @@ replicate a known result in another country (kill test K1).
 - Does a contrast between two markets' rules (disclosed versus undisclosed,
   mandatory versus voluntary) isolate a mechanism?
 
-**Where to look:** the home regulator's and exchanges' rules; state-ownership
+**Where to look:** Chinese and US regulators' and exchanges' rules; state-ownership
 and intervention practices; rules that differ by region or ownership type;
 the owner's data access.
 
@@ -274,26 +276,30 @@ Check each recipe against `identification-menu.md` for its main threat.
 Examiner-assignment and staggered designs have drawn methodological criticism
 since some of these papers were published.
 
-## Owner's clusters
+## Clusters
 
-From the exemplar set (`../../exemplars/Exemplar-Synthesis.md`, section 7).
-The owner has not yet confirmed them or chosen which to start from; see
-`../../acct-common/references/owner-profile.md`.
+The cluster priority comes from `../../acct-common/references/research-scope.md`.
+Start every scan from clusters 1 to 3; use 4 to 6 as sources of designs and
+second idea sources, or when asked.
 
 | Cluster | Cards |
 |---|---|
-| 1. Labor and adjustment costs | `Banker-Byzalov-Plehn-Dujowich-2014-...`, `Banker-Byzalov-Chen-2013-...`, `Dai-Dong-Shroff-Tan-2025-...`, `He-Tian-Yang-Zuo-2020-...`, `Beaumont-Hebert-Lyonnet-2025-...`; edges: `Fedyk-...-2022`, `He-Liao-Wang-2022-...` |
+| 1. Disclosure and information processing, including generative AI and filing systems | `Blankespoor-deHaan-Li-2026-...`, `Gibbons-Iliev-Kalodimos-2021-...`, `Gustafson-Henry-Pisciotta-Kim-2025-...`; edge: `Fedyk-Hodson-Khimich-Fedyk-2022-...` |
 | 2. Analysts and information acquisition | `Du-Zhang-2026-...`, `Cao-He-Wang-Yin-2026-...`, `Gibbons-Iliev-Kalodimos-2021-...`, `Choy-Hope-2026-...` |
-| 3. Firm complexity and linked firms | `Barinov-Park-Yildizhan-2022-...`, `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...` |
-| 4. Patents and examination | `Harhoff-Wagner-2009-...`, `Hegde-Ljungqvist-Raj-2022-...`, `Marco-Sarnoff-deGrazia-2019-...`, `Pairolero-et-al-2022-...`; edge: `Lee-...-2019` |
-| 5. Technology in reporting and auditing | `Blankespoor-deHaan-Li-2026-...`, `Fedyk-Hodson-Khimich-Fedyk-2022-...` |
+| 3. State-owned enterprises and governance | `He-Liao-Wang-2022-...`, `Fauver-Hung-Li-Taboada-2017-...`; edge: `Cao-He-Wang-Yin-2026-...` |
+| 4. Firm complexity, diversification and linked firms | `Barinov-Park-Yildizhan-2022-...`, `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...`, `Beaumont-Hebert-Lyonnet-2025-...` |
+| 5. Cost behavior and labor | `Banker-Byzalov-Plehn-Dujowich-2014-...`, `Banker-Byzalov-Chen-2013-...`, `He-Tian-Yang-Zuo-2020-...`, `Dai-Dong-Shroff-Tan-2025-...` |
+| 6. Patents and innovation | `Harhoff-Wagner-2009-...`, `Hegde-Ljungqvist-Raj-2022-...`, `Marco-Sarnoff-deGrazia-2019-...`, `Pairolero-et-al-2022-...` |
 
-For cluster 1, also read `../../exemplars/Reading-Shortlist-Labor-Cluster.md`:
-seven abstract-level leads and notes on which synthesis seeds are already
-crowded. Leads are not cards; read the paper before relying on one.
+Cluster 3 has only two cards and no top-three accounting exemplar; lean on
+the literature searcher there. For cluster 5, also read
+`../../exemplars/Reading-Shortlist-Labor-Cluster.md`: abstract-level leads and
+notes on which synthesis seeds are already crowded. Leads are not cards.
 
-Start the scan from the clusters the owner chose. If none is chosen, say so,
-and scan all five, giving the owner the choice at the end.
+The scope lists existing topics (disclosure, supervision of state-owned
+enterprises, cost stickiness, generative AI, innovation, EDGAR,
+diversification, analysts). Build on them, and check any new idea in them
+against recent work before developing it.
 
 The synthesis's section 7 lists six cross-cluster seeds. They are unverified
 and unsearched. They may enter step 2 of the procedure as raw candidates,
@@ -304,15 +310,16 @@ but none may be called worth pursuing before it has passed
 
 ## Procedure: from no idea to three idea cards
 
-1. **Read the profile.** Area, method, data access, home market, topics to
-   avoid, first-focus clusters. Note which are unconfirmed.
-2. **Scan the sources.** For the chosen clusters, run the questions of each
+1. **Read the research scope.** Area, method, data, markets, exclusions,
+   cluster priority, working assumptions.
+2. **Scan the sources.** For clusters 1 to 3, run the questions of each
    source, starting with S1. Use the cluster's cards as the starting point.
    Write each raw candidate in one line: question, then the two sources
    (question source + means source).
 3. **Produce at least six raw candidates across at least three different
-   sources** (counting the question source). Drop any that touch a topic to
-   avoid or need data the owner cannot get.
+   sources** (counting the question source). Drop any that are out of scope (banks, or a
+   sample of banks) or that propose an experimental or analytical design.
+   Flag any that rest on data of unknown availability.
 4. **Merge duplicates.** Two candidates with the same mechanism and the same
    variation are one idea, whatever their wording.
 5. **Quick self-screen.** Run kill tests K1, K2, K3, K5, K9 and K10 from

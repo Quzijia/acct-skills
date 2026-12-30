@@ -37,9 +37,11 @@ Six dimensions, each scored with a whole number from 1 to 5. Weights sum to
     K8, but caps the effect at one score level below what the statement
     alone would earn, and lowers confidence. It cannot trigger the override.
   - *No knowledge* lowers confidence only.
-- **Owner's data access.** If the owner profile is unconfirmed, score data
-  on whether the data exist and the measures are valid; mark access "to
-  verify". Unconfirmed access lowers confidence, not the score.
+- **Data availability.** Per the research scope, an idea that needs only
+  CSMAR or the listed WRDS databases (Compustat, CRSP, I/B/E/S, Audit
+  Analytics) can score 4 or 5 on data and measurement. An idea that depends
+  on a source of unknown availability is capped at 3 on that dimension until
+  availability is established.
 
 ## How anchors relate to the exemplar cards
 

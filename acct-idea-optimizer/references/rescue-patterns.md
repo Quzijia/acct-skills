@@ -12,8 +12,9 @@ candidate, without a rescue pass, when:
 - a verified paper answers the question and no increment remains after
   trying the patterns below;
 - the construct cannot be measured with data that exist;
-- the idea needs data the owner cannot get and no substitute setting exists;
-- it touches a topic the owner wants to avoid.
+- the idea depends on data of unknown availability and no substitute
+  setting in CSMAR or the listed WRDS databases exists;
+- it is out of scope (banks).
 
 Stopping one candidate does not end the owner's broader direction. Return to
 the sources in `idea-sources.md`.

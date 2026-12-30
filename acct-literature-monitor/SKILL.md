@@ -7,7 +7,7 @@ description: "Track new accounting research: recent and forthcoming papers in TA
 
 ## Preflight
 
-Apply `../acct-common/SKILL.md` first. Read `../acct-common/references/owner-profile.md` for the owner's clusters, methods and data. Follow `../acct-common/references/evidence-and-privacy.md` before putting any of the owner's unpublished ideas into a search query: search on public topic terms, never on identifying detail.
+Apply `../acct-common/SKILL.md` first. Read `../acct-common/references/research-scope.md` for the area, data, exclusions and cluster priority, and apply it without asking. Follow `../acct-common/references/evidence-and-privacy.md` before putting any of the owner's unpublished ideas into a search query: search on public topic terms, never on identifying detail.
 
 ## Core rule
 
@@ -35,7 +35,7 @@ A signal describes the finding. It does not start another skill by itself.
 ## Workflow
 
 1. Load `references/monitoring-workflow.md` and `references/sources.md`.
-2. Read `references/watchlist.md` for clusters, keywords, tracked papers and authors. If the owner names a topic not on the list, add it after confirming.
+2. Read `references/watchlist.md` for clusters, keywords, tracked papers and authors. If a request names a topic not on the list, add it in public terms.
 3. Fix the time window with explicit dates. Check today's date; do not assume it. Default windows: 30 days for a digest, 12 months for a novelty check, since the last report for a recurring scan.
 4. Read `../monitor/seen.md` (the `monitor/` folder at the repository root) if it exists, so that a paper already reported is not presented as new. Distinguish a new paper from a new version or a publication of an earlier working paper.
 5. Run the chosen modes. Screen by title and abstract. Before grading overlap as high, read the part of the paper that states the question, setting and design. If the full text cannot be retrieved, grade the overlap as provisional and name what could not be checked.

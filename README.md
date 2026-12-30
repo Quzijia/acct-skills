@@ -11,7 +11,7 @@ other skills support it.
 | `acct-idea-reviewer` | Judges an idea as a top-three editor and referees would: kill tests, four lenses, a six-dimension rubric, a verdict and the smallest repair. Does not rewrite. | "Is this idea publishable in TAR?", 这个选题能发TAR吗 |
 | `acct-literature-searcher` | Finds the closest papers (journals, forthcoming lists, SSRN, conference programmes, forward citations) and reports what each already shows and what remains new. | "Has this been done?", 有没有人做过 |
 | `acct-literature-monitor` | Tracks what is new over time: recent and forthcoming papers in the target journals, new working papers, papers citing the exemplars, conference programmes. Grades overlap with the owner's clusters and ideas (RELAX / RESEARCH / FOLLOW-UP) and remembers what it has already reported. | "What is new in cost behavior research in the last 30 days?", 最新研究 |
-| `acct-common` | Shared rules: evidence, privacy of unpublished ideas, review standards, journal lenses, owner profile. Loaded by the other three. | (not called directly) |
+| `acct-common` | Shared rules: evidence, privacy of unpublished ideas, review standards, journal lenses, research scope. Loaded by the others. | (not called directly) |
 
 The `exemplars/` folder holds 20 cards on papers the owner chose, plus a
 synthesis of how their ideas were built. The optimizer uses them as patterns
@@ -60,8 +60,7 @@ their descriptions, or can be named directly ("use acct-idea-reviewer").
 
 ## Example prompts
 
-1. "I have no idea yet. Using my owner profile, find me topics in the
-   analysts cluster." (optimizer, then searcher, then reviewer if you ask)
+1. "I have no idea yet. Find me topics in the analysts cluster." (optimizer, then searcher, then reviewer if you ask)
 2. "Here is my idea: ... Is it good enough for JAR? Give me the detailed
    review." (reviewer)
 3. "Has anyone studied how state ownership of brokerages affects forecast
@@ -78,13 +77,13 @@ Scans run only when asked. Nothing is scheduled; a monthly digest and a
 novelty check before investing serious time in an idea are suggested
 rhythms.
 
-## Before first use
+## Research scope
 
-Fill in `acct-common/references/owner-profile.md`: area, method, data
-access, home market, topics done, topics to avoid, output language, and the
-one or two clusters to start from. Confirm the clusters, focus and authors to
-track in `acct-literature-monitor/references/watchlist.md`. Until then the skills use suggested,
-unconfirmed values inferred from the exemplar set.
+`acct-common/references/research-scope.md` fixes what the skills work within:
+area, method, data (CSMAR and listed WRDS databases), markets (China and the
+United States), exclusions (banks), target journals, working assumptions and
+cluster priority. Edit that file to change the scope; the skills apply it
+without asking. It holds no personal details and none should be added.
 
 ## Known limits
 

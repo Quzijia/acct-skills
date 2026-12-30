@@ -13,7 +13,7 @@ identification strategy and obtainable data is not yet a full idea.
 
 ## Before reviewing
 
-1. Read `../acct-common/SKILL.md`, `../acct-common/references/owner-profile.md`
+1. Read `../acct-common/SKILL.md`, `../acct-common/references/research-scope.md`
    and `../acct-common/references/review-output-standards.md`.
 2. Restate the idea in the fields of
    `../acct-idea-optimizer/references/idea-card.md`. Fill only what the owner
@@ -21,9 +21,8 @@ identification strategy and obtainable data is not yet a full idea.
 3. Identify the method (archival, experimental, analytical) and the target
    journal. If no journal is named, review against all three and say which
    fits best.
-4. Use the owner profile for data access and the working language only. If
-   the idea touches a topic the owner wants to avoid, say so once; do not
-   score it. The owner's clusters do not affect a review.
+4. Use the research scope for data availability and the out-of-scope test
+   (K11) only. Cluster priority does not affect a review.
 
 ## Workflow
 

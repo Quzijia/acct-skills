@@ -12,8 +12,7 @@ sources and states its literature coverage.
 ## Before starting
 
 1. Read `../acct-common/SKILL.md` and
-   `../acct-common/references/owner-profile.md`. If the profile is
-   unconfirmed, say so once and use its suggested values.
+   `../acct-common/references/research-scope.md`. Apply it without asking.
 2. Read `../exemplars/Exemplar-Synthesis.md`. Open individual cards in
    `../exemplars/cards/` when a step points to them.
 
@@ -30,7 +29,7 @@ sources and states its literature coverage.
 ## Workflow
 
 1. **Sources.** Generate candidates with `references/idea-sources.md`,
-   starting from the owner's chosen clusters. At least six raw candidates
+   starting from clusters 1 to 3 of the scope's cluster priority. At least six raw candidates
    across at least three sources when there is no direction.
 2. **Two-source rule.** Each candidate names a question source and a means
    source. A candidate with one source is not developed until it has a
@@ -40,8 +39,8 @@ sources and states its literature coverage.
    pattern the strongest rival cannot produce.
 4. **Design.** Choose from `references/identification-menu.md`, using the
    design recipes in `references/idea-sources.md`. State the main threat.
-5. **Data.** Check the profile for access. Mark any unconfirmed source "to
-   verify". Do not claim a database contains a variable without checking.
+5. **Data.** Label each card's data as CSMAR, WRDS (naming the database),
+   or "other, availability unknown", per the research scope. Do not claim a database contains a variable without checking.
 6. **Cards.** Write the strongest three (or the one requested) as cards in
    `references/idea-card.md`, choosing different sources and designs so the
    owner has real choices.

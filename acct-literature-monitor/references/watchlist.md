@@ -1,59 +1,71 @@
 # Watchlist
 
-Seeded from the exemplar cards on 30 December 2026. The clusters and the focus
-are inferred from the owner's reading and are NOT yet confirmed by the owner.
-Confirm, then edit freely. Mark the one or two focus clusters.
+Clusters follow the priority in
+`../../acct-common/references/research-scope.md`. Search terms were seeded
+from the exemplar cards and the scope on 30 December 2026. Edit freely.
+
+**Exclusion: banks.** Drop banking topics, bank-specific regulation and
+bank samples from every scan. Brokerages and analysts remain in scope.
 
 ## Clusters and search terms
 
-### 1. Labor and adjustment costs  (suggested focus)
+### 1. Disclosure and information processing
+- corporate disclosure, voluntary disclosure, management forecasts, earnings calls, textual disclosure
+- generative artificial intelligence in disclosure, detection of machine-written text, large language models and financial reports
+- filing systems, EDGAR, regulatory filing downloads, server logs, structured data
+- investor communication, roadshows, investor attention, information processing costs
+
+### 2. Analysts and information acquisition
+- sell-side analysts, private communication with management, investor conferences, site visits
+- analyst information acquisition, analyst use of filings
+- government-controlled brokerages, market stabilization, analyst optimism
+- gender and analysts
+
+### 3. State-owned enterprises and governance
+- state-owned enterprises, supervision of state-owned enterprises, state asset regulator
+- performance evaluation of state-owned enterprises, economic value added, capital charge
+- mixed-ownership reform, party-building reform, party committee and corporate governance
+- board reforms, board independence, corporate governance reform
+
+### 4. Firm complexity, diversification and linked firms
+- conglomerates, segment disclosure, organizational complexity, diversification
+- post-earnings announcement drift, delayed price response, limited attention
+- technological links, economic links, lead-lag returns
+- quantitative investment: return predictability, lead-lag, linked firms, text-based signals
+
+### 5. Cost behavior and labor
 - cost stickiness, asymmetric cost behavior, cost rigidity, resource adjustment costs
 - labor adjustment costs, employment protection, wrongful discharge laws, union elections, minimum wage
 - rank-and-file employees, accounting employees, human capital disclosure, labor investment efficiency
 - work visas, labor mobility, non-compete agreements and financial reporting
-- performance measurement, economic value added, capital charge, state-owned enterprise evaluation
 
-### 2. Analysts and information acquisition
-- sell-side analysts, private communication with management, investor conferences, site visits
-- regulatory filing downloads, server logs, information acquisition
-- government-controlled brokerages, market stabilization, analyst optimism
-- gender and analysts
-
-### 3. Firm complexity and linked firms
-- conglomerates, segment disclosure, organizational complexity
-- post-earnings announcement drift, delayed price response, limited attention
-- technological links, economic links, lead-lag returns
-
-### 4. Patents and examination
+### 6. Patents and innovation
 - patent scope, claim length, examination duration, examiner leniency
 - patent office experiments, gender gap in patenting
-- patents and disclosure, intangible assets
-
-### 5. Technology in reporting and auditing
-- generative artificial intelligence in disclosure, detection of machine-written text
-- artificial intelligence in auditing, audit quality, audit labor
-- technology and accounting employment
+- patents and disclosure, intangible assets, innovation and financial reporting
 
 ## Tracked papers (cited-by watch)
 
-All cards in `../../exemplars/cards/`. Priority for citation tracking, because new
-papers in the owner's likely focus will cite them:
+All cards in `../../exemplars/cards/`. Priority for citation tracking:
 
+- Blankespoor, deHaan and Li 2026 (generative AI in reporting)
+- Gibbons, Iliev and Kalodimos 2021 (analyst use of filings)
+- Du and Zhang 2026 (analysts' professional connections)
+- Cao, He, Wang and Yin 2026 (government-brokerage analysts)
+- Cohen and Lou 2012 (complicated firms)
 - Banker, Byzalov and Chen 2013 (employment protection and cost stickiness)
 - Banker, Byzalov and Plehn-Dujowich 2014 (demand uncertainty and cost behavior)
 - He, Tian, Yang and Zuo 2020 (cost stickiness and dividends)
 - Dai, Dong, Shroff and Tan 2025 (work visas and misconduct)
-- Cohen and Lou 2012 (complicated firms)
-- Blankespoor, deHaan and Li 2026 (generative AI in reporting)
 
 ## Tracked authors
 
-Leave empty until the owner names them. Do not add authors on the monitor's
-own initiative beyond those of the tracked papers.
+Empty. Do not add authors on the monitor's own initiative.
 
 ## Ideas under watch
 
-One line per idea the owner is developing, in public terms only (construct,
-outcome, setting), with the date it was added. Used by `novelty-check`.
+One line per idea, in public topic terms only (construct, outcome, setting),
+with the date it was added. Used by `novelty-check`. Never store an
+unpublished design here.
 
 - (none yet)

@@ -33,7 +33,7 @@ owner's PDFs. Treat them as follows:
 ## 2. Before you start
 
 1. Run `git status` and `git remote -v`. Work on branch `acct-v0.1`. Push only
-   to `origin` (`Quzijia/acct-skills`), never to `upstream`.
+   to `origin` (`<owner>/<repo>`), never to `upstream`.
 2. Confirm that `exemplars/cards/` holds exactly 20 `.md` files and that
    `exemplars/Exemplar-Synthesis.md` exists. If not, stop and tell the owner.
 3. Read `exemplars/Exemplar-Synthesis.md` in full, then all 20 cards.

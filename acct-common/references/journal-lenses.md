@@ -92,6 +92,13 @@ These are judgments, not journal statements:
   people doubt, is early on an important change, and shares its data
   (`Blankespoor-deHaan-Li-2026-Generative-AI-in-Financial-Reporting.md`).
 
+## Scope note
+
+The research scope is archival financial accounting and capital markets.
+Lenses for tax, auditing-only, experimental and analytical work are outside
+the current scope and need not be developed further; the short experimental
+and analytical lenses below are kept only for reading other people's papers.
+
 ## Method lenses
 
 **Archival.** Is there variation the firm did not choose (a rule, a shock, an
