@@ -56,7 +56,7 @@ not opened. The cards themselves are unchanged.
 
 1. The owner places PDFs of published papers in `inbox/`. That folder is
    git-ignored, so PDFs are never committed.
-2. Claude reads each paper and writes one card to `cards/`, named
+2. The agent reads each paper and writes one card to `cards/`, named
    `Author-Author-Year-Short-Title.md`, using the same headings as the existing
    cards and stating its reading coverage. Summarise in your own words; never
    copy text from the paper.

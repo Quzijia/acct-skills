@@ -1,6 +1,6 @@
 ---
 name: acct-idea-reviewer
-description: "Judge an accounting research idea the way a TAR, JAR or JAE editor and referees would: contribution over closest work, tension and mechanism, identification credibility, importance, data and measurement, journal fit. Returns a verdict (develop / revise / pivot / reformulate / abandon / needs-literature-search), anchored concerns and the smallest repair. Use for 'is this idea publishable', 'review my idea', 'is this good enough for TAR', 'rank these ideas', 这个选题能发TAR吗, 这个想法靠谱吗, 值得做吗, 帮我评审这个idea, 创新够不够. Assesses only; developing the idea belongs to acct-idea-optimizer."
+description: "Judge an accounting research idea the way a TAR, JAR or JAE editor and referees would: contribution over closest work, tension and mechanism, identification credibility, importance, data and measurement, journal fit. Returns a verdict (develop / revise / pivot / reformulate / abandon / needs-literature-search), anchored concerns and the smallest repair. Use for 'is this idea publishable', 'review my idea', 'is this good enough for TAR', 'rank these ideas', 这个选题能发TAR吗, 这个想法靠谱吗, 值得做吗, 帮我评审这个idea, 创新够不够, 這個選題能發TAR嗎, 這個想法可行嗎, 值得做嗎, 幫我評審這個idea, 創新夠不夠. Assesses only; developing the idea belongs to acct-idea-optimizer."
 ---
 
 # Accounting Idea Reviewer

@@ -1,6 +1,6 @@
 ---
 name: acct-common
-description: "Shared rules for the accounting research skills: evidence discipline, privacy of unpublished ideas, review-output standards, journal lenses for TAR, JAR and JAE, the research scope, and which skill owns which deliverable. Load before acct-idea-optimizer, acct-idea-reviewer, acct-literature-searcher or acct-literature-monitor. Also use for 'how do the accounting skills work together', 会计研究技能规则, 证据规范."
+description: "Shared rules for the accounting research skills: evidence discipline, privacy of unpublished ideas, review-output standards, journal lenses for TAR, JAR and JAE, the research scope, and which skill owns which deliverable. Load before acct-idea-optimizer, acct-idea-reviewer, acct-literature-searcher or acct-literature-monitor. Also use for 'how do the accounting skills work together', 会计研究技能规则, 证据规范, 會計研究技能規則, 證據規範."
 ---
 
 # Accounting Research: Shared Rules
@@ -35,7 +35,10 @@ concern, stop and name the observation that would settle it.
    asking. If a task needs something it does not state, make an assumption,
    state it in the output, and continue. Ask only when a choice would change
    what gets built.
-2. Answer in English unless the request is written in Chinese. Chinese text must be
+2. Answer in the language and script of the request: English for English,
+   简体中文 for Simplified Chinese, 繁體中文 for Traditional Chinese. Keep paper
+   titles, journal names, data set names and verdict labels (`develop`,
+   `RESEARCH`, concern IDs) in English in every language. Chinese text must be
    saved as UTF-8.
 3. Apply `references/evidence-and-privacy.md` to every claim about a paper,
    a data set, a rule or a journal, and before any web search.

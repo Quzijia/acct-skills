@@ -10,3 +10,6 @@ work/
 # Owner's local paper folder (PDFs and macOS metadata)
 papers_for_skills/
 __MACOSX/
+
+# Local install record
+.acct-install.json

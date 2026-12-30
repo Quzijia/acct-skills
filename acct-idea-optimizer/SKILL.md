@@ -1,6 +1,6 @@
 ---
 name: acct-idea-optimizer
-description: "Generate and develop accounting research ideas for TAR, JAR and JAE. From no direction at all, or a vague one, produce concrete idea cards with tension, mechanism, setting, identification, data and two named idea sources; repair a weak idea with a rescue route. Use for 'I have no idea, help me find a topic', 'find me research ideas', 'develop this idea', 'what could I study with this rule change', 'make this idea stronger', 帮我找研究想法, 帮我找选题, 我没有想法, 优化这个idea, 这个方向怎么做. Develops only; judging and scoring belong to acct-idea-reviewer."
+description: "Generate and develop accounting research ideas for TAR, JAR and JAE. From no direction at all, or a vague one, produce concrete idea cards with tension, mechanism, setting, identification, data and two named idea sources; repair a weak idea with a rescue route. Use for 'I have no idea, help me find a topic', 'find me research ideas', 'develop this idea', 'what could I study with this rule change', 'make this idea stronger', 帮我找研究想法, 帮我找选题, 我没有想法, 优化这个idea, 这个方向怎么做, 幫我找研究想法, 幫我找選題, 我沒有想法, 優化這個idea, 這個方向怎麼做. Develops only; judging and scoring belong to acct-idea-reviewer."
 ---
 
 # Accounting Idea Optimizer

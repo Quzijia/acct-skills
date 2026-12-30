@@ -1,106 +1,101 @@
 # ACCT Skills
 
-Five Claude skills for finding and judging accounting research ideas aimed at
-The Accounting Review (TAR), Journal of Accounting Research (JAR) and Journal
-of Accounting and Economics (JAE). Coming up with ideas is the main job; the
-other skills support it.
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-| Skill | What it does | Say, for example |
+Five skills for finding and judging accounting research ideas aimed at The
+Accounting Review, Journal of Accounting Research and Journal of Accounting
+and Economics. They are plain Markdown, so they work with Claude, GPT, Gemini
+or any agent that can read files. Ask in English, 简体中文 or 繁體中文; the
+answer comes back in the same language.
+
+## What you can ask
+
+| You say | Skill | You get |
 |---|---|---|
-| `acct-idea-optimizer` | Generates ideas from nothing or from a vague direction, and develops them into idea cards with tension, mechanism, setting, identification, data and two named idea sources. Repairs weak ideas. Does not score. | "I have no idea, help me find a topic", 帮我找研究想法 |
-| `acct-idea-reviewer` | Judges an idea as a top-three editor and referees would: kill tests, four lenses, a six-dimension rubric, a verdict and the smallest repair. Does not rewrite. | "Is this idea publishable in TAR?", 这个选题能发TAR吗 |
-| `acct-literature-searcher` | Finds the closest papers (journals, forthcoming lists, SSRN, conference programmes, forward citations) and reports what each already shows and what remains new. | "Has this been done?", 有没有人做过 |
-| `acct-literature-monitor` | Tracks what is new over time: recent and forthcoming papers in the target journals, new working papers, papers citing the exemplars, conference programmes. Grades overlap with the owner's clusters and ideas (RELAX / RESEARCH / FOLLOW-UP) and remembers what it has already reported. | "What is new in cost behavior research in the last 30 days?", 最新研究 |
-| `acct-common` | Shared rules: evidence, privacy of unpublished ideas, review standards, journal lenses, research scope. Loaded by the others. | (not called directly) |
+| "I have no idea, help me find a topic" · 帮我找研究想法 · 幫我找研究想法 | `acct-idea-optimizer` | Idea cards: question, tension, mechanism, setting, design, data, two idea sources |
+| "Is this idea good enough for TAR?" · 这个选题能发TAR吗 · 這個選題能發TAR嗎 | `acct-idea-reviewer` | Kill tests, a six-part score, a verdict and the smallest repair |
+| "Has this been done?" · 有没有人做过 · 有沒有人做過 | `acct-literature-searcher` | The closest papers, what each shows, what remains new |
+| "What is new in my area this month?" · 最新研究 · 選題撞車檢查 | `acct-literature-monitor` | A dated report of new papers with overlap signals |
 
-The `exemplars/` folder holds 20 cards on papers the owner chose, plus a
-synthesis of how their ideas were built. The optimizer uses them as patterns
-and the reviewer uses the seven TAR/JAR/JAE papers among them as anchors.
-`exemplars/Reading-Shortlist-Labor-Cluster.md` lists further leads (abstracts
-only, not cards).
+`acct-common` holds the shared rules and the research scope; the other four
+load it themselves.
+
+## Install (one command)
+
+Needs Git and Python 3.8 or later. From the repository folder:
+
+```text
+python tools/acct_skills.py install --agent claude
+```
+
+| Agent | Command |
+|---|---|
+| Claude Code | `python tools/acct_skills.py install --agent claude` |
+| Codex (GPT) | `python tools/acct_skills.py install --agent codex` |
+| Any agent with a skills folder | `python tools/acct_skills.py install --target <that folder>` |
+| Gemini CLI and agents without skill folders | No install: open the repository folder; the agent reads `GEMINI.md` / `AGENTS.md` |
+
+The installer links the five skill folders plus `exemplars/` and `monitor/`
+into the agent's skills folder, so the repository stays the single source.
+Add `--mode copy` if links are not possible. Start a new session afterwards.
+
+Tested: link and copy installs on Windows. The Claude and Codex folder
+locations follow those tools' documented defaults; the Gemini route relies
+on Gemini CLI reading `GEMINI.md` and has not been run end to end.
+
+## Update
+
+```text
+python tools/acct_skills.py update            # pull the latest version now
+python tools/acct_skills.py schedule --enable # update every Sunday 09:00
+python tools/acct_skills.py schedule --disable
+python tools/acct_skills.py status
+```
+
+`update` runs `git pull --ff-only` and refreshes copied installs; linked
+installs need nothing more. Nothing updates automatically until you run
+`schedule --enable` (a Windows scheduled task; on macOS and Linux the
+command prints a cron line to add).
+
+## Research scope
+
+`acct-common/references/research-scope.md` fixes the area, method, data
+(CSMAR and listed WRDS databases), markets (China and the United States),
+exclusions, target journals and cluster priority. Edit that file to change
+what the skills work on. It holds no personal details.
 
 ## Layout
 
 ```text
-acct-common/                shared rules and references
+acct-common/                shared rules, research scope, journal lenses
 acct-idea-optimizer/        idea generation and development
 acct-idea-reviewer/         idea assessment
 acct-literature-searcher/   closest-work search (one-off)
 acct-literature-monitor/    recurring watch of new work
-monitor/                    monitor's memory (seen.md) and dated reports
-exemplars/                  20 paper cards and a synthesis (PDFs stay local in inbox/)
+exemplars/                  21 paper cards, a synthesis, reading shortlists
+monitor/                    the monitor's memory and dated reports
 evaluation/                 test cases and reviewer results
-work/                       saved idea cards and reviews (git-ignored, created on first save)
+tools/acct_skills.py        install, update, status, schedule
+AGENTS.md                   how any model uses the skills
+work/                       saved idea cards and reviews (never committed)
 ```
-
-## Install
-
-The skills refer to each other, to `exemplars/` and to `monitor/` by relative
-paths, so install all five skill folders **and** `exemplars/` and `monitor/`
-side by side.
-
-**Option A: link the repository folders (Windows, no admin needed).** Edits
-in the repository take effect immediately. In PowerShell:
-
-```powershell
-$repo = "D:\MyFiles\acc-skills"
-$dest = "$HOME\.claude\skills"
-New-Item -ItemType Directory -Force $dest | Out-Null
-foreach ($d in "acct-common","acct-idea-optimizer","acct-idea-reviewer","acct-literature-searcher","acct-literature-monitor","exemplars","monitor") {
-  cmd /c mklink /J "$dest\$d" "$repo\$d"
-}
-```
-
-**Option B: copy.** Copy the same seven folders into `~/.claude/skills/`.
-Re-copy after each update, and copy `monitor/` back before committing, since
-the monitor writes there.
-
-Then start a new Claude Code session. The skills trigger on the phrases in
-their descriptions, or can be named directly ("use acct-idea-reviewer").
-
-## Example prompts
-
-1. "I have no idea yet. Find me topics in the analysts cluster." (optimizer, then searcher, then reviewer if you ask)
-2. "Here is my idea: ... Is it good enough for JAR? Give me the detailed
-   review." (reviewer)
-3. "Has anyone studied how state ownership of brokerages affects forecast
-   accuracy during market rescues? Give me the closest-work table."
-   (searcher)
-
-For the monitor:
-
-4. "What is new in cost behavior research in the last 30 days?"
-5. "Check whether anyone has recently done this idea: <public terms>."
-6. "Which new papers cite Banker, Byzalov and Chen 2013?"
-
-Scans run only when asked. Nothing is scheduled; a monthly digest and a
-novelty check before investing serious time in an idea are suggested
-rhythms.
-
-## Research scope
-
-`acct-common/references/research-scope.md` fixes what the skills work within:
-area, method, data (CSMAR and listed WRDS databases), markets (China and the
-United States), exclusions (banks), target journals, working assumptions and
-cluster priority. Edit that file to change the scope; the skills apply it
-without asking. It holds no personal details and none should be added.
 
 ## Known limits
 
 - **Small calibration base.** The reviewer's top anchors rest on seven
-  published papers, four from one journal (JAR). Tax, experimental, purely
-  analytical and recent management-accounting work are missing from the
-  exemplar set.
-- **JAE's own pages were not read.** Its site refused automated access; the
-  JAE lens says so. TAR's and JAR's pages were read on 2026-12-30.
-- **Evaluation is limited.** See `evaluation/results.md`: weak cases are
-  synthetic, the strong cases are also the rubric's anchors (partly
-  circular), and the reviewer ran without a literature search.
-- **No literature check yet on any generated idea.** Idea cards marked
-  `unsearched` are uncertain, not novel.
-- **Publisher sites block automated access.** The searcher falls back on
-  Crossref, SSRN and OpenAlex, which give identity and dates; papers must be
-  read before overlap is claimed.
+  published papers, four from one journal.
+- **JAE's own pages were not read.** Its site refused automated access.
+- **Evaluation is limited.** Weak test cases are synthetic, strong cases
+  are also the rubric's anchors, and the latest rubric fixes are untested.
+  See `evaluation/results.md`.
+- **Publisher sites block automated access.** Searches fall back on
+  Crossref, SSRN and OpenAlex; papers must still be read before overlap is
+  claimed. Monitor scans read abstracts only unless a PDF is supplied.
+- **Scans run on request.** The monitor is not scheduled.
+- **Skill files are in English.** Requests and answers work in three
+  languages; the instructions the model reads are English only.
+- **Tested with Claude only.** Other models should work because the skills
+  are plain instructions, but results with them have not been compared.
 - **Verdicts are advice on whether to invest more work**, never a prediction
   of acceptance.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ACCT Idea Optimizer"
+  short_description: "Find and develop accounting research ideas."
+  default_prompt: "Apply $acct-common, then use $acct-idea-optimizer to generate or develop accounting research ideas as idea cards with two named idea sources and stated literature coverage. Do not score."

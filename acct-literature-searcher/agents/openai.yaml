@@ -1,0 +1,4 @@
+interface:
+  display_name: "ACCT Literature Searcher"
+  short_description: "Find the closest papers to an idea."
+  default_prompt: "Apply $acct-common, then use $acct-literature-searcher to find the closest papers, read the relevant parts, and return the closest-work table with coverage stated."

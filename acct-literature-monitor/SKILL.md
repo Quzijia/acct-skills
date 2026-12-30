@@ -1,6 +1,6 @@
 ---
 name: acct-literature-monitor
-description: "Track new accounting research: recent and forthcoming papers in TAR, JAR, JAE and related journals, new SSRN and NBER working papers, conference programs, and papers citing the exemplar set. Use for 文献追踪, 最新研究, 新论文监控, 选题撞车检查, 'what is new in my area', 'has anyone done this recently', weekly or monthly digests, and recurring novelty watch. Gives dated evidence and changes since the previous scan. A one-off related-work search belongs to acct-literature-searcher; judging an idea belongs to acct-idea-reviewer."
+description: "Track new accounting research: recent and forthcoming papers in TAR, JAR, JAE and related journals, new SSRN and NBER working papers, conference programs, and papers citing the exemplar set. Use for 文献追踪, 最新研究, 新论文监控, 选题撞车检查, 文獻追蹤, 最新研究, 新論文監控, 選題撞車檢查, 'what is new in my area', 'has anyone done this recently', weekly or monthly digests, and recurring novelty watch. Gives dated evidence and changes since the previous scan. A one-off related-work search belongs to acct-literature-searcher; judging an idea belongs to acct-idea-reviewer."
 ---
 
 # Accounting Literature Monitor

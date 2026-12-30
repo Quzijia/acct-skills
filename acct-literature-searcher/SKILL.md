@@ -1,6 +1,6 @@
 ---
 name: acct-literature-searcher
-description: "Find the closest accounting papers to a research idea and report what each already shows: TAR, JAR and JAE published and forthcoming articles, SSRN working papers, accounting conference programmes and Google Scholar forward citations. Use for 'has this been done', 'find related papers', 'closest work', 'is this idea new', 'literature search', 文献检索, 有没有人做过, 找相关文献, 相关研究, 这个想法新不新. Reports overlap honestly; does not judge or rewrite the idea."
+description: "Find the closest accounting papers to a research idea and report what each already shows: TAR, JAR and JAE published and forthcoming articles, SSRN working papers, accounting conference programmes and Google Scholar forward citations. Use for 'has this been done', 'find related papers', 'closest work', 'is this idea new', 'literature search', 文献检索, 有没有人做过, 找相关文献, 相关研究, 这个想法新不新, 文獻檢索, 有沒有人做過, 找相關文獻, 相關研究, 這個想法新不新. Reports overlap honestly; does not judge or rewrite the idea."
 ---
 
 # Accounting Literature Searcher

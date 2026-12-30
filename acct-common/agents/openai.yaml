@@ -1,0 +1,4 @@
+interface:
+  display_name: "ACCT Common"
+  short_description: "Shared evidence, privacy and scope rules."
+  default_prompt: "Apply $acct-common: read the research scope and the evidence and privacy rules before any accounting research skill."

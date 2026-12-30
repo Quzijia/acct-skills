@@ -1,0 +1,4 @@
+interface:
+  display_name: "ACCT Idea Reviewer"
+  short_description: "Judge an idea as a top-journal editor would."
+  default_prompt: "Apply $acct-common, then use $acct-idea-reviewer to judge this accounting research idea: kill tests, four lenses, six-dimension rubric, verdict and smallest repair. Do not rewrite the idea."
