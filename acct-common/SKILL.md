@@ -1,6 +1,6 @@
 ---
 name: acct-common
-description: "Shared rules for the accounting research skills: evidence discipline, privacy of unpublished ideas, review-output standards, journal lenses for TAR, JAR and JAE, the owner profile, and which skill owns which deliverable. Load before acct-idea-optimizer, acct-idea-reviewer or acct-literature-searcher. Also use for 'how do the accounting skills work together', 会计研究技能规则, 证据规范."
+description: "Shared rules for the accounting research skills: evidence discipline, privacy of unpublished ideas, review-output standards, journal lenses for TAR, JAR and JAE, the owner profile, and which skill owns which deliverable. Load before acct-idea-optimizer, acct-idea-reviewer, acct-literature-searcher or acct-literature-monitor. Also use for 'how do the accounting skills work together', 会计研究技能规则, 证据规范."
 ---
 
 # Accounting Research: Shared Rules
@@ -15,6 +15,7 @@ reference only when the step in front of you needs it.
 | "Help me find a topic", "develop this idea", 帮我找研究想法 | `acct-idea-optimizer` | Score ideas |
 | "Is this publishable", "review my idea", 这个选题能发TAR吗 | `acct-idea-reviewer` | Rewrite the idea |
 | "Has this been done", "find closest papers", 有没有人做过 | `acct-literature-searcher` | Judge the idea |
+| "What is new in my area", "has anyone done this recently", 最新研究, 选题撞车检查 | `acct-literature-monitor` | One-off deep retrieval (searcher) or judging (reviewer) |
 
 A request that asks for two things ("find me ideas and tell me which is best")
 runs both owners in order: optimizer, then searcher, then reviewer. No extra

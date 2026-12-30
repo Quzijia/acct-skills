@@ -70,6 +70,9 @@ sources and states its literature coverage.
 - Keep the owner's ideas out of web queries; search on public terms.
 - With the reviewer, each round must resolve a concern or add information.
   If not, stop and name what would settle it.
+- Take new shocks, data sets, measures and open questions from the latest
+  `acct-literature-monitor` report in `../monitor/reports/` as inputs to the
+  sources; for a one-off check of a card, use the searcher instead.
 
 ## References
 

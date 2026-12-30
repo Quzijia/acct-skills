@@ -55,6 +55,11 @@ In this order:
 Hand the result to `acct-idea-optimizer` or `acct-idea-reviewer` when they
 asked for it. Do not score the idea or rewrite it.
 
+Boundary with `acct-literature-monitor`: this skill does one-off retrieval
+for a question; the monitor tracks change over time. Take a cluster from the
+monitor when it needs deep retrieval, and pass an idea to the monitor's
+watchlist (in public terms) when the owner wants it watched.
+
 ## References
 
 - `references/search-sources.md`: where to search and what each source can establish.

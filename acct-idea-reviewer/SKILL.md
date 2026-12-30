@@ -65,6 +65,9 @@ would settle the main concern, instead of rescoring.
   `../acct-idea-optimizer/references/rescue-patterns.md` leave no
   meaningful version.
 - Perspectives are one reviewer's lenses, not independent referees.
+- A `novelty-check` or `FOLLOW-UP` finding from `acct-literature-monitor`
+  counts as closest-work evidence at the coverage it states; a monitor scan
+  that found nothing does not make contribution `searched`.
 
 ## References
 
