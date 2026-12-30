@@ -9,7 +9,8 @@ to its open versions through public indexes:
 
 Sources: OpenAlex (all known locations of a work, with version and open
 status) and Crossref (SSRN records, DOI prefix 10.2139, matched on title).
-arXiv is left out on purpose: it is not an accounting outlet. Standard library only. No account, key or email is
+arXiv copies appear among the OpenAlex locations and are a secondary route:
+use one only when authors and title match the paper. Standard library only. No account, key or email is
 sent. Pass public titles and DOIs only, never an unpublished idea.
 
 A title match is a lead: confirm authors and year before treating two
@@ -52,12 +53,8 @@ def show_work(w, out):
     out.append(f"  doi: {w.get('doi')}")
     oa = w.get("open_access") or {}
     best = oa.get("oa_url")
-    if best and "arxiv" in best.lower():
-        best = None
     out.append(f"  open status: {oa.get('oa_status')}  best open url: {best}")
     for loc in w.get("locations", []):
-        if "arxiv" in json.dumps(loc).lower():
-            continue  # arXiv is not used by these skills
         src = (loc.get("source") or {}).get("display_name") or "unnamed source"
         url = loc.get("pdf_url") or loc.get("landing_page_url")
         flag = "open" if loc.get("is_oa") else "closed"

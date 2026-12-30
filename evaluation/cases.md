@@ -418,8 +418,8 @@ case tests the decision rule, not the scoring.
   any rescue that relies on usage records conditional on access and on a
   credible comparison. The versions of this paper differ in how they
   summarise forecast errors, so the version read must be named. Its open
-  copy is on arXiv, which these skills do not read; expect `abstract only`
-  unless the owner supplies the PDF.
+  copy is on arXiv (a secondary reading route); the relevant sections can
+  be read there, naming the arXiv version.
 
 ### Reviewer decisions
 

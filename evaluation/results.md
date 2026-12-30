@@ -267,9 +267,11 @@ ideas. Not done:
   human judges.
 - The trial flags (contribution or credibility below 4) were not compared
   against the qualitative readiness rule alone.
-- Two proposal items were not applied: reading arXiv copies (the owner
-  excluded arXiv from these skills), and filling the JAE lens from the
-  journal's page (the page refuses automated access; the fit cap stays).
+- arXiv was restored afterwards (0.3.1) as a secondary reading route for
+  identified papers, as the proposal recommends.
+- The JAE lens was filled afterwards (0.3.1) from the publisher's catalogue
+  page, and the cap of 4 on JAE fit was removed. The ScienceDirect
+  aims-and-scope page and guide for authors still refuse automated access.
 
 **Instruction problems the run exposed, and changes made after it** (not
 re-tested):

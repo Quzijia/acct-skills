@@ -213,10 +213,10 @@ Judge only the role of accounting information (as defined under K2) and the
 match of method and topic to the target journal
 (`../../acct-common/references/journal-lenses.md`). The size of the
 contribution is scored under contribution, not here. If two journals are
-named, score the better fit and name both. For JAE, whose own pages have not
-been read, judge against the general accounting scope and cap fit at 4 until
-the JAE section of the lenses file is filled. Remove this cap when that
-section is filled from the journal's own page. Show the fit score beside
+named, score the better fit and name both. For JAE, judge
+against the publisher's description in the lenses file (economic theory
+applied to accounting phenomena); the earlier cap of 4 on JAE fit no
+longer applies. Show the fit score beside
 the weighted score in every report, so research quality and outlet fit stay
 visible separately.
 

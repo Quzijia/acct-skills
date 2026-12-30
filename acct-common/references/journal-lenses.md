@@ -64,20 +64,45 @@ What the pages say, summarised:
 
 ## Journal of Accounting and Economics (JAE)
 
-**Not read.** The aims-and-scope page and guide for authors on ScienceDirect,
-and the Elsevier pages that redirect there, refused automated access on
-2026-12-30. Nothing in this file about JAE comes from the journal.
+Page read on 2026-12-30:
 
-Until the owner pastes or saves the aims-and-scope text:
+- <https://shop.elsevier.com/journals/journal-of-accounting-and-economics/0165-4101>
+  (Elsevier's catalogue page for the journal; it carries the publisher's
+  journal description). Re-read it with
+  `python ../scripts/journal_scope.py`.
+- The aims-and-scope page and the guide for authors on ScienceDirect could
+  not be reached: they answer automated requests, including a
+  tool-driven browser, with a bot check (HTTP 403). They were not read.
 
-- Do not describe JAE's stated scope or policies.
-- Judge JAE fit only from the papers it has published that were actually read.
-  The exemplar set has one: `Banker-Byzalov-Chen-2013-Employment-Protection-and-Cost-Behavior.md`,
-  an archival test of an economic explanation (adjustment costs) for an
-  accounting regularity.
-- To fill this section, open
-  <https://www.sciencedirect.com/journal/journal-of-accounting-and-economics/about/aims-and-scope>
-  in a browser and save the text to `work/jae-aims.txt`, then summarise it here.
+What the publisher's description says, in our words:
+
+- **Orientation:** the journal wants economic theory used to explain
+  accounting phenomena, and economic analysis applied to accounting
+  problems. It says it seeks the highest-quality work of that kind.
+- **Methods:** a wide range of methods and topics is welcome; no method is
+  named as preferred or excluded.
+- **Topics listed:** accounting's role inside the firm; the information
+  content and role of accounting numbers in capital markets; accounting in
+  financial contracts and in monitoring agency relationships; how
+  accounting standards are determined; government regulation of corporate
+  disclosure and of the accounting profession; the theory of the accounting
+  firm.
+
+How to use it:
+
+- Fit with JAE turns on whether an **economic explanation** carries the
+  idea: an idea that documents an accounting pattern without an economic
+  argument for it fits less well than one that tests such an argument.
+- The exemplar set has one JAE paper,
+  `Banker-Byzalov-Chen-2013-Employment-Protection-and-Cost-Behavior.md`: an
+  archival test of an economic explanation (adjustment costs) for an
+  accounting regularity. It matches the stated orientation.
+- Not known from the journal: submission policies, fees, data and code
+  requirements, article types, editors. Do not state them. To add them,
+  open
+  <https://www.sciencedirect.com/journal/journal-of-accounting-and-economics/publish/guide-for-authors>
+  in your own browser, save the text to `work/jae-guide.txt`, and
+  summarise it here.
 
 ## Working heuristics for journal fit
 

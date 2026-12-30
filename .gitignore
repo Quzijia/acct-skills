@@ -13,3 +13,4 @@ __MACOSX/
 
 # Local install record
 .acct-install.json
+.playwright-mcp/

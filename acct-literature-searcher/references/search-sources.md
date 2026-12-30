@@ -65,7 +65,8 @@ same calls directly.
 | 4. RePEc / IDEAS | `https://ideas.repec.org/cgi-bin/htsearch?q={terms}` | Links to working-paper series and repository copies. |
 | 5. Authors' and university pages | Web search on the exact title in quotes plus `pdf`; the authors' faculty pages; institutional repositories | Often the latest draft. |
 
-Reading order: an open PDF (NBER, repository, author page, or an
+Reading order: an open PDF (NBER, repository, author page, an arXiv copy
+of an identified paper, or an
 open-access journal copy) is read as a file and gives depth `read`, naming
 the version and its date. If only an abstract is reachable (OpenAlex or
 Crossref), the depth is `abstract only`. If nothing is reachable, list the
@@ -74,8 +75,13 @@ in a browser or supply the PDF.
 
 Rules:
 
-- Do not search arXiv or read arXiv copies: accounting researchers do not
-  use it as a working-paper outlet, so it is outside these skills' sources.
+- arXiv is a **secondary** route. Accounting researchers rarely post
+  there, so do not search it for discovery. Use it only to read a paper
+  already identified elsewhere, when OpenAlex lists an arXiv copy and the
+  authors and title match (common for AI-and-accounting topics). The PDF at
+  `https://arxiv.org/pdf/{id}` downloads without restriction. Record the
+  arXiv version number (v1, v2) and its date, and the paper's publication
+  status; versions on arXiv count as one paper.
 - A title match is a lead. Confirm authors and year before treating a
   working paper and an article as the same paper; titles change between
   versions.
