@@ -1,25 +1,72 @@
 ---
 name: acct-idea-reviewer
-description: "Judge an accounting research idea the way a TAR, JAR or JAE editor and referees would: contribution over closest work, tension and mechanism, identification credibility, importance, data and journal fit. Use for 'is this idea publishable', 'review my idea', 'is this good enough for TAR', 这个选题能发TAR吗, 这个想法靠谱吗, 值得做吗, 帮我评审这个idea. Assesses and names the smallest repair; does not rewrite the idea."
+description: "Judge an accounting research idea the way a TAR, JAR or JAE editor and referees would: contribution over closest work, tension and mechanism, identification credibility, importance, data and measurement, journal fit. Returns a verdict (develop / revise / pivot / reformulate / abandon / needs-literature-search), anchored concerns and the smallest repair. Use for 'is this idea publishable', 'review my idea', 'is this good enough for TAR', 'rank these ideas', 这个选题能发TAR吗, 这个想法靠谱吗, 值得做吗, 帮我评审这个idea, 创新够不够. Assesses only; developing the idea belongs to acct-idea-optimizer."
 ---
 
 # Accounting Idea Reviewer
 
-> Status: skeleton (v0.1). Workflow text to be written.
+Judge whether an idea deserves more work, and name the smallest change that
+would most improve it. Do not rewrite the idea; that is the optimizer's job.
+Do not demand results. Do assess whether the proposed design could credibly
+answer the question: in empirical accounting an idea without a setting, an
+identification strategy and obtainable data is not yet a full idea.
 
-## Workflow (outline)
+## Before reviewing
 
-1. Read `../acct-common/SKILL.md`.
-2. Run `references/kill-tests.md`; attempt a repair for each failure.
-3. Ground closest work through `acct-literature-searcher`.
-4. Review through the lenses in `references/referee-panel.md`.
-5. Score with `references/rubric.md`; decide with `references/calibration.md`.
-6. Report with `references/review-report.md`.
+1. Read `../acct-common/SKILL.md`, `../acct-common/references/owner-profile.md`
+   and `../acct-common/references/review-output-standards.md`.
+2. Restate the idea in the fields of
+   `../acct-idea-optimizer/references/idea-card.md`. Fill only what the owner
+   supplied; mark the rest `not given`. Do not invent missing parts.
+3. Identify the method (archival, experimental, analytical) and the target
+   journal. If no journal is named, review against all three and say which
+   fits best.
+
+## Workflow
+
+1. **Kill tests.** Run `references/kill-tests.md`. For each failure, state
+   the repair attempt. A failed test with a plausible repair is a concern,
+   not a rejection.
+2. **Closest work.** If the literature coverage is `unsearched` or
+   `supplied-only` and contribution would decide the verdict, run
+   `acct-literature-searcher` first. If searching is not possible or not
+   allowed, continue and expect the `needs-literature-search` verdict.
+3. **Lenses.** Review through the four lenses in `references/referee-panel.md`.
+   Merge duplicate issues into one concern with a stable ID.
+4. **Score.** Apply `references/rubric.md`, with the method adjustments it
+   gives. Compare against the calibration exemplars it names. Use
+   `not assessed` where the basis is missing.
+5. **Decide.** Apply `references/calibration.md`: bands, the decisive-flaw
+   override, and `needs-literature-search`.
+6. **Report.** Use `references/review-report.md`: the detailed report by
+   default, the brief one only when asked.
+
+## Several ideas
+
+Restate each in card fields, review each under the same rubric and the same
+literature standard, then rank. Do not rank ideas whose assessed weight
+coverage differs by more than 20 points; say what is missing instead.
+
+## Re-review
+
+Keep concern IDs. Mark each `resolved`, `partly resolved`, `unresolved` or
+`new`. Rescore only the dimensions the change touched. If the revision does
+not address any open concern and adds no information, say so and name what
+would settle the main concern, instead of rescoring.
+
+## Boundaries
+
+- No acceptance probability, ever.
+- Low confidence is not a low score.
+- Use `abandon` only when the kill tests and the rescue patterns in
+  `../acct-idea-optimizer/references/rescue-patterns.md` leave no
+  meaningful version.
+- Perspectives are one reviewer's lenses, not independent referees.
 
 ## References
 
-- `references/rubric.md`
-- `references/calibration.md`
-- `references/referee-panel.md`
-- `references/review-report.md`
-- `references/kill-tests.md`
+- `references/kill-tests.md`: quick checks, each with a repair.
+- `references/referee-panel.md`: editor, identification, theory and institutional lenses.
+- `references/rubric.md`: six dimensions, weights, anchors, method adjustments.
+- `references/calibration.md`: verdict bands, overrides, revision log.
+- `references/review-report.md`: detailed and brief report structures.
