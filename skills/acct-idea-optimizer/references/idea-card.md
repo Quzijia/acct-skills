@@ -19,6 +19,7 @@ Incremental contribution over them:
 Strongest alternative explanation:
 Pattern a rival explanation cannot produce:
 What we learn if the result is null:
+So what (which group would change which decision or belief):
 Best-fit journal and why:
 Biggest risk:
 First idea source (supplies the question):
@@ -74,6 +75,9 @@ idea look like a finished study.
   exists yet, write "none yet" and treat it as the biggest risk.
 - **What we learn if the result is null:** which belief it would reject,
   and what size of effect would matter (planned interpretation only).
+- **So what:** the group (standard setters, regulators, investors,
+  auditors, managers, researchers) and the decision or belief that would
+  change. The reviewer scores importance from this line.
 - **Best-fit journal and why:** using
   `../../acct-common/references/journal-lenses.md`; name a fallback if fit is
   marginal.

@@ -2,6 +2,11 @@
 
 Built from the git history. Newest first. Versions are those in `VERSION`.
 
+## 0.5.1 (2026-12-30)
+
+- Evaluation: blind re-score of all 22 scoring cases, a baseline of the regression cases on the pre-revision rules, the live overlap test and a full chain run. See `evaluation/results.md`.
+- Rule fixes from those runs (journal fit, search trigger, answered ideas, confidence, ranking fallback, refusals).
+
 ## 0.5.0 (2026-12-30)
 
 - Layout change: the seven skills and the folders they read (`exemplars/`, `monitor/`, `profile/`) now live under `skills/`, the location Codex plugins and Gemini extensions require. Relative paths between them are unchanged. Re-run the installer after updating.

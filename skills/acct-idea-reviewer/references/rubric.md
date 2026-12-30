@@ -46,7 +46,9 @@ Six dimensions, each scored with a whole number from 1 to 5. Weights sum to
   exchanges' sites, patent offices, OECD statistics) can score 4 or 5 on
   data and measurement. An idea whose key variable depends on a proprietary,
   vendor-licensed or hand-collected source of unknown availability is capped
-  at 3 until the owner confirms access.
+  at 3 until the owner confirms access. A purchasable commercial tool and
+  data hand-collected from non-public records are capped; data coded by
+  hand from public records are not.
 
 ## How anchors relate to the exemplar cards
 
@@ -159,8 +161,8 @@ concern. A planned placebo is credited only for the rival it addresses.
 score this dimension as **validation credibility** instead of using `N/A`:
 5 means the measure is validated by a design that would expose its failure
 (planted known amounts, where it should and should not move), as in
-`Blankespoor-deHaan-Li-2026-...`, with the coverage of the benchmark
-assessed; 4: validation against one benchmark that tests only where the
+`Blankespoor-deHaan-Li-2026-...` (at idea stage a planned test of this kind
+earns 5 whether or not coverage is mentioned); 4: validation against one benchmark that tests only where the
 measure should move, or whose coverage is not assessed; 3: the measure is standard but unvalidated for this
 construct; 2: no validation and known reasons to doubt the measure; 1: no
 measure of the construct. A bare association question with no measure to
@@ -225,9 +227,15 @@ visible separately.
 - **4:** Accounting is central; the method or topic is within scope but
   unusual for that journal.
 - **3:** Accounting plays a real but secondary role (for example, an
-  accounting measure as one of several outcomes).
-- **2:** Accounting appears mainly as a sample filter or a control.
-- **1:** Accounting is only a label (K2).
+  accounting measure as one of several outcomes); or the topic is one the
+  target journal publishes (for example labor, compensation, the audit
+  market, reporting by non-corporate organizations) although no accounting
+  number sits in the channel. Topic match alone does not earn 4 or 5.
+- **2:** Accounting appears mainly as a sample filter or a control, and the
+  topic is not one the journal otherwise publishes. A K2 failure by sample
+  split scores 2.
+- **1:** Accounting is only a label (K2) and nothing else ties the idea to
+  the journal.
 
 ## Descriptive ideas and the contribution cap
 

@@ -62,6 +62,15 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
   the question open. At idea stage ask for the planned interpretation only.
   Do not ask for, or supply, invented coefficients, base rates or power
   calculations.
+- **Stated question and testable question.** When the question an idea
+  states differs from the only question its design can answer, judge K7 and
+  contribution against the question the design can answer, and raise the
+  mismatch as its own concern under identification.
+- **A proxy for the treatment.** When treatment is observed only through a
+  proxy (a citation of a tool instead of its use, a launch date instead of
+  access), say so under identification and describe the contrast as
+  exposure, not use. If a paper's account of an institutional fact differs
+  from the primary source, report both and resolve neither.
 - **K7 needs reading.** A matching title warrants investigation; K7 is
   `cannot judge`. A close abstract (one that shares the question,
   not only the construct or the setting) warrants a provisional warning; K7

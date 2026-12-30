@@ -77,6 +77,8 @@ def openalex(doi, title, out, want_abstract):
                         f"&select={fields}&filter=title.search:{q}")["results"]
     except Exception as e:  # network or not-found
         out.append(f"  no result ({e})")
+        out.append("  NOTE: the index did not answer, so this is NOT evidence that no open "
+                   "version exists. Retry later or use --doi.")
         return title
     if not works:
         out.append("  no match")

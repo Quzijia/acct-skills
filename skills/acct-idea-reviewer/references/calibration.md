@@ -37,15 +37,19 @@ sequence; later steps still inform the report.
 2. **Demonstrated flaw.** If a decisive flaw (list below) is demonstrated,
    state the concern ID and the evidence. If a specific repair preserves
    the question, describe it and continue with the band as a concern. If the
-   original question cannot survive, apply "Reformulate or abandon". A
-   suspected flaw is never called decisive.
+   original question cannot survive, apply "Reformulate or abandon",
+   whatever the weighted score: `reformulate` when a rescue keeps the
+   question, `abandon` when none does. A suspected flaw is never called
+   decisive.
 3. **Missing basis.** Return `incomplete: needs {missing fields}` when
    assessed coverage is below 70, **or** when the primary claim, the
    essential comparison or the basis of the main measure cannot be assessed,
    even with coverage above 70. Name the missing information. If literature
    is the only material gap, use step 4 instead. For an `incomplete` idea
-   report the score on the assessed dimensions as provisional, without a
-   band verdict.
+   report the score on the assessed dimensions and the band it implies,
+   both labelled provisional. A comparison that is named but has no
+   design detail at all (no groups, timing or model) counts as not
+   assessable.
 4. **Overlap.** Apply "When `needs-literature-search` replaces the band".
    Reassess K7 and contribution whenever new evidence arrives.
 5. **Readiness.** Applies to the `develop` band only; see "Readiness for
@@ -78,7 +82,13 @@ material afterwards, or searching is not allowed, return
 question and the next source to read. A partial search with no
 decision-relevant gap does not trigger another search.
 
-When contribution is at 5 or 1, only one move exists; use it. `reformulate`
+When contribution is at 5 or 1, only one move exists; use it. The upward
+move is not tested when the contribution score rests on the idea's own
+admission that the relation is known, or on background knowledge, or when
+the weighted score is below 3.00: a search cannot rescue such an idea, so
+it keeps its band verdict. In either direction, the move counts only if
+the literature gap could cause it: when the contribution score is held
+where it is by the design or the data, not by unread work, the band stands. `reformulate`
 and `abandon` count as one band for this test. A demonstrated decisive flaw
 takes precedence over `needs-literature-search`.
 
@@ -128,6 +138,12 @@ dimensions were assessed, the critical gaps and the literature depth.
   ideas, report a tie and name the evidence that would decide it.
 - Keep research quality and outlet fit visible separately: show the journal
   fit score beside the weighted score.
+- When fewer than two ideas are comparable, say plainly that no ranking is
+  possible yet. Then give, for each idea, the cheapest step that would make
+  it comparable, and an order in which to do those steps, labelled as a
+  suggested order of work and not as a ranking.
+- Use the brief report for each idea when several are reviewed together,
+  unless the owner asks for the detailed one.
 
 ## Reformulate or abandon
 
@@ -178,7 +194,10 @@ formulation can have high potential when one specific repair would fix it.
 | The idea specifies question, setting, design and data | 1 |
 | The institutional facts that carry the design are verified, or the design rests on no rule or event | 1 |
 
-Three: **high**. Two: **medium**. One or none: **low**. Using background
+Three: **high**. Two: **medium**. One or none: **low**. When the verdict
+rests on a decisive flaw shown by a paper read in the relevant part, the
+first condition counts as met for that finding even if the wider search is
+partial. Using background
 knowledge for an anchor or kill test lowers confidence by one level. A K6
 judged `cannot judge` because a candidate confound could not be sourced also
 lowers it by one level. Confidence is never a second score.
@@ -198,4 +217,5 @@ refers to when the two differ.
 | 2026-12-30 | After run 2: K4 no longer fails two-sided ideas that name a belief a null would reject; K2 and fit define when accounting is central; identification 5 no longer requires a limits statement; importance 5 no longer requires a magnitude; validation-credibility anchors 1 to 4; one-level search rule edge cases; JAE fit capped at 4 until its page is read; seven calibration exemplars listed. Bands unchanged. | Run 2 separated groups again, but K4 penalised two strong cases for the two-sided argument the rubric rewards. |
 | 2026-12-30 | After run 3: data cap limited to proprietary or hand-collected sources of unknown availability (public sources count as available); out-of-scope report form; "original question" defined; contribution 5 accepts a held belief; ranking rule. Bands unchanged. | Run 3 separated groups, but the new data cap was hitting public sources and lowered every strong case. |
 | 2026-12-30 | Idea-improvement revision (0.3.0): band and final verdict reported separately; decision order; `needs-literature-search` extended to `partly searched` and to a named unread paper; `incomplete` when the primary claim cannot be assessed; readiness conditions for `develop` with trial flags at contribution or credibility below 4; ranking limited to comparable ideas; K10 no longer sets an identification floor; K3, K4 and the tension anchors accept same-sign mechanisms that differ in timing or incidence. Weights and bands unchanged. | A short search could move a card to `partly searched` and drop the requirement to read a possibly decisive paper; a high average could hide a design that does not support the main claim. Tested only on the regression cases in `../../../evaluation/cases.md`; the trial flags are not yet compared against the qualitative rule alone. |
+| 2026-12-30 | After the 22-case re-score, live overlap test and chain run (0.5.1): journal fit 3 for a topic the journal publishes without an accounting number in the channel; no upward search trigger below 3.00, on admitted or background knowledge, or when the design holds the score; a demonstrated K7 flaw gives `reformulate` or `abandon` at any score; confidence credits a deciding paper that was read; validation credibility 5 at idea stage without a coverage statement; ranking fallback. Weights and bands unchanged. | Two published TAR papers scored 2 and 3 on fit; a weak idea was sent to `needs-literature-search`; an answered idea had no defined verdict above 3.00. Not re-tested. |
 | 2026-12-30 | JAE fit no longer capped at 4. | The JAE lens was filled from the publisher's catalogue description. Not re-tested. |

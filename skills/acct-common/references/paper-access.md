@@ -17,6 +17,9 @@ uploads; no shell").
 | C | A shell with network access, and local files | Command-line agents |
 | D | Level C plus connectors the owner has enabled (section 4) | Command-line or desktop agents with MCP servers |
 
+A session with a shell and a built-in web search is level C with search
+added: say so, and use the search for the steps that need one.
+
 Do not assume a level from the product name. Test it: try one harmless
 lookup. If a tool is missing or refused, drop to the level below and say so.
 Never fill a gap from memory.
@@ -148,7 +151,14 @@ that a general web search returns with an arXiv link is an ordinary hit.
   that defeats a site's access control. If a connector offers such a
   feature, leave it switched off and do not call it.
 - Respect each site's terms: low volume, no bulk download of subscribed
-  content, stop on refusal.
+  content, stop on refusal. A refusal applies to the address, not to the
+  tool: do not reopen a refused address with a different automated tool.
+  Move to another source or hand the address to the owner.
+- Some public sites accept automated requests only with a declared contact
+  (the US securities regulator's site, sec.gov, refused a plain request on
+  2026-12-30 and asks for one). Sending a contact is the owner's decision;
+  until they give one for that purpose, treat such a site as "needs the
+  owner" even though its data are public.
 - Never send the owner's name, email, institution or credentials to a
   service unless the owner supplied it for that purpose. Keys live in
   environment variables, never in a committed file.

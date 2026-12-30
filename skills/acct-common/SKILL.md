@@ -23,8 +23,11 @@ An idea stated with no request ("here is my idea: ...") goes to
 `acct-idea-reviewer` in brief form, with an offer to develop it.
 
 A request that asks for two things ("find me ideas and tell me which is best")
-runs both owners in order: optimizer, then searcher, then reviewer. No extra
-permission round is needed between them.
+runs the owners in order: optimizer, then searcher, then reviewer. No extra
+permission round is needed between them. In that chain the full searcher
+runs on every card, and after each search the searcher adds a short "card
+update" (coverage label and date, closest papers with reading depth,
+unresolved overlap) that the reviewer reads with the card.
 
 ## Handing work back and forth
 

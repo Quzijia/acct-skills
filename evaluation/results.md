@@ -382,10 +382,90 @@ abstract-only paper does not count towards the thresholds; an installed
 command-line PDF extractor counts for reading a PDF; the local watchlist
 replaces the default.
 
+## Re-score, baseline, live overlap and chain run (2026-12-30, version 0.5.1)
+
+Four runs by fresh agents on the rules as they stood at 0.5.0. One run each,
+one model family.
+
+**1. Blind re-score of all 22 scoring cases** (shuffled, labels removed, no
+searching, so every case counted as `unsearched`; the owner's field profile
+loaded):
+
+| Group | Weighted scores | Final verdicts |
+|---|---|---|
+| Strong, the rubric's anchors (S1 to S7) | 4.15 to 4.75 | 1 `develop`, 3 `revise`, 3 `needs-literature-search` |
+| Tier (T1, T2) | 3.70, 3.40 | `needs-literature-search`, `pivot-with-rescue-route` |
+| Weak, synthetic (W1 to W7) | 1.95 to 2.75 | 4 `reformulate`, 2 `abandon`, 1 `needs-literature-search` |
+| Held-out published (HO1 to HO6) | 3.60 to 4.78 | 2 `revise`, 2 `incomplete`, 2 `needs-literature-search` |
+
+- Separation between strong, tier and weak held.
+- `develop` is now rare: one of seven published anchors received it outright.
+  Five cases scored in the `develop` band; three were held for a search and
+  one by the readiness rule.
+- Held-out published papers scored below the anchors. Four of the six rest
+  on abstracts, so design and data were missing (two came out `incomplete`),
+  and two published TAR papers scored 2 and 3 on journal fit because the fit
+  rule required an accounting number in the channel. That rule was widened
+  afterwards.
+- Trial flags against the plain readiness rule: among the five `develop`-band
+  cases the readiness rule withheld two; the flags fired on one of those and
+  on nothing else. In this run the flags added nothing. They are still in
+  the rules pending the owner's decision.
+- Known weakness, not fixed: an unsearched idea that describes its own prior
+  belief can score 5 on contribution, and then only the downward move is
+  tested, so it can reach `develop` with no search. The one outright
+  `develop` (S6) did.
+
+**2. Baseline: the 15 regression cases on the pre-revision rules** (exported
+from commit `e4b5233`). Compared with the 0.3.0 run above:
+
+| Case | Pre-revision rules | Revised rules |
+|---|---|---|
+| L1, partial search, 4.35, unexamined literature | `develop` | `needs-literature-search` |
+| L2, 4.65 with an unread abstract on the same question | `develop` | `needs-literature-search` |
+| R1, 4.40 with identification 2 | `develop` | `revise` (readiness) |
+| R4, one card with no design | ranked first | not ranked; `incomplete` |
+| R3, "any null is informative" | K4 only, no rule on precision | K4 concern asking which effects could be excluded |
+
+The other ten cases gave the same decision under both versions.
+
+**3. Live overlap test L5** (searching allowed): the reviewer found Xue,
+Zhang and Zhu, "Generative AI for Analysts", read the open copy as a file,
+named the version, noted that the two versions report different numbers and
+counted them as one paper. It judged the idea already answered (K7 fail,
+`reformulate`, 2.30), described the contrast as exposure to the platform
+and not observed use, and kept one abstract-only paper with an apparently
+opposite result as unresolved. The case's expected answer assumed only the
+abstract would be reachable; with the paper read, a K7 failure is the
+correct result.
+
+**4. Full chain on the owner's first priority cluster** (request in
+Simplified Chinese: find ideas, search each, say which is best): 8 raw
+candidates across four question sources; 3 cards; each searched (1 to 2
+papers read beyond the abstract per card); each reviewed. Result: two
+cards `needs-literature-search` on provisional `revise` bands, one
+`pivot-with-rescue-route`. No ranking was possible, and the answer said so.
+The output is in the owner's private `work/` folder and is not published.
+Cards A and B exceeded the request bound (about 35 and 22 requests).
+One process fault: after the US securities regulator's site refused a
+plain request, the agent opened the same pages with a different tool. The
+access rules now forbid that.
+
+Instruction problems from these runs were fixed afterwards and are not
+re-tested: journal fit for topics a journal publishes; no upward search
+trigger for weak or design-limited ideas; an answered idea gets
+`reformulate` or `abandon` at any score; confidence when the deciding paper
+was read; stated versus testable question; proxy treatments; what to say
+when nothing can be ranked; the chain runs the full search on each card
+and updates the card; a "So what" line on the idea card; refusals apply to
+the address, not the tool.
+
 ## Overall
 
 - The reviewer separates published top-three ideas from synthetic weak ideas
-  in both runs, by about one point on the five-point scale.
+  in every run, by about one point on the five-point scale.
+- Since the 0.3.0 revision, a high score rarely becomes `develop` without a
+  search and a design that supports the main claim.
 - It places good non-top-three ideas between the groups, but a dated
   top-three design scores at the same level as them.
 - Real weak ideas (the owner's own rejected ideas) have not been tested.

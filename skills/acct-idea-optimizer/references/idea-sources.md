@@ -319,7 +319,10 @@ since some of these papers were published.
 ## Clusters
 
 These are the clusters of the exemplar set. When a field profile exists,
-its clusters replace this table and its cards are in `../../profile/cards/`.
+its clusters replace this table and its cards are in `../../profile/cards/`
+(if that folder is empty, use the exemplar cards listed here). A request
+for "my top cluster" scans the first priority cluster only; otherwise scan
+the first three.
 With no profile and a request that names no topic, scan all six and say so. The priority among them comes
 from the field profile (`../../profile/field-profile.md`) when one exists,
 or from the request. With neither, start from the clusters the request is
