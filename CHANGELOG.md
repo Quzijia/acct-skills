@@ -2,6 +2,12 @@
 
 Built from the git history. Newest first. Versions are those in `VERSION`.
 
+## 0.6.2 (2026-12-31)
+
+- Fixes from a Codex code review: the reviewer workflow again sends an unexamined literature to a search when it could reverse a ranking, as the calibration rule says; the provisional-band example uses a score in the new `revise` range.
+- Blind re-score of the 22 cases on the final rules: six of seven anchors `develop`, weak cases all `reformulate`. See `evaluation/results.md`.
+- READMEs: in Codex, call a plugin skill by its prefixed name (`$acct-skills:acct-idea-reviewer`); the short name did not attach the skill in a test.
+
 ## 0.6.1 (2026-12-31)
 
 - `tools/check_repo.py`: the email pattern ended in a stray control character and matched nothing; it now ends in a word boundary. The script now fails, with the git error, when `git ls-files` fails or lists no files, instead of reporting success on zero files. Found by an install test under Codex.

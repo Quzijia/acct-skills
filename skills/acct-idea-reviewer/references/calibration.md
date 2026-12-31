@@ -106,7 +106,7 @@ verdict paragraph: on what is known the idea is worth investing in, and the
 search comes first. Confidence already reflects the missing search.
 
 Report it as, for example, "`needs-literature-search` (band: `revise`,
-provisional 4.10; unread: {paper or unexamined literature}; next:
+provisional 3.80; unread: {paper or unexamined literature}; next:
 {source})". While an unresolved overlap stands, the contribution score and
 the band are provisional and are labelled so.
 

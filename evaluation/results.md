@@ -496,6 +496,34 @@ searching, field profile loaded. One run, one model family.
   for confounds raised from memory; importance 4 against 5; `reformulate`
   against `abandon`; ties at band edges.
 
+### Re-run on the final rules (2026-12-31, version 0.6.2)
+
+A code review found that the run above predated the last readiness fix, so
+a second fresh agent re-scored the same 22 blind cases on the final rules
+(no searching, field profile loaded):
+
+| Group | Weighted scores | Final verdicts |
+|---|---|---|
+| Strong, the rubric's anchors (S1 to S7) | 4.15 to 4.90 | 6 `develop`, 1 `revise` |
+| Tier (T1, T2) | 3.50, 3.05 | `revise`, `pivot-with-rescue-route` |
+| Weak, synthetic (W1 to W7) | 1.95 to 2.70 | 7 `reformulate` |
+| Held-out published (HO1 to HO6) | 3.25 to 4.78 | 2 `develop`, 1 `revise`, 1 `pivot-with-rescue-route`, 2 `incomplete` |
+
+- S3 is now `develop` (4.50), as expected after the fix. S2 stays `revise`
+  on readiness (identification 2), as in the run before.
+- Separation held: lowest anchor 4.15, tier 3.05 to 3.50, highest weak
+  2.70.
+- HO1 fell from 3.75 to 3.25 between the two runs (tension, contribution
+  and data each one level lower): one judgment call per dimension moves a
+  thinly stated case across a band.
+- No weak case got `abandon` this time, and both runs flagged that
+  `abandon` is nearly unreachable because a margin or subgroup rescue almost
+  always "keeps the question". Not changed; owner decision.
+- Open points repeated from the run before: recognising published ideas;
+  partial design detail and `incomplete`; data `not assessed` against
+  "data standard for the question"; importance 4 against 5; band-edge
+  cases.
+
 ## Overall
 
 - The reviewer separates published top-three ideas from synthetic weak ideas

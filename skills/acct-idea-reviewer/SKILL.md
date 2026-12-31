@@ -36,7 +36,7 @@ identification strategy and obtainable data is not yet a full idea.
    (`develop` included) and the next action is a search. Ask whether a
    specific unread paper could remove the contribution, or whether a partial
    search left a literature on the same question unexamined that would move
-   the band. If either holds, investigate that gap through
+   the band or the ranking. If either holds, investigate that gap through
    `acct-literature-searcher` when allowed, reusing verified work. If the
    gap stays material, or searching is not allowed, expect
    `needs-literature-search`. Rule: `references/calibration.md`.

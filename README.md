@@ -52,7 +52,7 @@ python tools/acct_skills.py install --agent claude
 | Agent | Command | What you get |
 |---|---|---|
 | Claude Code plugin | `/plugin marketplace add <owner>/<repo>`, then `/plugin install acct-skills@acct-skills` | All seven skills, invoked as `/acct-skills:acct-idea-reviewer` and so on |
-| Codex plugin | `codex plugin marketplace add <owner>/<repo>`, then install "Accounting Research Skills" from the Plugins directory | The seven skills from `skills/` |
+| Codex plugin | `codex plugin marketplace add <owner>/<repo>`, then install "Accounting Research Skills" from the Plugins directory | The seven skills from `skills/`, listed with a prefix: call one explicitly as `$acct-skills:acct-idea-reviewer` (in a test with Codex CLI 0.180.0 the short name `$acct-idea-reviewer` did not attach the skill); plain requests still pick the skill by its description |
 | Gemini CLI extension | `gemini extensions install https://github.com/<owner>/<repo>` | The seven skills from `skills/`, with `GEMINI.md` loaded as context |
 
 A plugin or extension is a read-only copy that is replaced on every update,

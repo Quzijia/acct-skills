@@ -50,7 +50,7 @@ python tools/acct_skills.py install --agent claude
 | 智慧代理 | 指令 | 得到什麼 |
 |---|---|---|
 | Claude Code 外掛 | `/plugin marketplace add <owner>/<repo>`，然後 `/plugin install acct-skills@acct-skills` | 全部七個技能，以 `/acct-skills:acct-idea-reviewer` 等形式呼叫 |
-| Codex 外掛 | `codex plugin marketplace add <owner>/<repo>`，然後在外掛目錄中安裝「Accounting Research Skills」 | `skills/` 中的七個技能 |
+| Codex 外掛 | `codex plugin marketplace add <owner>/<repo>`，然後在外掛目錄中安裝「Accounting Research Skills」 | `skills/` 中的七個技能，名稱帶前綴：明確呼叫請寫 `$acct-skills:acct-idea-reviewer`（在 Codex CLI 0.180.0 的測試中，短名稱 `$acct-idea-reviewer` 沒有叫用技能）；直接用自然語言提問仍會依描述自動選用技能 |
 | Gemini CLI 擴充 | `gemini extensions install https://github.com/<owner>/<repo>` | `skills/` 中的七個技能，並把 `GEMINI.md` 作為上下文載入 |
 
 外掛和擴充是唯讀副本，每次更新都會被取代，所以寫在技能旁邊的內容會遺失：領域畫像、
