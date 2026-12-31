@@ -15,7 +15,6 @@ cd acct-skills
 python tools/acct_skills.py install --agent claude     # 或 codex、gemini、--target <技能目录>
 ```
 
-没有 git？等仓库的 Releases 页面发布 `acct-skills-<版本>.zip` 后下载解压，运行同一条安装命令并加上 `--mode copy`。
 然后开启新会话，直接问“这个选题值得做吗？”。随口一问会得到简短回答：先说该做什么，再给结论和下一步检查。
 
 ## 可以问什么

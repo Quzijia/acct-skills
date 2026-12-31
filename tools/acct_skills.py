@@ -22,9 +22,8 @@ touched: anything in exemplars/inbox/, cards you added, profile/, monitor/
 memory and reports, PDFs and other folders in the skills directory.
 --force only lets a package file you edited be replaced by the released one.
 
-Works from a git checkout or from an extracted release package (no .git
-folder): there, update cannot pull; download the new release and run install
-again from its folder.
+In a folder that is not a git checkout (no .git folder) update cannot pull:
+it says so and only re-checks the recorded installs; status still works.
 
 Standard library only. Works on Windows, macOS and Linux.
 """
@@ -66,11 +65,7 @@ CONNECTORS = {
                                               "commands": ["mcp_server_fetch", "mcp-server-fetch"]},
 }
 RECEIPT = REPO / ".acct-install.json"
-# In a release package only (written by tools/build_release.py, never tracked): the
-# git blob ids every package path has had, so that an unchanged copy from an earlier
-# release is recognised without a .git folder.
-HISTORY_FILE = REPO / "tools" / "acct_skills_history.json"
-NOT_GIT = "not a git checkout: download the new release and run install again"
+NOT_GIT = "not a git checkout, so there is nothing to pull"
 SKILLS_ONLY = "installed by a tool that copies only skills"
 RECEIPT_FORMAT = 2
 STAGE_PREFIX = ".acct-staging-"
@@ -278,64 +273,42 @@ def package_files(name):
 
 
 def is_git_checkout():
-    """Whether this folder is itself a git working copy. An extracted release is not,
-    and git must then not be asked: it would answer for a repository further up."""
+    """Whether this folder is itself a git working copy. When it is not, git must not
+    be asked: it would answer for a repository further up."""
     return os.path.lexists(str(REPO / ".git"))
 
 
-def git_history():
-    """{repository path: blob ids} for every version of every file Git has seen."""
-    found = {}
-    if not is_git_checkout():
-        return found
-    try:
-        r = subprocess.run(["git", "-C", str(REPO), "log", "--all", "--root", "--raw", "-z",
-                            "--no-renames", "--no-abbrev", "--format="], capture_output=True)
-    except OSError:
-        return found
-    if r.returncode != 0:
-        return found
-    toks = r.stdout.split(b"\0")
-    i = 0
-    while i < len(toks):
-        t = toks[i].strip(b"\r\n")
-        if t.startswith(b":") and i + 1 < len(toks):
-            ids = found.setdefault(toks[i + 1].decode("utf-8", "replace"), set())
-            for b in t.split()[2:4]:
-                b = b.decode("ascii", "replace")
-                if b.strip("0"):
-                    ids.add(b)
-            i += 2
-        else:
-            i += 1
-    return found
-
-
-def package_history(found):
-    """The part of a history that concerns package files, as JSON-ready lists: paths
-    under skills/ or, in the layout before 0.5.0, under an entry at the root."""
-    return {path: sorted(ids) for path, ids in sorted(found.items())
-            if path.split("/")[0] in ["skills"] + ENTRIES and ids}
-
-
 def history():
-    """{repository path: blob ids} for every released version of every package file.
+    """{repository path: blob ids} for every version of every file Git has seen.
 
     Lets an unrecorded or legacy copy be recognised: a file identical to any
-    released version is a package file, not something the user wrote. Read from
-    Git in a checkout, and from the list shipped in a release package otherwise."""
+    released version is a package file, not something the user wrote. Empty
+    when this folder is not a git checkout."""
     global _HISTORY
     if _HISTORY is None:
-        if is_git_checkout():
-            _HISTORY = git_history()
-        else:
-            _HISTORY = {}
-            try:
-                data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
-                for path, ids in (data.get("paths") or {}).items():
-                    _HISTORY[str(path)] = {str(i) for i in ids}
-            except (OSError, ValueError, AttributeError, TypeError):
-                _HISTORY = {}
+        _HISTORY = {}
+        if not is_git_checkout():
+            return _HISTORY
+        try:
+            r = subprocess.run(["git", "-C", str(REPO), "log", "--all", "--root", "--raw", "-z",
+                                "--no-renames", "--no-abbrev", "--format="], capture_output=True)
+        except OSError:
+            return _HISTORY
+        if r.returncode != 0:
+            return _HISTORY
+        toks = r.stdout.split(b"\0")
+        i = 0
+        while i < len(toks):
+            t = toks[i].strip(b"\r\n")
+            if t.startswith(b":") and i + 1 < len(toks):
+                ids = _HISTORY.setdefault(toks[i + 1].decode("utf-8", "replace"), set())
+                for b in t.split()[2:4]:
+                    b = b.decode("ascii", "replace")
+                    if b.strip("0"):
+                        ids.add(b)
+                i += 2
+            else:
+                i += 1
     return _HISTORY
 
 
@@ -1214,7 +1187,7 @@ def cmd_status(args):
         r = subprocess.run(["git", "-C", str(REPO), "status", "-sb"], capture_output=True, text=True)
         print(r.stdout.strip())
     else:
-        print("Source:     release package (%s)" % NOT_GIT)
+        print("Source:     %s" % NOT_GIT)
     leftovers = old_layout_leftovers()
     if leftovers:
         print("Folders from the layout used before 0.5.0 remain at the repository root (%s). "

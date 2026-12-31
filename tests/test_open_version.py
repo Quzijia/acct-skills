@@ -570,6 +570,68 @@ class StableWorkIdentity(unittest.TestCase):
         self.assertIn("  ids: doi:%s, doi:%s, openalex:W4400000001\n" % (CAR_DOI, WP_DOI), out)
         self.assertIn("open_version: doi " + WP_DOI, out)
 
+    def test_arxiv_doi_query_still_asks_the_arxiv_api(self):
+        dc = {"data": {"id": "10.48550/arxiv.2512.19705", "attributes": {
+            "doi": "10.48550/arXiv.2512.19705", "titles": [{"title": "Generative AI for Analysts"}],
+            "creators": [{"name": "Lee, Ann", "familyName": "Lee"}], "publicationYear": 2025}}}
+        fake = FakeHTTP([
+            ("api.crossref.org/prefixes", jraw(cr_list([]))),
+            ("api.datacite.org", jraw(dc)),
+            ("export.arxiv.org", net.Raw(200, {"Content-Type": "application/atom+xml"}, ATOM)),
+            ("api.openaire.eu", jraw({"results": []})),
+        ], default=status(404))
+        code, res, _ = run_json(["--doi", "10.48550/arXiv.2512.19705", "--abstract"], fake)
+        self.assertEqual(code, 0)
+        self.assertEqual(sum("export.arxiv.org/api/query?id_list=2512.19705" in u for u in fake.calls), 1)
+        self.assertEqual(len(res["works"]), 1)
+        v2 = {v["version_id"]: v for v in res["works"][0]["versions"]}["arxiv:2512.19705v2"]
+        self.assertEqual(v2["pdf_url"], "https://arxiv.org/pdf/2512.19705v2")
+        self.assertEqual(v2["dates"]["arxiv"]["first_submitted"], "2025-12-20")
+        self.assertIn("arxiv", v2["abstracts"])
+
+    def test_arxiv_doi_known_only_to_arxiv(self):
+        for query in ("10.48550/arXiv.2512.19705", "https://doi.org/10.48550/arXiv.2512.19705"):
+            fake = FakeHTTP([
+                ("export.arxiv.org", net.Raw(200, {"Content-Type": "application/atom+xml"}, ATOM)),
+                ("api.openaire.eu", jraw({"results": []})),
+                ("api.crossref.org/prefixes", jraw(cr_list([]))),
+            ], default=status(404))  # Crossref, OpenAlex and DataCite do not hold the DOI
+            code, res, _ = run_json(["--doi", query], fake)
+            self.assertEqual((code, res["outcome"]), (0, "complete"), res["attempts"])
+            self.assertEqual(sum("export.arxiv.org" in u for u in fake.calls), 1)
+            work = res["works"][0]
+            self.assertEqual((work["match"], work["work_id"]), ("doi", "arxiv:2512.19705"))
+            self.assertEqual(work["canonical_title"], "Generative AI for Analysts")
+            self.assertIn("arxiv:2512.19705v2", [v["version_id"] for v in work["versions"]])
+
+    def test_preprint_type_from_a_later_provider_still_counts(self):
+        # A preprint DOI outside the built-in prefix list, sorting before the journal DOI.
+        # OpenAlex lists it as a generic location; only Crossref says 'posted-content'.
+        pre = "10.1000/preprint.1"
+        journal = {"DOI": CAR_DOI, "type": "journal-article", "title": [CAR_TITLE], "author": AUTHORS,
+                   "published": {"date-parts": [[2025, 1]]}}
+        posted = {"DOI": pre, "type": "posted-content", "title": [WP_TITLE], "author": AUTHORS}
+        oa = {"id": "https://openalex.org/W4400000001", "doi": "https://doi.org/" + CAR_DOI,
+              "title": CAR_TITLE, "authorships": [{"author": {"display_name": "Ann Lee"}}],
+              "locations": [{"landing_page_url": "https://doi.org/" + pre, "is_oa": True}]}
+        results = []
+        for start in (CAR_DOI, pre):
+            fake = FakeHTTP([
+                ("api.crossref.org/prefixes", jraw(cr_list([]))),
+                ("api.crossref.org/works/" + CAR_DOI, jraw({"status": "ok", "message": journal})),
+                ("api.crossref.org/works/" + pre, jraw({"status": "ok", "message": posted})),
+                ("api.openalex.org", jraw(oa)),
+                ("api.openaire.eu", jraw({"results": []})),
+            ])
+            code, res, _ = run_json(["--doi", start], fake)
+            self.assertEqual((code, len(res["works"])), (0, 1), res["attempts"])
+            results.append(res["works"][0])
+        a, b = results
+        self.assertEqual(a["work_id"], "doi:" + CAR_DOI, "the posted-content DOI must not outrank the journal")
+        self.assertEqual(b["work_id"], a["work_id"])
+        self.assertEqual((b["canonical_title"], b["ids"]), (a["canonical_title"], a["ids"]))
+        self.assertEqual(a["canonical_title"], CAR_TITLE)
+
     def test_canonical_id_rule(self):
         ssrn, arx, pub = "doi:10.2139/ssrn.5", "arxiv:2512.19705", "doi:10.1111/1911-3846.99001"
         self.assertEqual(core.canonical_id([ssrn, "openalex:W1", pub, arx]), pub)

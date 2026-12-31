@@ -814,12 +814,21 @@ class Resolver(object):
 
     def _follow_once(self):
         have = set(self.followed)
-        if self.cid:
-            have.add(self.cid)  # already asked by DOI
+        # An identifier counts as fetched only for the provider that would be
+        # asked here: Crossref for DOIs, the arXiv API for arXiv ids. A query
+        # DOI under 10.48550 becomes arxiv:<id>, and by_doi() never asked arXiv.
+        if self.cid and self.cid.startswith("doi:"):
+            have.add(self.cid)  # by_doi() already asked Crossref for it
         for r in self.records:
-            if r.provider in ("crossref", "arxiv"):
-                have |= r.ids
+            if r.provider == "crossref":
+                have |= set(i for i in r.ids if i.startswith("doi:"))
+            elif r.provider == "arxiv":
+                have |= set(i for i in r.ids if i.startswith("arxiv:"))
         want = []
+        if self.cid and self.cid.startswith("arxiv:") and self.cid not in have:
+            # The query itself names an arXiv paper: ask arXiv even when no
+            # DOI index returned a record to link from.
+            want.append(self.cid)
         for r in self._linked_records():
             cand = r.ids | r.links | set(work_key(v["version_id"]) for v in r.versions)
             for i in sorted(cand):
@@ -986,13 +995,15 @@ class Resolver(object):
         # Every identifier of the work: record ids, identifiers the records link
         # to as versions, and the identifiers of the listed versions.
         idset, hints = set(), {}
+        # Hints come from every provider's own version entries, before merging:
+        # the merged entry keeps only the first kind and label it was given.
         for r in recs:
             idset |= r.ids | r.links
-        for v in vlist:
-            k = work_key(v["version_id"])
-            if not k.startswith("url:"):
-                idset.add(k)
-                hints.setdefault(k, []).extend([v.get("kind"), v.get("version_label")])
+            for v in r.versions:
+                k = work_key(v["version_id"])
+                if not k.startswith("url:"):
+                    idset.add(k)
+                    hints.setdefault(k, []).extend([v.get("kind"), v.get("version_label")])
         ids = sorted(idset)
         wid = canonical_id(ids, hints)
         # Title, authors and year come from the record that carries the canonical

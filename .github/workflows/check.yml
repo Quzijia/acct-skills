@@ -23,8 +23,6 @@ jobs:
         run: python tools/build_bundle.py
       - name: Plugin staging tree
         run: python tools/stage_plugin.py
-      - name: Build and test the release package
-        run: python tools/build_release.py
       - name: Unit tests
         shell: bash
         run: |

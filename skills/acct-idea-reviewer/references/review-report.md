@@ -6,7 +6,7 @@ language.
 | Form | Use when |
 |---|---|
 | Quick take | The question is casual: "is this worth doing", 值得做吗, "just the main problem", "no scores", "what should I check tomorrow" |
-| Brief | The owner asks for a short review ("brief", "just the verdict", 简要, 只给结论), or several ideas are reviewed together |
+| Brief | A plain request to review an idea, or a bare idea card with no request (the default); a short review is asked for ("brief", "just the verdict", 简要, 只给结论); or several ideas are reviewed together |
 | Detailed | The owner asks for a full review (完整评审), or for scores and their reasons |
 
 All three rest on the same review: the kill tests, scores and decision

@@ -16,9 +16,7 @@ cd acct-skills
 python tools/acct_skills.py install --agent claude     # or codex, gemini, --target <skills folder>
 ```
 
-No git? Download `acct-skills-<version>.zip` from the repository's Releases
-page when one is published, unzip it, and run the same install line with
-`--mode copy`. Then open a new session and ask, for example, "is this idea
+Then open a new session and ask, for example, "is this idea
 worth doing?" or 这个选题值得做吗. A casual question gets a short answer: the
 action first, then the verdict and the next check.
 
@@ -212,7 +210,6 @@ docs/mcp-setup.md           optional connectors: setup, checks, removal
 tools/acct_skills.py        install, update, status, schedule, connectors, profile
 tools/build_bundle.py       bundles for web chat apps (writes dist/)
 tools/stage_plugin.py       clean plugin copy from tracked files (writes dist/plugin-stage)
-tools/build_release.py      release zip from tracked files (writes dist/acct-skills-<version>.zip)
 tools/check_repo.py         checks run before publishing (--archive-only for an extracted copy)
 tests/                      offline tests: python -m unittest discover -s tests
 skills/acct-literature-searcher/scripts/open_version.py   find SSRN and other open versions of a paper

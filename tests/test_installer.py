@@ -208,28 +208,14 @@ class Fixture(unittest.TestCase):
         return out
 
     def run_at(self, root, *args, ok=True):
-        """Run the installer that lives in another folder (an extracted release)."""
-        r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(Path(root) / "tools" / "acct_skills.py")] + list(args),
-                           cwd=str(root), env=self.env, capture_output=True, text=True, encoding="utf-8",
-                           stdin=subprocess.DEVNULL)
+        """Run the installer that lives in another folder."""
+        r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(Path(root) / "tools" / "acct_skills.py")]
+                           + list(args), cwd=str(root), env=self.env, capture_output=True, text=True,
+                           encoding="utf-8", stdin=subprocess.DEVNULL)
         out = r.stdout + r.stderr
         if ok != (r.returncode == 0):
-            raise AssertionError("acct_skills %s exited %d:\n%s" % (" ".join(args), r.returncode, out))
+            raise AssertionError("acct_skills %s exited %d:%s%s" % (" ".join(args), r.returncode, chr(10), out))
         return out
-
-    def make_release(self, name, history=True):
-        """What tools/build_release.py ships: the checkout without .git and without the
-        install record, plus the list of blob ids each package path has had."""
-        root = self.tmp / name
-        shutil.copytree(str(self.repo), str(root), ignore=shutil.ignore_patterns(".git", ".acct-install.json"))
-        if history:
-            spec = importlib.util.spec_from_file_location("acct_skills_hist_" + name.replace("-", "_"),
-                                                          str(self.repo / "tools" / "acct_skills.py"))
-            mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)
-            write(root / "tools" / "acct_skills_history.json",
-                  json.dumps({"format": 1, "paths": mod.package_history(mod.git_history())}))
-        return root
 
     def add_personal_card(self, target, source=None):
         """A personal card and its index line, as acct-paper-to-card saves them."""
@@ -735,73 +721,38 @@ class SkillsOnlyInstallTests(Fixture):
         self.run_tool("doctor")
 
 
-class ReleaseFolderTests(Fixture):
-    """Fix list 5: the installer run from an extracted release, with no .git folder."""
+class NoGitFolderTests(Fixture):
+    """The installer in a folder that is not a git checkout (a downloaded copy of the files)."""
 
     def setUp(self):
         Fixture.setUp(self)
         self.make_origin()
 
     def test_install_status_and_update_without_git(self):
-        release = self.make_release("release-1.0.0")
-        self.run_at(release, "install", "--target", str(self.target), "--mode", "copy")
+        plain = self.tmp / "plain copy"
+        shutil.copytree(str(self.repo), str(plain), ignore=shutil.ignore_patterns(".git", ".acct-install.json"))
+        self.run_at(plain, "install", "--target", str(self.target), "--mode", "copy")
         self.assert_seven_entry_points(self.target)
-        status = self.run_at(release, "status")
+        status = self.run_at(plain, "status")
         self.assertIn("(copy) OK", status)
-        self.assertIn("release package", status)
+        self.assertIn("not a git checkout", status)
         self.assertNotIn("fatal", status)
         user = self.add_user_files(self.target)
         mine = self.add_personal_card(self.target)
         before = snapshot(self.target)
-        out = self.run_at(release, "update")
-        self.assertIn("not a git checkout: download the new release and run install again", out)
+        out = self.run_at(plain, "update")  # exits 0
+        self.assertIn("not a git checkout", out)
         self.assertIn("Verified 7 entry files", out)
         self.assertNotIn("git pull failed", out)
         self.assertNotIn("fatal", out)
+        self.assertNotIn("Traceback", out)
         self.assertEqual(snapshot(self.target), before)
-        self.run_at(release, "update", "--no-pull")
-        self.run_at(release, "doctor")
-        self.assertIn("Author-2026-Audit-Fees.md", self.run_at(release, "cards"))
+        self.run_at(plain, "update", "--no-pull")
+        self.run_at(plain, "doctor")
+        self.assertIn("Author-2026-Audit-Fees.md", self.run_at(plain, "cards"))
         self.assert_user_files(self.target, user)
         for rel, data in mine.items():
             self.assertEqual((self.target / rel).read_bytes(), data)
-
-    def test_a_newer_release_in_a_new_folder_refreshes_an_older_copy(self):
-        self.run_at(self.make_release("release-1.0.0"), "install", "--target", str(self.target), "--mode", "copy")
-        user = self.add_user_files(self.target)
-        mine = self.add_personal_card(self.target)
-        write(self.origin / "skills" / "acct-common" / "SKILL.md",
-              "---\nname: acct-common\ndescription: test skill\n---\nBody v2\n")
-        (self.origin / "skills" / "exemplars" / "cards" / "Card-B.md").unlink()
-        write(self.origin / "VERSION", "1.1.0\n")
-        self.commit_origin()
-        self.git(self.repo, "pull", "-q", "--ff-only")
-        newer = self.make_release("release-1.1.0")
-        self.assertFalse((newer / ".acct-install.json").exists())
-        out = self.run_at(newer, "install", "--target", str(self.target), "--mode", "copy")  # no --force
-        self.assertIn("version 1.1.0", out)
-        self.assertIn("Body v2", (self.target / "acct-common" / "SKILL.md").read_text(encoding="utf-8"))
-        self.assertFalse((self.target / "exemplars" / "cards" / "Card-B.md").exists())
-        self.assert_user_files(self.target, user)
-        for rel, data in mine.items():
-            self.assertEqual((self.target / rel).read_bytes(), data)
-        self.assertIn("(copy) OK", self.run_at(newer, "status"))
-        # A package file the user edited still stops the install.
-        (self.target / "acct-common" / "references" / "ref.md").write_text("my edit\n", encoding="utf-8")
-        out = self.run_at(newer, "install", "--target", str(self.target), "--mode", "copy", ok=False)
-        self.assertIn("was changed after it was installed", out)
-        self.assertIn("changed package file", self.run_at(newer, "status"))
-
-    def test_without_the_shipped_history_an_older_copy_is_not_overwritten(self):
-        """No history list: an older package file cannot be told from an edited one, so it is kept."""
-        self.run_at(self.make_release("release-1.0.0"), "install", "--target", str(self.target), "--mode", "copy")
-        write(self.repo / "skills" / "acct-common" / "SKILL.md",
-              "---\nname: acct-common\ndescription: test skill\n---\nBody v2\n")
-        newer = self.make_release("release-next", history=False)
-        before = snapshot(self.target)
-        out = self.run_at(newer, "install", "--target", str(self.target), "--mode", "copy", ok=False)
-        self.assertIn("Conflict", out)
-        self.assertEqual(snapshot(self.target), before)
 
 
 @unittest.skipUnless(links_work(), "directory links or junctions cannot be created here")

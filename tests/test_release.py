@@ -20,7 +20,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 PY = sys.executable
-TOOLS = ("check_repo.py", "build_bundle.py", "stage_plugin.py", "build_release.py", "acct_skills.py")
+TOOLS = ("check_repo.py", "build_bundle.py", "stage_plugin.py")
 MANIFESTS = (
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
@@ -371,117 +371,6 @@ class BundleTests(TempRepo):
                 if "/" in ref or (md.parent / ref).exists():
                     self.assertTrue(inside and target.is_file(),
                                     "%s: %s names %s" % (path.name, md.relative_to(dest).as_posix(), ref))
-
-
-class ReleasePackageTests(TempRepo):
-    def extract(self, path):
-        dest = Path(tempfile.mkdtemp(prefix="acct-unzip-", dir=str(self.tmp)))
-        with zipfile.ZipFile(str(path)) as z:
-            names = z.namelist()
-            z.extractall(str(dest))
-        return dest, names
-
-    def run_installer(self, root, *args):
-        res = subprocess.run([PY, "-I", "-X", "utf8", str(root / "tools" / "acct_skills.py")] + list(args), cwd=str(root),
-                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                             env=self.env)
-        return res.returncode, res.stdout.decode("utf-8", "replace")
-
-    def test_release_zip_installs_without_git(self):
-        self.copy_repo()
-        token = "PRIVATE-FIXTURE-" + uuid.uuid4().hex
-        self.plant_private(token)
-        for rel in ("skills/profile/tracked-by-mistake.md", "skills/exemplars/inbox/forced.md",
-                    "skills/monitor/reports/forced.md", "work/forced.md"):
-            self.write(rel, token + "\n", add=True, force=True)
-        self.write("untracked-notes.md", token + "\n")
-        out_dir = self.tmp / "out"
-        code, out = self.run_tool("build_release.py", "--out", str(out_dir))
-        self.assertEqual(code, 0, out)
-        version = (self.root / "VERSION").read_text(encoding="utf-8").strip()
-        top = "acct-skills-%s" % version
-        for line in ("Quick start for the README:", "1. Download %s.zip" % top, "2. cd %s" % top,
-                     "3. python tools/acct_skills.py install --agent claude"):
-            self.assertIn(line, out)
-        self.assertIn("7 entry files and 3 shared folders resolve", out)
-        dest, names = self.extract(out_dir / (top + ".zip"))
-        root = dest / top
-        for n in names:
-            self.assertTrue(n.startswith(top + "/"), n)
-            rel = n[len(top) + 1:]
-            self.assertFalse(rel.startswith(("skills/profile/", "skills/exemplars/inbox/", "skills/monitor/reports/",
-                                             "work/", "dist/", "papers_for_skills/", "evaluation/", "tests/",
-                                             ".git/", ".github/")), n)
-            self.assertNotIn(rel, ("skills/monitor/seen.md", "untracked-notes.md", ".acct-install.json",
-                                   "tools/build_release.py", "tools/stage_plugin.py"))
-        for f in root.rglob("*"):
-            if f.is_file():
-                self.assertNotIn(token, f.read_text(encoding="utf-8", errors="replace"), f)
-        for rel in MANIFESTS + ("tools/acct_skills.py", "README.md", "AGENTS.md", "GEMINI.md", "CLAUDE.md",
-                                "LICENSE", "NOTICE.md", "VERSION", "CHANGELOG.md", "docs/mcp-setup.md",
-                                "skills/exemplars/README.md", "skills/exemplars/Exemplar-Synthesis.md",
-                                "skills/monitor/seen.template.md", "tools/acct_skills_history.json"):
-            self.assertTrue((root / rel).is_file(), rel)
-        self.assertEqual(sorted(p.name for p in root.glob("README*.md")),
-                         sorted(p.name for p in REPO.glob("README*.md")))
-        self.assertEqual(sorted(p.parent.name for p in root.glob("skills/acct-*/SKILL.md")), SKILLS)
-        self.assertTrue(list(root.glob("skills/exemplars/cards/*.md")))
-        self.assertFalse((root / ".git").exists())
-        # From the extracted folder, with no git: install, status, doctor, cards and update work.
-        target = self.tmp / "agent skills"
-        code, text = self.run_installer(root, "install", "--target", str(target), "--mode", "copy")
-        self.assertEqual(code, 0, text)
-        self.assertIn("Verified 7 entry files and 3 shared folders", text)
-        code, text = self.run_installer(root, "status", "--target", str(target))
-        self.assertEqual(code, 0, text)
-        self.assertIn("(copy) OK", text)
-        self.assertIn("7 of 7 entry files and 3 of 3 shared folders resolve", text)
-        self.assertIn("release package", text)
-        code, text = self.run_installer(root, "doctor", "--target", str(target))
-        self.assertEqual(code, 0, text)
-        code, text = self.run_installer(root, "cards", "--target", str(target))
-        self.assertEqual(code, 0, text)
-        self.assertIn("built-in", text)
-        for args in (["update"], ["update", "--no-pull"]):
-            code, text = self.run_installer(root, *args)
-            self.assertEqual(code, 0, text)
-            self.assertIn("Verified 7 entry files", text)
-        code, text = self.run_installer(root, "update")
-        self.assertIn("not a git checkout: download the new release and run install again", text)
-        self.assertNotIn("fatal", text)
-        self.assertNotIn("Traceback", text)
-
-    def test_release_fails_when_a_manifest_is_not_tracked(self):
-        self.copy_repo()
-        self.git("rm", "-q", "--cached", "plugin.json")
-        out_dir = self.tmp / "out"
-        code, out = self.run_tool("build_release.py", "--out", str(out_dir))
-        self.assertEqual(code, 1, out)
-        self.assertIn("plugin.json is not tracked", out)
-        self.assertNotIn("OK:", out)
-        self.assertFalse(list(out_dir.glob("*.zip")) if out_dir.exists() else [])
-
-    def test_release_refuses_a_tracked_link(self):
-        self.copy_repo()
-        self.plant_private("PRIVATE-FIXTURE-" + uuid.uuid4().hex)
-        link = self.root / "skills/acct-common/references/linked-notes.md"
-        try:
-            os.symlink(str(Path("..") / ".." / "profile" / "field-profile.md"), str(link))
-        except (OSError, NotImplementedError, AttributeError) as e:
-            self.skipTest("this system cannot create symbolic links (%s)" % e)
-        self.git("-c", "core.symlinks=true", "add", "skills/acct-common/references/linked-notes.md")
-        out_dir = self.tmp / "out"
-        code, out = self.run_tool("build_release.py", "--out", str(out_dir))
-        self.assertEqual(code, 1, out)
-        self.assertIn("skills/acct-common/references/linked-notes.md is a symbolic link or junction", out)
-        self.assertFalse(list(out_dir.glob("*.zip")) if out_dir.exists() else [])
-
-    def test_release_fails_without_git(self):
-        self.copy_repo(git_init=False)
-        code, out = self.run_tool("build_release.py", "--out", str(self.tmp / "out"))
-        self.assertNotEqual(code, 0, out)
-        self.assertNotIn("OK", out)
-        self.assertFalse((self.tmp / "out").exists())
 
 
 class PythonMinimumTests(unittest.TestCase):

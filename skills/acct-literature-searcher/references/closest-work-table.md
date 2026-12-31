@@ -100,7 +100,8 @@ when close papers' results conflict, say so instead of choosing.
   weaker design, or without the mechanism. The increment must be stated
   against this paper.
 - **Probably answered:** an `abstract only` paper appears to answer the
-  question. Name it and say that reading it decides.
+  question. Name it, say that reading it decides, and advise pausing data
+  collection until it is read.
 - **Probably answered (from abstract; confirm by reading):** the complete
   abstract, as the publisher or the authors wrote it (not a search summary
   or a paraphrase by a fetch tool), itself states all four of: the same

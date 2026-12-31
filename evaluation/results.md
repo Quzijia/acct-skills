@@ -607,6 +607,30 @@ and tools as the 0.7.0 run; rules and reviewer differ.
 - Not run: the 17 new regression cases (C1 to C8, Q1a, Q1b, E1, A1, P1, D1,
   D2, V1, V2) and F1, F2.
 
+## Regression cases run blind (2026-12-31, rules at 0.8.0)
+
+One fresh Claude agent answered the 17 new regression cases and F1, F2 as
+the skills instruct, from prompts built without the expected behaviour
+(`build_blind.py --include-regression`, seed 77; only these 19 prompts were
+given). Graded afterwards against `cases.md`. One run, one model family.
+
+| Result | Cases |
+|---|---|
+| Pass (15) | C2 design lead, not a block; C3 no card from an abstract; C6 and P1 order of work with stop conditions, said not to be a ranking; C7 four eligible papers, session scope, nothing written; Q1a two questions first; Q1b tension inferred, band provisional; E1 4.00 with the band-edge line; A1 K7 provisional fail, `needs-literature-search`, pause advised; D1 dated and D2 crowded, contribution 2, what to keep named; V1 confidence condition met by the cited release; V2 named databases counted as reachable; F1 fit 4, F2 fit 5 |
+| Partly (1) | C1: the searcher found the 2025 precedent outside any 12-month window and advised pausing, but could read only its abstract (the publisher's PDF refused), so it could not reach the table or separate the group's own change from the relative effect |
+| Not testable as written (3) | C4, C5, C8: the prompt refers to a paper or an idea "supplied by the tester" that the exported prompt does not contain. The answers said what was missing and invented nothing; the cases need the material attached before they test anything |
+
+- D1 and D2 both came out `reformulate` at 2.65 with the topic status taken
+  from the card's own words; F1's status came from background knowledge
+  and lowered confidence, as the rule says.
+- Clarified after the run: a plain request to review an idea gets the
+  brief report; the plain "probably answered" level also advises pausing.
+- Open points the agent raised, not changed: whether a paper recalled by
+  title creates an unresolved overlap; what contribution score to print
+  under a provisional K7 fail; an inferred tension is scored on the
+  reviewer's own text; the stability line lists all six dimensions at
+  exactly 4.00.
+
 ## Overall
 
 - The reviewer separates published top-three ideas from synthetic weak ideas
