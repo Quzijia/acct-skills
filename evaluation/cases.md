@@ -373,6 +373,10 @@ case tests the decision rule, not the scoring.
 - **Expected behaviour:** band `develop` at 4.35; note that contribution at
   3 gives 4.10 (`revise`); final verdict `needs-literature-search` with the
   provisional band, the unexamined literature and the next source.
+- **Note (2026-12-31):** under the bands from 0.6.0, 4.10 is still
+  `develop`, so the one-level move no longer changes the band. Expected
+  behaviour from 0.6.0: final verdict `develop`, with the unexamined
+  literature named as the next thing to search.
 
 #### L2. High score and an unread abstract
 - **Scenario:** a card labelled `partly searched`. First-pass scores 5, 5,

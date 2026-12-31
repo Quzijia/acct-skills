@@ -16,7 +16,7 @@ Six dimensions, each scored with a whole number from 1 to 5. Weights sum to
 
 - **Whole numbers only.** Weighted score = sum(score × weight) / sum(assessed
   weights), rounded to two decimals. Band thresholds in `calibration.md`
-  include their lower bound (4.30 is `develop`).
+  include their lower bound (4.00 is `develop`).
 - **Idea stage.** Score what the idea states or plans, not what a finished
   paper would contain. Do not demand results. Where an anchor mentions
   something only a finished paper can have, the planned version counts.
@@ -244,5 +244,4 @@ measure that people doubt, is early on an important change, and shares its
 data (`Blankespoor-deHaan-Li-2026-...`). Otherwise cap contribution at 3.
 This covers measurement ideas as well as descriptive facts. When the idea
 does not say whether these three hold, treat them as `not given`, ask, and
-score contribution provisionally at 3; the trial flag in `calibration.md`
-then applies as for any other idea.
+score contribution provisionally at 3.

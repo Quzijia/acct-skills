@@ -18,10 +18,15 @@ includes its lower bound.
 
 | Weighted score | Band | Meaning |
 |---|---|---|
-| 4.30 and above | `develop` | Worth investing in now; refine the named concerns along the way. |
-| 3.70 to 4.29 | `revise` | Promising; resolve the named concern before investing heavily. |
-| 3.00 to 3.69 | `pivot-with-rescue-route` | Keep the useful ingredient; change the weak part. Name the rescue route. |
+| 4.00 and above | `develop` | Worth investing in now; refine the named concerns along the way. |
+| 3.50 to 3.99 | `revise` | Promising; resolve the named concern before investing heavily. |
+| 3.00 to 3.49 | `pivot-with-rescue-route` | Keep the useful ingredient; change the weak part. Name the rescue route. |
 | below 3.00 | `reformulate` or `abandon` | See the rule below. |
+
+The `develop` threshold is set so that ideas of the quality the journals
+publish reach it: the seven published calibration exemplars scored 4.15 to
+4.75 at idea stage. A good idea is not held back for being imperfect; its
+concerns are listed for the work ahead.
 
 Always report the band, even when another verdict replaces it. The one
 exception is an out-of-scope idea (K11), which gets no scores, no band and
@@ -64,33 +69,41 @@ sequence; later steps still inform the report.
 Search effort and "unresolved overlap" are defined in
 `../../acct-common/references/evidence-and-privacy.md`.
 
-For any coverage short of `searched` (`unsearched`, `supplied-only` or
-`partly searched`), ask two questions:
+Incomplete coverage on its own does not replace the band. An idea that has
+not been searched (`unsearched` or `supplied-only`) keeps its band verdict,
+`develop` included. The report states the coverage, and the next action is
+a search with `acct-literature-searcher` before heavy investment.
 
-1. **Sensitivity.** Would moving the contribution score one level up or down
-   change the band, or the ranking against another idea under review?
-2. **Named gap.** Is there an unresolved overlap: a specific unread paper
-   that could remove the contribution? A named literature that was not
-   examined is handled by question 1 and reported in the same slot. This counts even when a one-level
-   move leaves the band unchanged, because a paper that answers the question
-   is a K7 matter, not a one-point matter.
+The band is replaced only when one of these holds:
 
-If either holds, investigate the named gap through `acct-literature-searcher`
-when searching is allowed, reusing verified work. If the gap is still
-material afterwards, or searching is not allowed, return
-`needs-literature-search`, with the provisional band, the unresolved
-question and the next source to read. A partial search with no
-decision-relevant gap does not trigger another search.
+1. **Named gap.** There is an unresolved overlap: a specific paper, not read
+   in the relevant part, whose title or abstract suggests it asks the same
+   question with a similar setting or design, so it could remove the
+   contribution (a possible K7). This counts whatever the score.
+2. **Unexamined literature after a search.** A search was run
+   (`partly searched`), it left a named literature on the same question
+   unexamined, and moving contribution one level up or down would change the
+   band or the ranking against another idea under review.
 
-When contribution is at 5 or 1, only one move exists; use it. The upward
-move is not tested when the contribution score rests on the idea's own
-admission that the relation is known, or on background knowledge, or when
-the weighted score is below 3.00: a search cannot rescue such an idea, so
-it keeps its band verdict. In either direction, the move counts only if
-the literature gap could cause it: when the contribution score is held
-where it is by the design or the data, not by unread work, the band stands. `reformulate`
-and `abandon` count as one band for this test. A demonstrated decisive flaw
-takes precedence over `needs-literature-search`.
+If either holds, investigate the gap through `acct-literature-searcher` when
+searching is allowed, reusing verified work. If the gap is still material
+afterwards, or searching is not allowed, return `needs-literature-search`,
+with the provisional band, the unresolved question and the next source to
+read. A partial search with no decision-relevant gap does not trigger
+another search.
+
+For question 2: when contribution is at 5 or 1, only one move exists; use
+it. The upward move is not tested when the contribution score rests on the
+idea's own admission that the relation is known, or on background
+knowledge, or when the weighted score is below 3.00. The move counts only if
+the literature gap could cause it: when the contribution score is held where
+it is by the design or the data, not by unread work, the band stands.
+`reformulate` and `abandon` count as one band for this test. A demonstrated
+decisive flaw takes precedence over `needs-literature-search`.
+
+A `develop` on `unsearched` or `supplied-only` coverage says so in the
+verdict paragraph: on what is known the idea is worth investing in, and the
+search comes first. Confidence already reflects the missing search.
 
 Report it as, for example, "`needs-literature-search` (band: `revise`,
 provisional 4.10; unread: {paper or unexamined literature}; next:
@@ -99,28 +112,27 @@ the band are provisional and are labelled so.
 
 ## Readiness for `develop`
 
-A score in the `develop` band becomes the verdict `develop` only when all
-three hold:
+A score in the `develop` band becomes the verdict `develop` unless one of
+these is missing or fails outright:
 
-- a defensible incremental test against the closest work;
-- a design suited to the primary claim (the claim table in `rubric.md`);
-- a credible route to the data the main measure needs.
+- an incremental test against the closest known work is stated;
+- the design can speak to the primary claim (the claim table in
+  `rubric.md`): identification 3 with the main threat named counts; only
+  identification 2 or below, or a design that cannot address the claim
+  type at all, blocks;
+- some route to the data the main measure needs is stated, or the data are
+  standard for the question.
 
-If a concrete unresolved concern blocks one of these, the final verdict is
+An imperfect element is a concern to list, not a block. If one condition is
+missing or fails, the final verdict is
 `revise` when the repair is local (the question, mechanism and main data
 stay; one design element, measure or comparison changes), or
 `pivot-with-rescue-route` when the change is substantive (the question, the
 claim type or the main data source must change). Name the concern ID and what would lift the
 restriction. Report as, for example, "band `develop` (4.40); verdict
-`revise` (readiness: C2, identification)".
-
-**Trial flags (under evaluation, not yet a permanent cutoff).** A
-contribution score below 4, or a claim-specific credibility score
-(identification, or validation credibility for a measurement idea) below 4,
-is flagged for explicit review before `develop`. `develop` may still be
-given, with a written reason for the exception in the verdict paragraph. A
-credible measurement idea is judged on its validation; it is not asked for
-an unrelated natural experiment. See the revision log.
+`revise` (readiness: C2, identification 2)". A credible measurement idea is
+judged on its validation; it is not asked for an unrelated natural
+experiment.
 
 ## Ranking several ideas
 
@@ -219,3 +231,4 @@ refers to when the two differ.
 | 2026-12-30 | Idea-improvement revision (0.3.0): band and final verdict reported separately; decision order; `needs-literature-search` extended to `partly searched` and to a named unread paper; `incomplete` when the primary claim cannot be assessed; readiness conditions for `develop` with trial flags at contribution or credibility below 4; ranking limited to comparable ideas; K10 no longer sets an identification floor; K3, K4 and the tension anchors accept same-sign mechanisms that differ in timing or incidence. Weights and bands unchanged. | A short search could move a card to `partly searched` and drop the requirement to read a possibly decisive paper; a high average could hide a design that does not support the main claim. Tested only on the regression cases in `../../../evaluation/cases.md`; the trial flags are not yet compared against the qualitative rule alone. |
 | 2026-12-30 | After the 22-case re-score, live overlap test and chain run (0.5.1): journal fit 3 for a topic the journal publishes without an accounting number in the channel; no upward search trigger below 3.00, on admitted or background knowledge, or when the design holds the score; a demonstrated K7 flaw gives `reformulate` or `abandon` at any score; confidence credits a deciding paper that was read; validation credibility 5 at idea stage without a coverage statement; ranking fallback. Weights and bands unchanged. | Two published TAR papers scored 2 and 3 on fit; a weak idea was sent to `needs-literature-search`; an answered idea had no defined verdict above 3.00. Not re-tested. |
 | 2026-12-30 | JAE fit no longer capped at 4. | The JAE lens was filled from the publisher's catalogue description. Not re-tested. |
+| 2026-12-31 | Bands moved: `develop` from 4.00, `revise` 3.50 to 3.99, `pivot-with-rescue-route` 3.00 to 3.49. Incomplete coverage alone no longer replaces the band; `needs-literature-search` needs a named unread paper on the same question, or an unexamined literature after a partial search that would move the band. Readiness blocks `develop` only when a condition is missing or fails (identification 2 or below), not when it is imperfect. Trial flags removed. Weights unchanged. | Owner decision: ideas published in the top three journals are good ideas, and only one of the seven anchors reached `develop` in the 22-case re-score (three were held for a search no one could run, three scored 4.15 to 4.25, one was held at identification 3). The trial flags added nothing beyond the readiness rule. |

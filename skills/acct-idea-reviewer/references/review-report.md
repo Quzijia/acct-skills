@@ -25,9 +25,9 @@ Literature coverage: {label} ({date}); unresolved overlap: {paper, or "none"}
 Next action: {one check}; continue if {result}; stop or change if {result}
 ```
 
-Then one paragraph on the deciding reasons. If a trial flag applies
-(`calibration.md`) and the verdict is still `develop`, give the reason for
-the exception here. Say "this is advice on whether to invest further work,
+Then one paragraph on the deciding reasons. If the verdict is `develop` on
+`unsearched` or `supplied-only` coverage, say here that the search comes
+first. Say "this is advice on whether to invest further work,
 not a prediction of acceptance" once.
 
 ### 3. Kill tests

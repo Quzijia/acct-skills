@@ -32,14 +32,14 @@ identification strategy and obtainable data is not yet a full idea.
    the repair attempt. A failed test with a plausible repair is a concern,
    not a rejection.
 2. **Closest work.** Form a provisional assessment from the card, then
-   check its closest-work record. For any coverage short of `searched`, ask
-   whether moving contribution one level up or down would change the band or
-   the ranking, and whether a specific unread paper could remove the
-   contribution. If either holds, investigate that gap through
+   check its closest-work record. An unsearched idea keeps its band verdict
+   (`develop` included) and the next action is a search. Ask whether a
+   specific unread paper could remove the contribution, or whether a partial
+   search left a literature on the same question unexamined that would move
+   the band. If either holds, investigate that gap through
    `acct-literature-searcher` when allowed, reusing verified work. If the
    gap stays material, or searching is not allowed, expect
-   `needs-literature-search`. A partial search with no decision-relevant
-   gap needs no further search. Rule: `references/calibration.md`.
+   `needs-literature-search`. Rule: `references/calibration.md`.
 3. **Lenses.** Review through the four lenses in `references/referee-panel.md`.
    Merge duplicate issues into one concern with a stable ID.
 4. **Score.** Apply `references/rubric.md`, with the method adjustments it

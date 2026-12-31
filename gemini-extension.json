@@ -1,6 +1,6 @@
 {
   "name": "acct-skills",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Accounting research skills for TAR, JAR and JAE: idea generation, idea review, literature search and monitoring, paper cards and field adaptation",
   "contextFileName": "GEMINI.md"
 }

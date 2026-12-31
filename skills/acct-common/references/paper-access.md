@@ -156,9 +156,11 @@ that a general web search returns with an arXiv link is an ordinary hit.
   Move to another source or hand the address to the owner.
 - Some public sites accept automated requests only with a declared contact
   (the US securities regulator's site, sec.gov, refused a plain request on
-  2026-12-30 and asks for one). Sending a contact is the owner's decision;
-  until they give one for that purpose, treat such a site as "needs the
-  owner" even though its data are public.
+  2026-12-30 and asks for one). The owner decided on 2026-12-31 not to
+  supply a contact. Do not request sec.gov pages; give the address to the
+  owner to open, and use other public sources for the same facts (the
+  rule's text as quoted in papers, law-firm or regulator summaries found by
+  web search, Crossref and OpenAlex for the papers).
 - Never send the owner's name, email, institution or credentials to a
   service unless the owner supplied it for that purpose. Keys live in
   environment variables, never in a committed file.

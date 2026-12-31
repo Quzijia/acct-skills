@@ -2,6 +2,14 @@
 
 Built from the git history. Newest first. Versions are those in `VERSION`.
 
+## 0.6.0 (2026-12-31)
+
+- Reviewer calibration loosened by owner decision: `develop` from 4.00 (was 4.30), `revise` 3.50 to 3.99, `pivot-with-rescue-route` 3.00 to 3.49.
+- An unsearched idea keeps its band verdict, `develop` included, with the search as the next action. `needs-literature-search` now needs a named unread paper on the same question, or an unexamined literature after a partial search that would move the band.
+- Readiness blocks `develop` only when a condition is missing or fails (identification 2 or below), not when it is imperfect.
+- Trial flags removed.
+- sec.gov: no contact address is supplied; its pages go to the owner and other public sources are used.
+
 ## 0.5.1 (2026-12-30)
 
 - Evaluation: blind re-score of all 22 scoring cases, a baseline of the regression cases on the pre-revision rules, the live overlap test and a full chain run. See `evaluation/results.md`.
