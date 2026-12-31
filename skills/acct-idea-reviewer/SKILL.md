@@ -19,7 +19,11 @@ identification strategy and obtainable data is not yet a full idea.
    and extra referee questions, never scores, weights, bands or kill tests.
 2. Restate the idea in the fields of
    `../acct-idea-optimizer/references/idea-card.md`. Fill only what the owner
-   supplied; mark the rest `not given`. Do not invent missing parts.
+   supplied; mark the rest `not given`. If an essential item is missing,
+   ask at most two targeted questions. When no one can answer, or the owner
+   asks not to be questioned, an obvious field may be filled and labelled
+   "inferred by reviewer" (`references/calibration.md`, step 3). Never
+   invent a comparison or a measure.
 3. Identify the method (archival, experimental, analytical) and the target
    journal. If no journal is named, review against all three and say which
    fits best.
@@ -47,14 +51,23 @@ identification strategy and obtainable data is not yet a full idea.
    `not assessed` where the basis is missing.
 5. **Decide.** Apply the decision order in `references/calibration.md`:
    scope, demonstrated flaw, missing basis, overlap, readiness for
-   `develop`. Report the band and the final verdict separately.
-6. **Report.** Use `references/review-report.md`: the detailed report by
-   default, the brief one when asked or when several ideas are reviewed together.
+   `develop`. Report the band and the final verdict separately, with the
+   stability line ("Stable" or "Band edge: ...").
+6. **Report.** Choose the form in `references/review-report.md` by the
+   request: a quick take for a casual question ("is this worth doing",
+   值得做吗, "just the main problem", "no scores"), with the action first and
+   no scorecard; the brief report when asked or when several ideas are
+   reviewed; the detailed report when the owner asks for a full review. The
+   review behind each form is the same. In Chinese, the action sentence
+   comes first and the English verdict label follows in brackets. Call a
+   concern "decisive" only if resolving it would change the verdict.
 
 ## Several ideas
 
 Restate each in card fields and review each under the same rubric and the
-same literature standard. Rank only comparable ideas ("Ranking several
+same literature standard. "Which should I try first" (先试哪个) asks for an
+order of work: the cheapest decisive check first, with its stop condition,
+not a formal ranking. For a formal ranking, rank only comparable ideas ("Ranking several
 ideas" in `references/calibration.md`): same dimensions assessed, a final
 verdict from the bands. List unresolved, incomplete and out-of-scope ideas
 separately with the cheapest step that would make each comparable. Report a
@@ -80,6 +93,9 @@ return a new version of the idea or new candidate ideas unless asked.
   `../acct-idea-optimizer/references/rescue-patterns.md` leave no
   meaningful version.
 - Perspectives are one reviewer's lenses, not independent referees.
+- At `pivot-with-rescue-route` or below, or when the topic is crowded or
+  dated, name what is worth keeping (method, data, test design) and one
+  direction to carry it to.
 - A `novelty-check` or `FOLLOW-UP` finding from `acct-literature-monitor`
   counts as closest-work evidence at the coverage it states; a monitor scan
   that found nothing does not raise the coverage level.
@@ -91,7 +107,7 @@ return a new version of the idea or new candidate ideas unless asked.
 
 - `references/kill-tests.md`: quick checks, each with a repair.
 - `references/referee-panel.md`: editor, identification, theory and institutional lenses.
-- `references/rubric.md`: six dimensions, weights, anchors, method adjustments.
-- `references/calibration.md`: bands, decision order, search rule, readiness, ranking, revision log.
+- `references/rubric.md`: six dimensions, weights, anchors, topic currency, data cap, method adjustments.
+- `references/calibration.md`: bands, decision order, stability, search rule, readiness, ranking, confidence.
 - `../acct-common/references/evidence-and-privacy.md`: search effort by request, unresolved overlap.
-- `references/review-report.md`: detailed and brief report structures.
+- `references/review-report.md`: quick take, brief and detailed report forms.

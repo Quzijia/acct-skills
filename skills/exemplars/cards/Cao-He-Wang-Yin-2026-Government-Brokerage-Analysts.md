@@ -57,3 +57,7 @@ Opens with government intervention worldwide and a theoretical trade-off, and in
 - Other intermediaries under state ownership or guidance: auditors, rating agencies, financial media, fund managers.
 - Other state objectives that could shape reporting or analysis beyond market stability.
 - The framing lesson for any single-country study: state the general tension, cite the theory, then present the country as the laboratory.
+
+## Notes added later
+
+- 2026-12-31, human label (one researcher reviewing this card as an idea proposed today; an opinion, not a fact about the paper): The labeller does not regard the indirect evidence of intervention as a weakness that decides anything: with data and a topic this new, an idea without direct evidence of the treatment is still a good paper.

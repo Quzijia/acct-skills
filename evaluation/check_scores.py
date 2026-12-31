@@ -16,8 +16,14 @@ or as one JSON array. The checker:
    pivot-with-rescue-route, below that reformulate or abandon); assessed
    weight below 70 is incomplete; only the displayed score is rounded;
 3. checks the claimed decision step (gate) against its prerequisites in
-   `skills/acct-idea-reviewer/references/calibration.md`;
-4. reports problems in separate groups: schema, arithmetic, coverage,
+   `skills/acct-idea-reviewer/references/calibration.md`, including the two
+   records that contradict themselves: a named unresolved same-question
+   overlap (or a K7 "provisional fail (from abstract)") beside a verdict
+   taken from the band, and a design lead reported as
+   needs-literature-search;
+4. recomputes the stability line: whether moving one scored dimension one
+   level, up or down, changes the band;
+5. reports problems in separate groups: schema, arithmetic, coverage,
    decision and rubric. Arithmetic regressions and research disagreements
    stay apart.
 
@@ -73,6 +79,13 @@ BAND_VERDICTS = {
     BELOW: ("reformulate", "abandon"),
 }
 CATEGORIES = ("schema", "arithmetic", "coverage", "decision", "rubric")
+# Decision steps that come before the overlap step (calibration.md).
+READINESS_MOVE = "develop, withheld by readiness"
+MOVE_VERDICTS = dict(BAND_VERDICTS, **{READINESS_MOVE: GATE_VERDICTS["readiness"]})
+EARLIER_GATES = ("scope", "demonstrated-flaw", "missing-basis")
+PROVISIONAL_FAIL = "provisional fail (from abstract)"
+# Verdicts at which a report names a reusable ingredient.
+INGREDIENT_VERDICTS = ("pivot-with-rescue-route", "reformulate", "abandon")
 
 
 # ---------------------------------------------------------------- arithmetic
@@ -111,6 +124,39 @@ def compute(scores):
         h, accepted = display_hundredths(numerator, weight)
         result.update(hundredths=h, accepted=accepted, display=fmt(h))
     return result
+
+
+def band_moves(scores, readiness=False):
+    """Every one-level move of one scored dimension that changes the band:
+    list of (dimension, +1 or -1, numerator, weight, new band). With
+    `readiness`, a downward move that leaves the band at develop but takes
+    identification to 2 also counts, with READINESS_MOVE as its band."""
+    base = compute(scores)
+    moves = []
+    if base["band"] is None:
+        return moves
+    for d in DIMS:
+        if scores.get(d) is None:
+            continue
+        for step in (-1, 1):
+            if not 1 <= scores[d] + step <= 5:
+                continue
+            c = compute(dict(scores, **{d: scores[d] + step}))
+            if c["band"] != base["band"]:
+                moves.append((d, step, c["numerator"], c["weight"], c["band"]))
+            elif readiness and d == ID_DIM and c["band"] == "develop" and scores[d] + step == 2:
+                moves.append((d, step, c["numerator"], c["weight"], READINESS_MOVE))
+    return moves
+
+
+def overlap_state(row):
+    """(kind, text). A row without overlap_kind is read as same-question when
+    it names an unresolved overlap, and as none otherwise."""
+    text = (row.get("unresolved_overlap") or "").strip()
+    kind = row.get("overlap_kind")
+    if kind is None:
+        kind = "same-question" if text else "none"
+    return kind, text
 
 
 # ------------------------------------------------------------ schema subset
@@ -184,6 +230,8 @@ def validate(value, schema, root=None, path="$"):
             seen = [json.dumps(v, sort_keys=True) for v in value]
             if len(seen) != len(set(seen)):
                 errors.append("%s: items are not unique" % path)
+    if "anyOf" in schema and all(validate(value, sub, root, path) for sub in schema["anyOf"]):
+        errors.append("%s: %s matches none of the allowed forms" % (path, json.dumps(value, ensure_ascii=False)))
     for sub in schema.get("allOf", []):
         if "if" in sub:
             if not validate(value, sub["if"], root, path):
@@ -222,6 +270,13 @@ def check_row(row, schema):
     c = compute(scores)
     gate, verdict = row["gate"], row["final_verdict"]
     band_claim = row["band"]["value"]
+    overlap_kind, overlap_text = overlap_state(row)
+    if overlap_kind == "none" and overlap_text:
+        problems.append(("schema", "overlap_kind 'none', but unresolved_overlap names something: "
+                         "clear the text or set overlap_kind to same-question or design-lead"))
+    for x in row["concerns"]:
+        if x.get("kill_test_status") == PROVISIONAL_FAIL and x.get("kill_test") != "K7":
+            problems.append(("schema", "concern %s: status %r belongs to K7 only" % (x["id"], PROVISIONAL_FAIL)))
 
     # arithmetic
     if row["assessed_weight"] != c["weight"]:
@@ -257,6 +312,9 @@ def check_row(row, schema):
         need_provisional.append("assessed weight %d below %d" % (c["weight"], MIN_WEIGHT))
     if verdict in ("incomplete", "needs-literature-search"):
         need_provisional.append("final verdict %s" % verdict)
+    inferred = row.get("inferred_fields") or []
+    if inferred:
+        need_provisional.append("inferred by reviewer: %s" % ", ".join(inferred))
     if need_provisional and c["weight"] and not row["band"]["provisional"]:
         problems.append(("coverage", "band must be provisional (%s)" % "; ".join(need_provisional)))
 
@@ -299,8 +357,11 @@ def check_row(row, schema):
             dec("incomplete, but assessed weight is %d and no essential dimension (%s) is not_assessed; "
                 "record the missing basis as not_assessed" % (c["weight"], ", ".join(ESSENTIAL)))
     elif gate == "overlap":
-        if not (row["unresolved_overlap"] or "").strip():
+        if not overlap_text:
             dec("needs-literature-search without a named unresolved_overlap")
+        elif overlap_kind == "design-lead":
+            dec("overlap_kind 'design-lead' cannot give needs-literature-search: a design lead (same shock or "
+                "method, another question) is recorded and the decision order continues")
     elif gate == "readiness":
         if c["band"] != "develop":
             dec("readiness applies only to the develop band; recomputed band is %r" % c["band"])
@@ -326,6 +387,17 @@ def check_row(row, schema):
                 % scores["contribution"])
     if c["band"] == "develop" and gate != "scope" and ready is None:
         dec("band develop needs a readiness record")
+    # Step 4 comes before readiness and the band: an open same-question
+    # overlap cannot sit beside a verdict taken from either.
+    if gate in ("readiness", "band") and overlap_kind == "same-question" and overlap_text:
+        dec("unresolved same-question overlap is named, but gate %r gives final verdict %r: decision step 4 "
+            "expects needs-literature-search (gate 'overlap') unless scope, a demonstrated flaw or a missing "
+            "basis settled the verdict first" % (gate, verdict))
+    k7_provisional = [x["id"] for x in row["concerns"]
+                      if x.get("kill_test") == "K7" and x.get("kill_test_status") == PROVISIONAL_FAIL]
+    if k7_provisional and gate not in EARLIER_GATES and verdict != "needs-literature-search":
+        dec("K7 %r (%s) with final verdict %r: expected needs-literature-search until the paper is read, "
+            "unless an earlier gate applies" % (PROVISIONAL_FAIL, ", ".join(k7_provisional), verdict))
 
     # rubric
     ids = [x["id"] for x in row["concerns"]]
@@ -336,6 +408,39 @@ def check_row(row, schema):
     for d in DIMS:
         if scores[d] is not None and scores[d] <= 3 and d not in covered:
             problems.append(("rubric", "%s scored %d without a concern on that dimension" % (d, scores[d])))
+    stability = row.get("stability")
+    if stability is not None and c["band"] is not None:
+        # The readiness move changes a verdict, so it counts only when the
+        # line describes a develop verdict, not a provisional band.
+        moves = band_moves(scores, readiness=(gate == "band" and verdict == "develop"))
+
+        def show(move):
+            d, step, num, weight, band = move
+            return "one level %s on %s gives %d/%d = %s, band %r" % (
+                "down" if step < 0 else "up", d, num, weight, fmt(display_hundredths(num, weight)[0]), band)
+
+        if stability == "stable":
+            if moves:
+                problems.append(("rubric", "stability 'stable', but %s" % "; ".join(show(m) for m in moves)))
+        else:
+            named, other = stability["dimension"], stability["verdict"]
+            named = [named] if isinstance(named, str) else named
+            mine = [m for m in moves if m[0] in named]
+            idle = [d for d in named if d not in {m[0] for m in moves}]
+            label = ", ".join(named)
+            if not moves:
+                problems.append(("rubric", "stability names a band edge on %s, but no one-level move of one "
+                                 "dimension changes the band %r: the line should say stable" % (label, c["band"])))
+            elif idle:
+                problems.append(("rubric", "stability names %s, but one level on %s does not change the band; %s"
+                                 % (label, ", ".join(idle), "; ".join(show(m) for m in moves))))
+            elif not any(other == m[4] or other in MOVE_VERDICTS[m[4]] for m in mine):
+                problems.append(("rubric", "stability says one level on %s gives %r; recomputed: %s"
+                                 % (label, other, "; ".join(show(m) for m in mine))))
+    if "reusable_ingredient" in row and verdict in INGREDIENT_VERDICTS \
+            and not (row["reusable_ingredient"] or "").strip():
+        problems.append(("rubric", "final verdict %r without a reusable ingredient: name one, or write "
+                         "'none identified'" % verdict))
     return problems
 
 

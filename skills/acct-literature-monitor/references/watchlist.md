@@ -1,7 +1,12 @@
 # Watchlist
 
-The published default: clusters and public search terms seeded from the
-exemplar cards on 30 December 2026. Your own list belongs in
+An example list, not a neutral default: clusters and public search terms
+seeded from the exemplar cards (cost behavior and capital markets) on 30
+December 2026. A researcher in another area (auditing, tax, managerial,
+experimental) should start from a starter profile in
+`../../acct-field-adapter/references/starter-profiles.md` or a quick
+profile; with no profile and no terms in the request, the monitor asks
+which area to watch before using this list. Your own list belongs in
 `../../profile/watchlist.local.md`, which is git-ignored; the monitor reads
 it when present and lets it govern. Exclusions follow the scope and the
 field profile.
@@ -66,4 +71,5 @@ Empty. Do not add authors on the monitor's own initiative.
 Always empty in this published file. Keep ideas under watch in
 `../../profile/watchlist.local.md`: one line per idea, in public topic terms
 only (construct, outcome, setting), with the date added. Used by
-`novelty-check`. Never store an unpublished design, even there.
+`novelty-check`, which looks only at its date window; whether an idea has
+been done in any year is a question for `acct-literature-searcher`. Never store an unpublished design, even there.

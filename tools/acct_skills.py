@@ -7,6 +7,10 @@
     python tools/acct_skills.py install --target /path/to/agent/skills
     python tools/acct_skills.py update
     python tools/acct_skills.py status [--agent NAME | --target DIR]
+    python tools/acct_skills.py doctor [--agent NAME | --target DIR]  (same check; exit 1
+                                       when skills are there but shared folders are not)
+    python tools/acct_skills.py cards [--query TEXT] [--export DIR]   (built-in and personal
+                                       cards; read-only except --export)
     python tools/acct_skills.py schedule --enable     (weekly auto-update)
     python tools/acct_skills.py schedule --disable
     python tools/acct_skills.py connectors            (prints only; installs nothing)
@@ -17,6 +21,10 @@ when they are unchanged since they were installed. Your own files are never
 touched: anything in exemplars/inbox/, cards you added, profile/, monitor/
 memory and reports, PDFs and other folders in the skills directory.
 --force only lets a package file you edited be replaced by the released one.
+
+Works from a git checkout or from an extracted release package (no .git
+folder): there, update cannot pull; download the new release and run install
+again from its folder.
 
 Standard library only. Works on Windows, macOS and Linux.
 """
@@ -58,6 +66,12 @@ CONNECTORS = {
                                               "commands": ["mcp_server_fetch", "mcp-server-fetch"]},
 }
 RECEIPT = REPO / ".acct-install.json"
+# In a release package only (written by tools/build_release.py, never tracked): the
+# git blob ids every package path has had, so that an unchanged copy from an earlier
+# release is recognised without a .git folder.
+HISTORY_FILE = REPO / "tools" / "acct_skills_history.json"
+NOT_GIT = "not a git checkout: download the new release and run install again"
+SKILLS_ONLY = "installed by a tool that copies only skills"
 RECEIPT_FORMAT = 2
 STAGE_PREFIX = ".acct-staging-"
 BACKUP_PREFIX = ".acct-backup-"
@@ -263,34 +277,65 @@ def package_files(name):
     return _PACKAGE[name]
 
 
+def is_git_checkout():
+    """Whether this folder is itself a git working copy. An extracted release is not,
+    and git must then not be asked: it would answer for a repository further up."""
+    return os.path.lexists(str(REPO / ".git"))
+
+
+def git_history():
+    """{repository path: blob ids} for every version of every file Git has seen."""
+    found = {}
+    if not is_git_checkout():
+        return found
+    try:
+        r = subprocess.run(["git", "-C", str(REPO), "log", "--all", "--root", "--raw", "-z",
+                            "--no-renames", "--no-abbrev", "--format="], capture_output=True)
+    except OSError:
+        return found
+    if r.returncode != 0:
+        return found
+    toks = r.stdout.split(b"\0")
+    i = 0
+    while i < len(toks):
+        t = toks[i].strip(b"\r\n")
+        if t.startswith(b":") and i + 1 < len(toks):
+            ids = found.setdefault(toks[i + 1].decode("utf-8", "replace"), set())
+            for b in t.split()[2:4]:
+                b = b.decode("ascii", "replace")
+                if b.strip("0"):
+                    ids.add(b)
+            i += 2
+        else:
+            i += 1
+    return found
+
+
+def package_history(found):
+    """The part of a history that concerns package files, as JSON-ready lists: paths
+    under skills/ or, in the layout before 0.5.0, under an entry at the root."""
+    return {path: sorted(ids) for path, ids in sorted(found.items())
+            if path.split("/")[0] in ["skills"] + ENTRIES and ids}
+
+
 def history():
-    """{repository path: blob ids} for every version of every file Git has seen.
+    """{repository path: blob ids} for every released version of every package file.
 
     Lets an unrecorded or legacy copy be recognised: a file identical to any
-    released version is a package file, not something the user wrote."""
+    released version is a package file, not something the user wrote. Read from
+    Git in a checkout, and from the list shipped in a release package otherwise."""
     global _HISTORY
     if _HISTORY is None:
-        _HISTORY = {}
-        try:
-            r = subprocess.run(["git", "-C", str(REPO), "log", "--all", "--root", "--raw", "-z",
-                                "--no-renames", "--no-abbrev", "--format="], capture_output=True)
-        except OSError:
-            return _HISTORY
-        if r.returncode != 0:
-            return _HISTORY
-        toks = r.stdout.split(b"\0")
-        i = 0
-        while i < len(toks):
-            t = toks[i].strip(b"\r\n")
-            if t.startswith(b":") and i + 1 < len(toks):
-                ids = _HISTORY.setdefault(toks[i + 1].decode("utf-8", "replace"), set())
-                for b in t.split()[2:4]:
-                    b = b.decode("ascii", "replace")
-                    if b.strip("0"):
-                        ids.add(b)
-                i += 2
-            else:
-                i += 1
+        if is_git_checkout():
+            _HISTORY = git_history()
+        else:
+            _HISTORY = {}
+            try:
+                data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+                for path, ids in (data.get("paths") or {}).items():
+                    _HISTORY[str(path)] = {str(i) for i in ids}
+            except (OSError, ValueError, AttributeError, TypeError):
+                _HISTORY = {}
     return _HISTORY
 
 
@@ -892,7 +937,7 @@ def old_layout_leftovers():
     if not SRC.is_dir():
         return []
     found = [REPO / n for n in ENTRIES if (REPO / n).is_dir() and not is_link(REPO / n)]
-    if found:
+    if found and is_git_checkout():
         try:
             r = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z", "--"] + [p.name for p in found],
                                capture_output=True)
@@ -994,12 +1039,17 @@ def cmd_install(args):
 
 
 def git_head():
+    if not is_git_checkout():
+        return None
     r = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else None
 
 
 def cmd_update(args):
-    if not args.no_pull:
+    if not args.no_pull and not is_git_checkout():
+        print("Version %s, %s." % (version(), NOT_GIT))
+        print("Nothing was pulled. Checking the recorded installs against this folder.")
+    elif not args.no_pull:
         before, head = version(), git_head()
         r = subprocess.run(["git", "-C", str(REPO), "pull", "--ff-only"], capture_output=True, text=True)
         print((r.stdout + r.stderr).strip())
@@ -1080,13 +1130,24 @@ def count_user_files(target):
     return counts
 
 
+def skills_only(target):
+    """(skills present, shared folders missing) when a tool that copies only folders
+    holding a SKILL.md put the skills in target; (0, []) otherwise."""
+    target = Path(target)
+    present = [n for n in SKILLS if skill_name(target / n / "SKILL.md") == n]
+    gone = [n for n in SHARED if not os.path.isdir(str(target / n))]
+    return (len(present), gone) if present and gone else (0, [])
+
+
 def describe_target(target, rec):
+    """Print the state of one install. Returns True when skills are present without
+    the shared folders they read."""
     target = Path(target)
     mode = rec.get("mode") if rec else None
     problems = []
     if not target.is_dir():
         print("Install: %s (%s) MISSING folder" % (target, mode or "not recorded"))
-        return
+        return False
     entries = [inspect(target, n, rec) for n in ENTRIES]
     managed = 0
     if source_missing():
@@ -1136,13 +1197,24 @@ def describe_target(target, rec):
           % (managed, ", ".join("%s %d" % kv for kv in c.items())))
     for p in problems:
         print("  - %s" % p)
+    present, gone = skills_only(target)
+    if gone:
+        print("  Shared folders missing: %s. %d skill(s) are present without them: %s. The skills "
+              "read these folders (exemplar cards and synthesis, monitor templates, your profile "
+              "and personal cards) and stop or lose steps without them."
+              % (", ".join(gone), present, SKILLS_ONLY))
+        print("  run: python tools/acct_skills.py install --target \"%s\" --mode copy" % target)
+    return bool(gone)
 
 
 def cmd_status(args):
     print("Repository: %s" % REPO)
     print("Version:    %s" % version())
-    r = subprocess.run(["git", "-C", str(REPO), "status", "-sb"], capture_output=True, text=True)
-    print(r.stdout.strip())
+    if is_git_checkout():
+        r = subprocess.run(["git", "-C", str(REPO), "status", "-sb"], capture_output=True, text=True)
+        print(r.stdout.strip())
+    else:
+        print("Source:     release package (%s)" % NOT_GIT)
     leftovers = old_layout_leftovers()
     if leftovers:
         print("Folders from the layout used before 0.5.0 remain at the repository root (%s). "
@@ -1153,14 +1225,17 @@ def cmd_status(args):
     installs = load_receipt()["installs"]
     if args.agent or args.target:
         target = resolve_target(args)
-        describe_target(target, find_record(target))
+        if describe_target(target, find_record(target)):
+            raise SystemExit(1)
         return
     if not installs:
         print("No installs recorded. Run: python tools/acct_skills.py install --agent claude")
-    for inst in installs:
-        describe_target(inst.get("target", ""), inst)
+        print("To check a folder another tool installed into, give --agent NAME or --target DIR.")
+    partial = [describe_target(inst.get("target", ""), inst) for inst in installs]
     if any(is_legacy(i) for i in installs):
         print(RECOVERY)
+    if any(partial):
+        raise SystemExit(1)
 
 
 def cmd_schedule(args):
@@ -1383,6 +1458,122 @@ def cmd_profile(args):
     print("Profile removed from %s." % base)
 
 
+# ---------------------------------------------------------------- cards
+
+CARD_INDEX = "INDEX.md"
+SOURCE_LINE = re.compile(r"^[\s>*-]*Source file:[\s*]*(.*?)[\s,;|(]*sha256:[\s*`]*([0-9A-Fa-f]{64})\b", re.M)
+
+
+def _card_files(folder):
+    """Plain .md files directly in a cards folder (links are the user's and are skipped)."""
+    folder = Path(folder)
+    if not folder.is_dir():
+        return []
+    return [p for p in sorted(folder.glob("*.md"), key=lambda q: q.name.lower())
+            if p.is_file() and not is_link(p)]
+
+
+def _card_title(text):
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    for l in lines:
+        if l.startswith("#"):
+            return l
+    return lines[0] if lines else "(empty file)"
+
+
+def card_source_note(card, text, root):
+    """A note when the paper file a card names with a hash is no longer that file."""
+    m = SOURCE_LINE.search(text)
+    if not m:
+        return None
+    named = m.group(1).strip().strip("`\"'").strip()
+    if not named:
+        return None
+    raw = Path(os.path.expanduser(named))
+    bases = [None] if raw.is_absolute() else [card.parent, Path(root), Path(root).parent, Path.cwd()]
+    for base in bases:
+        cand = raw if base is None else base / raw
+        try:
+            if cand.is_file():
+                if file_hash(cand) != m.group(2).lower():
+                    return "source changed since the card was written (%s)" % cand
+                return None
+        except OSError:
+            continue
+    return "source file not found, so the card cannot be checked against it (%s)" % named
+
+
+def list_cards(root, query=None):
+    """[(label, path, first heading, note)] for built-in and personal cards under a
+    skills folder. Reads only."""
+    root = Path(root)
+    out = []
+    q = query.casefold() if query else None
+    for label, folder in (("built-in", root / "exemplars" / "cards"), ("personal", root / "profile" / "cards")):
+        for p in _card_files(folder):
+            if label == "personal" and p.name == CARD_INDEX:
+                continue
+            try:
+                text = p.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if q and q not in p.name.casefold() and q not in text.casefold():
+                continue
+            note = card_source_note(p, text, root) if label == "personal" else None
+            out.append((label, p, _card_title(text), note))
+    return out
+
+
+def export_cards(root, dest):
+    """Copy personal cards and their index into an empty or new folder."""
+    src = Path(root) / "profile" / "cards"
+    files = _card_files(src)
+    if not files:
+        print("No personal cards in %s; nothing was exported." % src)
+        return
+    dest = Path(dest).expanduser()
+    if os.path.lexists(str(dest)):
+        if is_link(dest) or not dest.is_dir():
+            raise SystemExit("Refusing to export to %s: it is not a plain folder. Nothing was written." % dest)
+        if any(dest.iterdir()):
+            raise SystemExit("Refusing to export to %s: the folder is not empty. Choose an empty or "
+                             "new folder. Nothing was written." % dest)
+    if within(dest, src):
+        raise SystemExit("Refusing to export into the cards folder itself. Nothing was written.")
+    dest.mkdir(parents=True, exist_ok=True)
+    for p in files:
+        shutil.copy2(str(p), str(dest / p.name))
+    cards = len([p for p in files if p.name != CARD_INDEX])
+    print("Exported %d personal card(s)%s to %s. The originals were not changed."
+          % (cards, " and %s" % CARD_INDEX if cards != len(files) else "", dest))
+
+
+def cmd_cards(args):
+    folder, label = choose_profile(args)
+    root = folder.parent
+    if args.export:
+        export_cards(root, args.export)
+        return
+    rows = list_cards(root, args.query)
+    index = folder / "cards" / CARD_INDEX
+    print("Cards in %s (%s)" % (root, label))
+    print("Personal index: %s" % (index if index.is_file() else "none yet (%s)" % index))
+    for kind, p, title, note in rows:
+        print("  %-8s  %s  %s" % (kind, p.name, title))
+        if note:
+            print("            note: %s" % note)
+    counts = "%d built-in, %d personal" % (len([r for r in rows if r[0] == "built-in"]),
+                                           len([r for r in rows if r[0] == "personal"]))
+    if args.query:
+        print("%s card(s) match \"%s\"." % (counts, args.query) if rows
+              else "No card matches \"%s\"." % args.query)
+    else:
+        print("%s card(s)." % counts)
+    changed = len([r for r in rows if r[3]])
+    if changed:
+        print("%d personal card(s) carry a note about their source file." % changed)
+
+
 def _is_repo_profile(dest):
     return bool(dest) and (os.path.normcase(os.path.abspath(dest)) == os.path.normcase(os.path.abspath(str(PROFILE)))
                            or norm(dest) == norm(PROFILE))
@@ -1430,6 +1621,18 @@ def main():
     st.add_argument("--agent", choices=agents)
     st.add_argument("--target", help="check this skills folder")
     st.set_defaults(func=cmd_status)
+    d = sub.add_parser("doctor", help="same check as status; exit 1 when skills are present but the "
+                       "shared folders are missing (installed by a tool that copies only skills)")
+    d.add_argument("--agent", choices=agents)
+    d.add_argument("--target", help="check this skills folder")
+    d.set_defaults(func=cmd_status)
+    ca = sub.add_parser("cards", help="list built-in and personal cards; writes nothing unless --export")
+    ca.add_argument("--agent", choices=agents, help="the cards of this agent's install")
+    ca.add_argument("--target", help="the cards in this skills folder")
+    ca.add_argument("--repo", action="store_true", help="the cards in the repository")
+    ca.add_argument("--query", help="show only cards whose file name or text contains this (any letter case)")
+    ca.add_argument("--export", metavar="DIR", help="copy personal cards and INDEX.md into this empty or new folder")
+    ca.set_defaults(func=cmd_cards)
     s = sub.add_parser("schedule", help="weekly auto-update (Windows task; prints a cron line elsewhere)")
     g = s.add_mutually_exclusive_group()
     g.add_argument("--enable", action="store_true")

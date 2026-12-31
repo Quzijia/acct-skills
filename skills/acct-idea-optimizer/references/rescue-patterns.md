@@ -19,7 +19,7 @@ questions apart: can the data be reached (access), do they contain the field
 | The construct cannot be measured with data that exist | Stop this formulation. |
 | Out of scope under the scope or the field profile | Stop. Name any ingredient that transfers to an in-scope setting. |
 
-Stopping one candidate does not end the owner's broader direction. Return to
+Stopping one candidate does not end the researcher's broader direction. Return to
 the sources in `idea-sources.md`.
 
 Each rescue must change something the reviewer can check. Rewording the same
@@ -30,7 +30,7 @@ information breaks the progress rule in `../../acct-common/SKILL.md`.
 that changed, the new evidence, and the uncertainty that remains. Only the
 affected dimensions are reopened. If the change is only verbal, stop and
 name what would resolve the concern. A move from a causal effect to a
-descriptive association is a change of claim: say so plainly to the owner.
+descriptive association is a change of claim: say so plainly to the researcher.
 
 A worked example, from a vague prompt to a pilot decision and a re-review,
 is in `worked-example.md` (hypothetical).
@@ -64,5 +64,5 @@ is in `worked-example.md` (hypothetical).
   fits a fallback journal better. This is advice about fit, not a scientific
   repair; say so.
 
-Choose by the owner's goal and the contribution that would result, not by
+Choose by the researcher's goal and the contribution that would result, not by
 which rescue is easiest.

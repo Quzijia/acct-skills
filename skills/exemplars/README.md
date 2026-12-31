@@ -8,7 +8,7 @@ authors' papers, some of them unpublished working papers. They are not the
 authors' words and may contain errors. An author who wants a card corrected
 or removed can open an issue on the repository, and it will be done.
 
-Each card states its reading coverage. Sections headed "Reader's assessment"
+Each card states its reading coverage, in its header or in a dated note at its end (five early cards did not record it). Sections headed "Reader's assessment"
 and "Reusable for accounting ideas" are opinion and are not literature-checked.
 
 "Calibration" means published or accepted in TAR, JAR or JAE. "Pattern" means
@@ -61,16 +61,18 @@ not opened. The cards themselves are unchanged.
 
 ## Adding cards
 
-1. The owner places PDFs of published papers in `inbox/`. That folder is
-   git-ignored, so PDFs are never committed.
-2. The agent reads each paper and writes one card to `cards/`, named
-   `Author-Author-Year-Short-Title.md`, using the same headings as the existing
-   cards and stating its reading coverage. Summarise in your own words; never
-   copy text from the paper.
-3. Add a row to the index table above, with outlet, role (Calibration only for
-   TAR, JAR or JAE) and cluster.
-4. Do not rewrite existing cards. To correct one, add a dated note at the
-   bottom of the card and tell the owner.
+These cards and the index above are part of the package and are read-only:
+they change only in a release. Your own cards go to `../profile/cards/`
+with their own index, `../profile/cards/INDEX.md`, written by
+`acct-paper-to-card`; that folder is never committed and survives updates.
+`python tools/acct_skills.py cards` lists both sets together. A personal
+card is reference material, not a calibration anchor.
+
+For maintainers adding a built-in card in a release: place the PDF in
+`inbox/` (git-ignored), write the card to `cards/` with the same headings
+and a reading-coverage line, add a row to the index (Calibration only for
+a verified TAR, JAR or JAE paper), and never rewrite an existing card: add
+a dated note at the bottom instead.
 
 The optimizer reads these cards as patterns: where ideas came from, how the
 introduction states the contribution, and which design recipe was used. The

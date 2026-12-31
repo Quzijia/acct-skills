@@ -14,13 +14,20 @@ OpenAlex (all known locations of a work), OpenAIRE (DOI pid filter) and,
 when linked, arXiv and DataCite. Each is asked independently, so one failing
 index does not stop the others. Only HTTPS requests to those public APIs are
 made; no account, key, e-mail or other identity is sent. Pass public titles
-and DOIs only, never an unpublished idea: only the --title you give, or the
-title an index holds for the DOI, is ever searched.
+and DOIs only, never an unpublished idea: only the --title you give, or a
+title an index holds for the DOI or a linked version of it, is ever searched.
 
 Grouping: records join one work through a shared or explicitly linked
 identifier, or an equal normalized title plus a matching author surname.
 A similar or same-title record without that confirmation is a separate lead.
 Nothing is downloaded or read; links are leads, not reading credit.
+
+Identity: a work's `work_id` and `canonical_title` are the same whichever
+version the lookup began from (the published DOI when one is linked, else
+the lowest-sorting identifier), and `ids` lists every identifier found
+(journal DOI, SSRN DOI, arXiv id, OpenAlex id). `query` shows what was asked.
+open_version_core.same_work(ids_a, ids_b) tells whether two saved
+identifier sets intersect.
 
 Exit codes: 0 usable result (including partial success) or a completed
 search with no match; 2 invalid arguments; 3 all lookups failed, or some
@@ -82,6 +89,7 @@ def render_text(res, want_abstract=False):
                                                    ", ambiguous" if w["ambiguous"] else "",
                                                    w["title"] or "untitled", w["year"] or "year unknown"))
         out.append("  id: %s" % w["work_id"])
+        out.append("  ids: %s" % ", ".join(w["ids"]))
         out.append("  authors: %s" % (", ".join(w["authors"][:8]) or "not listed"))
         if w["match_basis"]:
             out.append("  match: %s" % "; ".join(w["match_basis"]))

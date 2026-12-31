@@ -55,3 +55,7 @@ Leads with the concept and a real two-company example, then spends most of its l
 - Joins two of the clusters in this set: patents and slow information processing.
 - Other links not visible in financial statements: shared workforce skills (the human-capital distance measure in the build-or-buy paper), shared auditors, shared regulators.
 - Do analysts or managers react to technological peers' news faster than prices do?
+
+## Notes added later
+
+- 2026-12-31, human label (one researcher reviewing this card as an idea proposed today; an opinion, not a fact about the paper): The accounting mechanism need not be stressed so hard: research of this kind, built on fundamentals for quantitative prediction, is an important part of the field.

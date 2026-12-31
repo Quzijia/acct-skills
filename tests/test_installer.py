@@ -207,6 +207,47 @@ class Fixture(unittest.TestCase):
             raise AssertionError("acct_skills %s should have failed:\n%s" % (" ".join(args), out))
         return out
 
+    def run_at(self, root, *args, ok=True):
+        """Run the installer that lives in another folder (an extracted release)."""
+        r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(Path(root) / "tools" / "acct_skills.py")] + list(args),
+                           cwd=str(root), env=self.env, capture_output=True, text=True, encoding="utf-8",
+                           stdin=subprocess.DEVNULL)
+        out = r.stdout + r.stderr
+        if ok != (r.returncode == 0):
+            raise AssertionError("acct_skills %s exited %d:\n%s" % (" ".join(args), r.returncode, out))
+        return out
+
+    def make_release(self, name, history=True):
+        """What tools/build_release.py ships: the checkout without .git and without the
+        install record, plus the list of blob ids each package path has had."""
+        root = self.tmp / name
+        shutil.copytree(str(self.repo), str(root), ignore=shutil.ignore_patterns(".git", ".acct-install.json"))
+        if history:
+            spec = importlib.util.spec_from_file_location("acct_skills_hist_" + name.replace("-", "_"),
+                                                          str(self.repo / "tools" / "acct_skills.py"))
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            write(root / "tools" / "acct_skills_history.json",
+                  json.dumps({"format": 1, "paths": mod.package_history(mod.git_history())}))
+        return root
+
+    def add_personal_card(self, target, source=None):
+        """A personal card and its index line, as acct-paper-to-card saves them."""
+        line = ""
+        if source is not None:
+            line = "- **Source file:** %s sha256:%s\n" % (source, hashlib.sha256(Path(source).read_bytes()).hexdigest())
+        card = ("# Audit Fees After Comment Letters\n\n- **Authors:** A. Author\n"
+                "- **Reading coverage:** sections 1 to 4 in full\n%s\n## Research question\n"
+                "Do audit fees rise after a comment letter? \u5ba1\u8ba1\u8d39\n" % line).encode("utf-8")
+        index = ("# My cards\n\n| file name | outlet and year | topic cluster | what it is useful for |\n"
+                 "|---|---|---|---|\n| Author-2026-Audit-Fees.md | Working paper, 2026 | Auditing | fee design |\n"
+                 ).encode("utf-8")
+        cards = Path(target) / "profile" / "cards"
+        cards.mkdir(parents=True, exist_ok=True)
+        (cards / "Author-2026-Audit-Fees.md").write_bytes(card)
+        (cards / "INDEX.md").write_bytes(index)
+        return {"profile/cards/Author-2026-Audit-Fees.md": card, "profile/cards/INDEX.md": index}
+
     def receipt(self):
         p = self.repo / ".acct-install.json"
         return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
@@ -553,11 +594,246 @@ class CopyInstallTests(Fixture):
         self.assert_user_files(self.target, user)
 
 
+class PersonalCardTests(Fixture):
+    """Review 0.7.0, section 5: a registered personal card must not block the next update."""
+
+    def setUp(self):
+        Fixture.setUp(self)
+        self.make_origin()
+
+    def test_copy_mode_card_and_index_survive_update_with_no_package_change(self):
+        self.run_tool("install", "--target", str(self.target), "--mode", "copy")
+        package = snapshot(self.target)
+        mine = self.add_personal_card(self.target)
+        before = snapshot(self.target)
+        out = self.run_tool("update", "--no-pull")  # exit 0, no --force
+        self.assertIn("Verified 7 entry files", out)
+        self.assertNotIn("Conflict", out)
+        for rel, data in mine.items():
+            self.assertEqual((self.target / rel).read_bytes(), data, rel)
+        after = snapshot(self.target)
+        self.assertEqual(after, before, "update changed a file")
+        self.assertEqual({k: v for k, v in after.items() if k not in mine}, package, "a package file changed")
+        self.assert_matches_source(self.target)
+        status = self.run_tool("status")
+        self.assertIn("(copy) OK", status)
+        self.assertNotIn("PROBLEMS", status)
+        self.assertNotIn("changed package file", status)
+        out = self.run_tool("cards", "--target", str(self.target), "--query", "comment letters")
+        self.assertIn("Author-2026-Audit-Fees.md", out)
+        # A real update that changes the package keeps them too.
+        write(self.origin / "skills" / "exemplars" / "README.md", "# Exemplars\n\nrevised index\n")
+        self.commit_origin()
+        self.run_tool("update")
+        for rel, data in mine.items():
+            self.assertEqual((self.target / rel).read_bytes(), data, rel)
+        self.assertIn("(copy) OK", self.run_tool("status"))
+
+    def test_cards_lists_filters_and_never_writes(self):
+        self.run_tool("install", "--target", str(self.target), "--mode", "copy")
+        paper = self.tmp / "my papers" / "audit fees.pdf"
+        paper.parent.mkdir()
+        paper.write_bytes(b"%PDF-1.4 version one\n")
+        self.add_personal_card(self.target, source=paper)
+        before = (snapshot(self.target), snapshot(self.repo), snapshot(self.home))
+        out = self.run_tool("cards", "--target", str(self.target))
+        self.assertRegex(out, r"built-in\s+Card-A\.md\s+card A")
+        self.assertRegex(out, r"built-in\s+Card-B\.md\s+card B")
+        self.assertRegex(out, r"personal\s+Author-2026-Audit-Fees\.md\s+# Audit Fees After Comment Letters")
+        self.assertIn("2 built-in, 1 personal card(s).", out)
+        self.assertNotRegex(out, r"personal\s+INDEX\.md")
+        self.assertIn(str(self.target / "profile" / "cards" / "INDEX.md"), out)
+        self.assertNotIn("source changed", out)
+        # Query: a hit in the text (any letter case), a hit in the file name, a miss.
+        out = self.run_tool("cards", "--target", str(self.target), "--query", "COMMENT LETTER")
+        self.assertIn("Author-2026-Audit-Fees.md", out)
+        self.assertNotIn("Card-A.md", out)
+        self.assertIn("0 built-in, 1 personal card(s) match", out)
+        out = self.run_tool("cards", "--target", str(self.target), "--query", "\u5ba1\u8ba1\u8d39")
+        self.assertIn("Author-2026-Audit-Fees.md", out)
+        out = self.run_tool("cards", "--target", str(self.target), "--query", "card-b")
+        self.assertIn("Card-B.md", out)
+        self.assertNotIn("Author-2026", out)
+        out = self.run_tool("cards", "--target", str(self.target), "--query", "no such topic")
+        self.assertIn('No card matches "no such topic".', out)
+        self.assertNotIn("Card-A.md", out)
+        # The paper file changes after the card was written.
+        self.assertEqual((snapshot(self.target), snapshot(self.repo), snapshot(self.home)), before,
+                         "cards wrote something")
+        paper.write_bytes(b"%PDF-1.4 version two, revised\n")
+        out = self.run_tool("cards", "--target", str(self.target), "--query", "audit")
+        self.assertIn("note: source changed since the card was written", out)
+        paper.unlink()
+        out = self.run_tool("cards", "--target", str(self.target))
+        self.assertIn("note: source file not found", out)
+        self.assertNotIn("source changed", out)
+        self.assertEqual((snapshot(self.target), snapshot(self.repo), snapshot(self.home)), before,
+                         "cards wrote something")
+
+    def test_cards_export_copies_personal_cards_and_refuses_a_used_folder(self):
+        self.run_tool("install", "--target", str(self.target), "--mode", "copy")
+        dest = self.tmp / "exported cards"
+        out = self.run_tool("cards", "--target", str(self.target), "--export", str(dest))
+        self.assertIn("nothing was exported", out)
+        self.assertFalse(dest.exists())
+        mine = self.add_personal_card(self.target)
+        before = snapshot(self.target)
+        out = self.run_tool("cards", "--target", str(self.target), "--export", str(dest))
+        self.assertIn("Exported 1 personal card(s) and INDEX.md", out)
+        self.assertEqual(sorted(p.name for p in dest.iterdir()), ["Author-2026-Audit-Fees.md", "INDEX.md"])
+        for rel, data in mine.items():
+            self.assertEqual((dest / Path(rel).name).read_bytes(), data)
+        exported = snapshot(dest)
+        out = self.run_tool("cards", "--target", str(self.target), "--export", str(dest), ok=False)
+        self.assertIn("not empty", out)
+        self.assertIn("Nothing was written", out)
+        self.assertEqual(snapshot(dest), exported)
+        out = self.run_tool("cards", "--target", str(self.target), "--export",
+                            str(self.target / "profile" / "cards" / "copy"), ok=False)
+        self.assertIn("Refusing", out)
+        self.assertEqual(snapshot(self.target), before)
+
+
+class SkillsOnlyInstallTests(Fixture):
+    """Fix list 4: `npx skills add` and similar copy only folders that hold a SKILL.md."""
+
+    def setUp(self):
+        Fixture.setUp(self)
+        self.make_origin()
+
+    def test_doctor_reports_missing_shared_folders_and_install_repairs_them(self):
+        self.target.mkdir()
+        for name in SKILLS:
+            shutil.copytree(str(self.repo / "skills" / name), str(self.target / name))
+        before = snapshot(self.target)
+        for cmd in ("doctor", "status"):
+            out = self.run_tool(cmd, "--target", str(self.target), ok=False)
+            self.assertIn("Shared folders missing: exemplars, monitor, profile", out)
+            self.assertIn("7 skill(s) are present without them", out)
+            self.assertIn("installed by a tool that copies only skills", out)
+            self.assertIn('run: python tools/acct_skills.py install --target "%s" --mode copy' % self.target, out)
+            self.assertIn("7 of 7 entry files and 0 of 3 shared folders resolve", out)
+        self.assertEqual(snapshot(self.target), before, "doctor changed the folder")
+        self.assertIsNone(self.receipt())
+        self.run_tool("install", "--target", str(self.target), "--mode", "copy")
+        out = self.run_tool("doctor", "--target", str(self.target))
+        self.assertIn("(copy) OK", out)
+        self.assertNotIn("Shared folders missing", out)
+        self.assertIn("(copy) OK", self.run_tool("doctor"))
+
+    def test_doctor_exit_codes_for_other_states(self):
+        empty = self.tmp / "empty"
+        empty.mkdir()
+        out = self.run_tool("doctor", "--target", str(empty))  # nothing installed: not this case
+        self.assertNotIn("Shared folders missing", out)
+        self.assertIn("give --agent NAME or --target DIR", self.run_tool("doctor"))
+        self.run_tool("install", "--target", str(self.target), "--mode", "copy")
+        rmtree(self.target / "monitor")
+        out = self.run_tool("doctor", ok=False)  # a recorded install that lost a shared folder
+        self.assertIn("Shared folders missing: monitor", out)
+        self.run_tool("update", "--no-pull")
+        self.run_tool("doctor")
+
+
+class ReleaseFolderTests(Fixture):
+    """Fix list 5: the installer run from an extracted release, with no .git folder."""
+
+    def setUp(self):
+        Fixture.setUp(self)
+        self.make_origin()
+
+    def test_install_status_and_update_without_git(self):
+        release = self.make_release("release-1.0.0")
+        self.run_at(release, "install", "--target", str(self.target), "--mode", "copy")
+        self.assert_seven_entry_points(self.target)
+        status = self.run_at(release, "status")
+        self.assertIn("(copy) OK", status)
+        self.assertIn("release package", status)
+        self.assertNotIn("fatal", status)
+        user = self.add_user_files(self.target)
+        mine = self.add_personal_card(self.target)
+        before = snapshot(self.target)
+        out = self.run_at(release, "update")
+        self.assertIn("not a git checkout: download the new release and run install again", out)
+        self.assertIn("Verified 7 entry files", out)
+        self.assertNotIn("git pull failed", out)
+        self.assertNotIn("fatal", out)
+        self.assertEqual(snapshot(self.target), before)
+        self.run_at(release, "update", "--no-pull")
+        self.run_at(release, "doctor")
+        self.assertIn("Author-2026-Audit-Fees.md", self.run_at(release, "cards"))
+        self.assert_user_files(self.target, user)
+        for rel, data in mine.items():
+            self.assertEqual((self.target / rel).read_bytes(), data)
+
+    def test_a_newer_release_in_a_new_folder_refreshes_an_older_copy(self):
+        self.run_at(self.make_release("release-1.0.0"), "install", "--target", str(self.target), "--mode", "copy")
+        user = self.add_user_files(self.target)
+        mine = self.add_personal_card(self.target)
+        write(self.origin / "skills" / "acct-common" / "SKILL.md",
+              "---\nname: acct-common\ndescription: test skill\n---\nBody v2\n")
+        (self.origin / "skills" / "exemplars" / "cards" / "Card-B.md").unlink()
+        write(self.origin / "VERSION", "1.1.0\n")
+        self.commit_origin()
+        self.git(self.repo, "pull", "-q", "--ff-only")
+        newer = self.make_release("release-1.1.0")
+        self.assertFalse((newer / ".acct-install.json").exists())
+        out = self.run_at(newer, "install", "--target", str(self.target), "--mode", "copy")  # no --force
+        self.assertIn("version 1.1.0", out)
+        self.assertIn("Body v2", (self.target / "acct-common" / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertFalse((self.target / "exemplars" / "cards" / "Card-B.md").exists())
+        self.assert_user_files(self.target, user)
+        for rel, data in mine.items():
+            self.assertEqual((self.target / rel).read_bytes(), data)
+        self.assertIn("(copy) OK", self.run_at(newer, "status"))
+        # A package file the user edited still stops the install.
+        (self.target / "acct-common" / "references" / "ref.md").write_text("my edit\n", encoding="utf-8")
+        out = self.run_at(newer, "install", "--target", str(self.target), "--mode", "copy", ok=False)
+        self.assertIn("was changed after it was installed", out)
+        self.assertIn("changed package file", self.run_at(newer, "status"))
+
+    def test_without_the_shipped_history_an_older_copy_is_not_overwritten(self):
+        """No history list: an older package file cannot be told from an edited one, so it is kept."""
+        self.run_at(self.make_release("release-1.0.0"), "install", "--target", str(self.target), "--mode", "copy")
+        write(self.repo / "skills" / "acct-common" / "SKILL.md",
+              "---\nname: acct-common\ndescription: test skill\n---\nBody v2\n")
+        newer = self.make_release("release-next", history=False)
+        before = snapshot(self.target)
+        out = self.run_at(newer, "install", "--target", str(self.target), "--mode", "copy", ok=False)
+        self.assertIn("Conflict", out)
+        self.assertEqual(snapshot(self.target), before)
+
+
 @unittest.skipUnless(links_work(), "directory links or junctions cannot be created here")
 class LinkInstallTests(Fixture):
     def setUp(self):
         Fixture.setUp(self)
         self.make_origin()
+
+    def test_link_mode_card_and_index_survive_update_and_git_stays_clean(self):
+        self.run_tool("install", "--target", str(self.target))
+        package = snapshot(self.repo / "skills")
+        mine = self.add_personal_card(self.target)  # through the link, into skills/profile/cards/
+        self.assertTrue((self.repo / "skills" / "profile" / "cards" / "INDEX.md").is_file())
+        before = snapshot(self.repo / "skills")
+        out = self.run_tool("update", "--no-pull")
+        self.assertIn("Verified 7 entry files", out)
+        for rel, data in mine.items():
+            self.assertEqual((self.target / rel).read_bytes(), data, rel)
+        after = snapshot(self.repo / "skills")
+        self.assertEqual(after, before, "update changed a file")
+        self.assertEqual({k: v for k, v in after.items() if k not in mine}, package, "a package file changed")
+        self.assertEqual(self.git(self.repo, "status", "--porcelain").strip(), "",
+                         "the checkout shows changes after a personal card was registered")
+        status = self.run_tool("status")
+        self.assertIn("(link) OK", status)
+        self.assertNotIn("PROBLEMS", status)
+        out = self.run_tool("cards", "--query", "audit fees")
+        self.assertIn("personal", out)
+        self.assertIn("Author-2026-Audit-Fees.md", out)
+        self.run_tool("update")
+        for rel, data in mine.items():
+            self.assertEqual((self.target / rel).read_bytes(), data, rel)
 
     def test_fresh_link_install_and_update(self):
         self.run_tool("install", "--target", str(self.target))

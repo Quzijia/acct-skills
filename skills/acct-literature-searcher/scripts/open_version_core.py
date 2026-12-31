@@ -6,6 +6,11 @@ the rest. Records are grouped into works by shared identifiers, explicit
 identifier links, or an equal normalized title with at least one matching
 author surname. Anything weaker stays a separate, unconfirmed lead.
 
+A work's identity does not depend on which of its versions was asked for:
+`work_id` and `canonical_title` come from the published DOI when one is
+linked (see canonical_id), and `ids` lists every identifier found. Two saved
+identifier sets are compared with same_work().
+
 The resolver reports where copies are listed. It does not download or read
 a paper, and it never produces a reading verdict or an idea score.
 """
@@ -34,6 +39,12 @@ VERSION_RELATIONS = frozenset([
     "has-manuscript", "is-manuscript-of", "is-same-as",
 ])
 PROVIDER_RANK = {"crossref": 0, "openalex": 1, "openaire": 2, "datacite": 3, "arxiv": 4}
+# DOI registrants that issue working papers, preprints or repository deposits,
+# never the published article: SSRN, NBER, arXiv, OSF servers, Research
+# Square, bioRxiv/medRxiv, Preprints.org, Zenodo.
+PREPRINT_DOI_PREFIXES = ("10.2139/", "10.3386/", "10.48550/", "10.31219/", "10.31234/", "10.31235/",
+                         "10.21203/", "10.1101/", "10.20944/", "10.5281/")
+PREPRINT_WORDS = ("preprint", "posted content", "working paper", "submittedversion")
 
 
 class InvalidEnvelope(ValueError):
@@ -215,6 +226,78 @@ def work_key(vid):
 
 def arxiv_kind(vid):
     return "arXiv preprint" if re.search(r"v\d+$", vid) else "arXiv preprint (revision unspecified)"
+
+
+def is_published_doi(i, hints=()):
+    """True for a DOI that is not an SSRN, arXiv, working-paper or preprint DOI.
+
+    hints: kind or version labels the indexes gave for this identifier
+    (for example Crossref 'posted content'); any preprint word rules it out.
+    """
+    if not i or not i.startswith("doi:") or i[4:].startswith(PREPRINT_DOI_PREFIXES):
+        return False
+    for h in hints or ():
+        if h and any(w in h.lower() for w in PREPRINT_WORDS):
+            return False
+    return True
+
+
+def canonical_id(ids, hints=None):
+    """Work-level id of an identifier set, whatever version the lookup began from:
+    the published DOI when one is present (the lowest-sorting of several),
+    else the lowest-sorting identifier. hints maps an identifier to labels."""
+    ids = sorted(set(i for i in ids if i))
+    hints = hints or {}
+    pub = [i for i in ids if is_published_doi(i, hints.get(i, ()))]
+    return pub[0] if pub else (ids[0] if ids else None)
+
+
+def normalize_id(x):
+    """One identifier in the form used in `ids`: doi:10.x/y (lower case),
+    arxiv:<id> without revision, openalex:W..., or the stripped lower-case
+    text for anything else. Accepts bare DOIs, DOI/arXiv/SSRN/OpenAlex URLs,
+    'ssrn:<number>' and bare arXiv ids. None when empty."""
+    s = _s(x)
+    if not s:
+        return None
+    low = s.lower()
+    if low.startswith("openalex:") or re.match(r"^(?:https?://)?openalex\.org/", low):
+        tail = s.rstrip("/").replace(":", "/").split("/")[-1]
+        return "openalex:" + tail.upper() if tail else None
+    if re.match(r"^w\d+$", low):
+        return "openalex:" + s.upper()
+    if low.startswith("arxiv:"):
+        base = arxiv_split(s[6:].strip())[0]
+        return "arxiv:" + base if base else low
+    m = re.match(r"^ssrn[:\s]\s*(\d+)$", low)
+    if m:
+        return "doi:10.2139/ssrn." + m.group(1)
+    doi = clean_doi(s)
+    if doi:
+        return canonical_doi_id(doi)
+    if "://" in s:
+        i = id_from_url(s)
+        if i:
+            return i
+    base = arxiv_split(s)[0]
+    if base:
+        return "arxiv:" + base
+    return low
+
+
+def same_work(ids_a, ids_b):
+    """True when two identifier sets share at least one normalized identifier.
+
+    Pure; no request. Each argument is an iterable of identifiers (or one
+    string). An intersection is the identifier test for 'the same work':
+    confirm it with the authors before merging two ledger rows. Disjoint
+    sets prove nothing either way; a title match alone is only a candidate.
+    """
+    def norm(ids):
+        if isinstance(ids, str):
+            ids = [ids]
+        return set(n for n in (normalize_id(i) for i in (ids or ())) if n)
+    return bool(norm(ids_a) & norm(ids_b))
 
 
 def id_from_pid(scheme, value):
@@ -655,6 +738,7 @@ class Resolver(object):
         self.doi = None
         self.cid = None
         self.query_title = None
+        self.followed = set()
 
     def _call(self, provider, purpose, url, parser, expect="json"):
         att, payload = self.client.get(provider, purpose, url, expect)
@@ -695,7 +779,8 @@ class Resolver(object):
                    "https://api.openalex.org/works/doi:%s?select=%s" % (q, OA_FIELDS), parse_openalex_work)
         oa = [r for r in self.records if r.provider == "openalex"]
         if oa and self.cid not in oa[-1].ids:
-            self.notes.append("OpenAlex returned a work whose DOI differs from the query; kept separate.")
+            self.notes.append("OpenAlex files the queried DOI under a work with another DOI; it is joined "
+                              "to the queried work only through a shared or linked identifier.")
         self._call("openaire", "research product by DOI pid",
                    "https://api.openaire.eu/graph/v4/research-products?filter=" +
                    urllib.parse.quote("pids.value:" + doi, safe=":/"),
@@ -720,26 +805,54 @@ class Resolver(object):
                    urllib.parse.quote(title), parse_crossref_list)
 
     def follow(self):
-        """Fetch explicit SSRN DOIs and arXiv ids linked from the matched records."""
-        have = set()
+        """Fetch the SSRN DOIs, arXiv ids and published DOIs linked from the
+        matched records, so the same records are held whichever version the
+        lookup began from. Two rounds at most; each identifier is asked once."""
+        for _ in range(2):
+            if not self._follow_once():
+                break
+
+    def _follow_once(self):
+        have = set(self.followed)
+        if self.cid:
+            have.add(self.cid)  # already asked by DOI
         for r in self.records:
             if r.provider in ("crossref", "arxiv"):
                 have |= r.ids
         want = []
-        for r in self._seed_records():
+        for r in self._linked_records():
             cand = r.ids | r.links | set(work_key(v["version_id"]) for v in r.versions)
             for i in sorted(cand):
-                if i not in have and i not in want and (ssrn_number(i) or i.startswith("arxiv:")):
+                if i not in have and i not in want and (
+                        ssrn_number(i) or i.startswith("arxiv:") or is_published_doi(i)):
                     want.append(i)
-        for i in [i for i in want if ssrn_number(i)][:MAX_FOLLOW]:
+        ssrn = [i for i in want if ssrn_number(i)][:MAX_FOLLOW]
+        pub = [i for i in want if is_published_doi(i)][:MAX_FOLLOW]
+        arx = [i for i in want if i.startswith("arxiv:")][:MAX_FOLLOW]
+        self.followed.update(ssrn + pub + arx)
+        for i in ssrn:
             self._call("crossref", "follow SSRN DOI",
                        "https://api.crossref.org/works/10.2139/ssrn." + ssrn_number(i), parse_crossref_work)
-        arx = [i[len("arxiv:"):] for i in want if i.startswith("arxiv:")][:MAX_FOLLOW]
+        for i in pub:
+            self._call("crossref", "follow linked DOI",
+                       "https://api.crossref.org/works/" + urllib.parse.quote(i[4:], safe="/"),
+                       parse_crossref_work)
         if arx:
             self._call("arxiv", "follow arXiv id",
                        "https://export.arxiv.org/api/query?id_list=%s&max_results=%d"
-                       % (",".join(urllib.parse.quote(a, safe="./") for a in arx), len(arx)),
+                       % (",".join(urllib.parse.quote(a[len("arxiv:"):], safe="./") for a in arx), len(arx)),
                        parse_arxiv, expect="xml")
+        return bool(ssrn or pub or arx)
+
+    def other_titles(self, asked):
+        """Titles the indexes hold for linked versions of the work, other than
+        the one already searched: at most two, in a fixed order."""
+        done = set(norm_title(t) for t in asked if t)
+        out = {}
+        for r in sorted(self._linked_records(), key=lambda r: PROVIDER_RANK.get(r.provider, 9)):
+            if r.provider in ("crossref", "datacite", "arxiv") and r.ntitle and r.ntitle not in done:
+                out.setdefault(r.ntitle, r.title)
+        return [out[k] for k in sorted(out)][:2]
 
     # -- grouping
 
@@ -750,6 +863,21 @@ class Resolver(object):
                 return seeds
         q = norm_title(self.query_title)
         return [r for r in self.records if q and r.ntitle == q]
+
+    def _linked_records(self):
+        """Seed records plus every record joined to them through a shared or
+        linked identifier (never through a title)."""
+        pool = list(self._seed_records())
+        rest = [r for r in self.records if not any(r is p for p in pool)]
+        grew = True
+        while grew:
+            grew = False
+            for r in list(rest):
+                if any(p.ids & r.ids or p.ids & r.links or r.ids & p.links for p in pool):
+                    pool.append(r)
+                    rest.remove(r)
+                    grew = True
+        return pool
 
     def seed_title(self):
         seeds = sorted(self._seed_records(), key=lambda r: PROVIDER_RANK.get(r.provider, 9))
@@ -855,12 +983,24 @@ class Resolver(object):
             if self.want_abstract:
                 v["abstracts"] = abstracts
             vlist.append(v)
-        ids = sorted(set().union(*[r.ids for r in recs]))
-        if match == "doi":
-            wid = self.cid
-        else:
-            dois = sorted(i for i in best.ids if i.startswith("doi:") or i.startswith("arxiv:"))
-            wid = dois[0] if dois else sorted(best.ids)[0]
+        # Every identifier of the work: record ids, identifiers the records link
+        # to as versions, and the identifiers of the listed versions.
+        idset, hints = set(), {}
+        for r in recs:
+            idset |= r.ids | r.links
+        for v in vlist:
+            k = work_key(v["version_id"])
+            if not k.startswith("url:"):
+                idset.add(k)
+                hints.setdefault(k, []).extend([v.get("kind"), v.get("version_label")])
+        ids = sorted(idset)
+        wid = canonical_id(ids, hints)
+        # Title, authors and year come from the record that carries the canonical
+        # id, so they do not change with the version the lookup began from.
+        canon = sorted([r for r in recs if wid in r.ids and r.title],
+                       key=lambda r: PROVIDER_RANK.get(r.provider, 9))
+        head = canon[0] if canon else best
+        ctitle = head.title or best.title
         work_abstracts = []
         for r in recs:
             for prov, (text, scope) in sorted(r.work_abstracts.items()):
@@ -872,9 +1012,10 @@ class Resolver(object):
             "work_id": wid,
             "match": match,
             "ambiguous": False,
-            "title": best.title,
-            "authors": best.authors[:12],
-            "year": best.year,
+            "title": ctitle,
+            "canonical_title": ctitle,
+            "authors": (head.authors or best.authors)[:12],
+            "year": head.year or best.year,
             "ids": ids,
             "match_basis": list(dict.fromkeys(list(extra_basis) + best.basis)),
             "records": [{"provider": r.provider, "ids": sorted(r.ids)} for r in recs],
@@ -926,6 +1067,8 @@ def resolve(client, doi=None, title=None, want_abstract=False):
         r.follow()
         if seed_t:
             r.ssrn_title(seed_t)
+            for t in r.other_titles([seed_t]):  # a version indexed under another title
+                r.ssrn_title(t)
         elif title:  # the DOI gave no record: fall back to the caller's public title
             r.by_title(title)
             r.follow()

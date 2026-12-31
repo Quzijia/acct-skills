@@ -7,6 +7,17 @@ Research、Journal of Accounting and Economics 的会计研究选题。技能是
 Markdown 文件，Claude、GPT、Gemini 或任何能读文件的智能体都可以使用。可以用
 English、简体中文或繁體中文提问，回答会使用相同的语言。
 
+## 快速开始
+
+```text
+git clone https://github.com/Quzijia/acct-skills
+cd acct-skills
+python tools/acct_skills.py install --agent claude     # 或 codex、gemini、--target <技能目录>
+```
+
+没有 git？等仓库的 Releases 页面发布 `acct-skills-<版本>.zip` 后下载解压，运行同一条安装命令并加上 `--mode copy`。
+然后开启新会话，直接问“这个选题值得做吗？”。随口一问会得到简短回答：先说该做什么，再给结论和下一步检查。
+
 ## 可以问什么
 
 | 你说 | 技能 | 你得到 |
@@ -49,9 +60,9 @@ python tools/acct_skills.py install --agent claude
 
 | 智能体 | 命令 | 得到什么 |
 |---|---|---|
-| Claude Code 插件 | `/plugin marketplace add <owner>/<repo>`，然后 `/plugin install acct-skills@acct-skills` | 全部七个技能，以 `/acct-skills:acct-idea-reviewer` 等形式调用 |
-| Codex 插件 | `codex plugin marketplace add <owner>/<repo>`，然后在插件目录中安装“Accounting Research Skills” | `skills/` 中的七个技能，名称带前缀：显式调用请写 `$acct-skills:acct-idea-reviewer`（在 Codex CLI 0.180.0 的测试中，短名称 `$acct-idea-reviewer` 没有调起技能）；直接用自然语言提问仍会按描述自动选用技能 |
-| Gemini CLI 扩展 | `gemini extensions install https://github.com/<owner>/<repo>` | `skills/` 中的七个技能，并把 `GEMINI.md` 作为上下文加载 |
+| Claude Code 插件 | `/plugin marketplace add Quzijia/acct-skills`，然后 `/plugin install acct-skills@acct-skills` | 全部七个技能，以 `/acct-skills:acct-idea-reviewer` 等形式调用 |
+| Codex 插件 | `codex plugin marketplace add Quzijia/acct-skills`，然后在插件目录中安装“Accounting Research Skills” | `skills/` 中的七个技能，名称带前缀：显式调用请写 `$acct-skills:acct-idea-reviewer`（在 Codex CLI 0.180.0 的测试中，短名称 `$acct-idea-reviewer` 没有调起技能）；直接用自然语言提问仍会按描述自动选用技能 |
+| Gemini CLI 扩展 | `gemini extensions install https://github.com/Quzijia/acct-skills` | `skills/` 中的七个技能，并把 `GEMINI.md` 作为上下文加载 |
 
 从你自己的克隆安装插件时，先生成一份干净副本，这样插件缓存不会收到你的私有文件
 （领域画像、追踪记录、收件箱、工作目录）：
@@ -65,6 +76,9 @@ codex plugin add acct-skills@acct-skills
 ```
 
 不要把工作副本本身添加为插件市场。如果已经注册了名为 `acct-skills` 的市场（例如来自 GitHub），先移除它。
+
+不支持 `npx skills add` 这类通用安装器：它们只复制七个技能目录，会漏掉 `exemplars/`、`monitor/` 和 `profile/`。
+`python tools/acct_skills.py doctor --target <目录>` 会报告这种状态，并给出修复用的安装命令。
 
 插件和扩展是只读副本，每次更新都会被替换，所以写在技能旁边的内容会丢失：领域画像、
 追踪记录和保存的工作。适合试用。日常使用请克隆仓库并运行上面的安装器，它把技能链接到
@@ -96,7 +110,11 @@ Linux 上会打印一行 cron 配置供你添加）。
 ## 按你的领域调整
 
 仓库中发布的范围（`skills/acct-common/references/research-scope.md`）是中性的：任何会计领域、
-公开数据、TAR/JAR/JAE。要让技能适配你的领域，把你领域的论文交给 `acct-field-adapter`
+公开数据、TAR/JAR/JAE。适配你的领域有三种方式，从轻到重：
+
+- **只管这一次：** 在提问里直接说，例如“这次我做 A 股审计，偏档案研究，只用公开公告，不假设我有 CSMAR、CNRDS 或 WRDS。无须保存画像。”不会写入任何文件。
+- **快速画像，不用论文：** 说“快速画像”。只问三个问题：领域和方法、你能用的数据库、目标期刊和市场。审计、税务、管理会计、财务报告、实验研究都有起步模板。写明能用的数据库后，评审不再把数据得分限制在 3 分。
+- **用论文建立画像：** 把你领域的论文交给 `acct-field-adapter`
 （PDF 放在 `skills/exemplars/inbox/`，或在聊天中上传）。它为每篇论文写一张卡片，并在 `skills/profile/`
 中生成领域画像；该目录被 git 忽略，不会发布。每个技能在默认范围之后加载这份画像。
 
@@ -104,6 +122,8 @@ Linux 上会打印一行 cron 配置供你添加）。
 - 画像可以改变范围、例子、主题群、期刊和追踪词，不会改变证据规则、淘汰测试、评分维度、
   权重和区间。
 - `python tools/acct_skills.py profile status` 查看；`profile reset` 删除并恢复默认。
+- 你自己的论文卡片存放在 `skills/profile/cards/`，有独立的索引，更新时会保留；内置范例卡片只读。
+  `python tools/acct_skills.py cards --query 关键词` 同时列出两类卡片；`cards --export 目录` 导出你自己的卡片。
 
 ## 论文获取与可选连接器
 
@@ -158,7 +178,7 @@ work/                       保存的选题卡片与评审（不会提交）
 
 ## 已知局限
 
-- **校准样本少。** 评审的高分锚点基于七篇已发表论文，其中四篇来自同一期刊。
+- **校准样本少。** 评审的高分锚点基于七篇已发表论文，其中四篇来自同一期刊，全部是档案研究；没有税务、实验或分析式研究的锚点。人工标注只来自一位研究者。
 - **JAE 的范围取自出版商目录页。** 作者指南的内容来自所有者提供的摘要，未直接读取。
 - **评估有限。** 弱选题案例是人工构造的，而且比已发表论文的案例短；强选题案例同时也是评分标准的锚点，
   所以仅凭“分得开”还不足以说明判断力。见 `evaluation/results.md`。

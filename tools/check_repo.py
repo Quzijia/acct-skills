@@ -38,7 +38,9 @@ EMAIL_OK_ADDRESSES = ("noreply@anthropic.com",)
 # A domain is allowed exactly or as a subdomain (at a dot boundary).
 EMAIL_OK_DOMAINS = ("users.noreply.github.com", "example.com", "example.org")
 LOCAL = re.compile(r"(?i)\b[a-z]:[\\/](?:users|myfiles)[\\/]|(?<![\w.-])/(?:Users|home)/[a-z0-9_.-]+/")
-ACCOUNT = re.compile(r"github\.com/(?!<owner>)([A-Za-z0-9_-]+)/acct-skills")
+# The repository's own public address is allowed (owner decision, 2026-12-31);
+# any other named account in a repository address is reported.
+ACCOUNT = re.compile(r"github\.com/(?!<owner>|Quzijia/)([A-Za-z0-9_-]+)/acct-skills")
 TEXT = {".md", ".py", ".yaml", ".yml", ".json", ".txt", ".toml", ""}
 MANIFESTS = (
     ".claude-plugin/plugin.json",

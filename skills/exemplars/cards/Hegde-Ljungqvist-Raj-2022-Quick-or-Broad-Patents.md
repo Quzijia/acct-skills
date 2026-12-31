@@ -55,3 +55,7 @@ Starts from theory's two levers, then says what empirical work has ignored. Expl
 - Wherever cases are assigned to reviewers with persistent habits, the same design may work: securities-regulator reviewers of filings, tax auditors, bankruptcy judges, audit-inspection teams. Several of these have been used, so search first.
 - The "own effect plus effect on rivals" structure is a strong way to enlarge a contribution.
 - Timing versus content of a regulatory decision as two separate treatments.
+
+## Notes added later
+
+- 2026-12-31, human label (one researcher reviewing this card as an idea proposed today; an opinion, not a fact about the paper): Corporate innovation is also an important accounting and finance topic; a low journal-fit reading undersells it.

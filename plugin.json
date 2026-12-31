@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "acct-skills",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Accounting research skills for TAR, JAR and JAE"
 }

@@ -82,6 +82,14 @@ directly.
 - Records join one work only through a shared or linked identifier, or the
   same normalized title plus a matching author. A same-title record
   without that link, or a similar title, stays a separate lead.
+- Identity: `work_id` and `canonical_title` are the same whichever version
+  the lookup starts from: the published DOI (not SSRN, arXiv or another
+  preprint) when one is linked, else the lowest-sorting identifier. `ids`
+  (JSON, and the `ids:` line of the text output) lists every identifier
+  found: journal DOI, SSRN DOI, arXiv id, OpenAlex id. `query` shows what
+  was asked. Save the whole `ids` set, never one key. Two saved sets are
+  the same work when they intersect (`same_work(ids_a, ids_b)` in
+  `../scripts/open_version_core.py`), confirmed by the authors.
 - Output: links are leads; nothing has been read. `access` is what the
   provider asserts, never checked. `--json` prints one object (schema
   `acct.paper-access/1`) with every attempt and its state (`metadata`,
@@ -138,6 +146,17 @@ Rules:
   location. The limits in `paper-access.md` section 5 apply.
 - Record in the coverage block which papers were matched to an open
   version and which were not.
+
+## 2b. Chinese-language journals
+
+For an idea set in China, or when a close paper found is, also search the
+main Chinese accounting, economics and management journals; the route and
+its limits are in `../../acct-common/references/paper-access.md`, section 3.
+Report papers with their original titles, or write "Chinese-language
+journals not searched". The Chinese and the English abstract of one article
+can disagree (for example on the first year of the sample). Record both
+with their sources and follow the article body; a card or a table row built
+from one abstract alone says which one.
 
 ## 3. Conference programmes
 
@@ -207,3 +226,13 @@ Rules:
 - Prefer the journal's version, then SSRN, then authors' pages.
 - Citation counts and journal names establish identity, not findings.
 - Exclude sources with no identifiable authors, outlet or stable link.
+- Label every row of the closest-work table with its outlet tier: `target
+  journal` (TAR, JAR, JAE) / `other field journal` / `other journal` /
+  `working paper or preprint` / `thesis or proceedings` (defined in
+  `closest-work-table.md`). Searches on China and AI topics return many
+  preprint-server and lower-tier journal hits beside the relevant papers;
+  the label shows the reader what kind of prior work each is.
+- Any outlet still counts for overlap. A preprint, a thesis or a paper in a
+  journal the field rarely reads that answers the question is reported as
+  fully as a target-journal article; the tier never lowers or raises the
+  overlap level, and it is not a reason to leave a paper out of the table.

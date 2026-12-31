@@ -94,8 +94,11 @@ construct or the setting) and has not been read in the relevant part.
   searched` or `searched` that still carries one is treated as undecided on
   contribution.
 - A title match warrants investigation. A close abstract warrants a
-  provisional warning. Only a paper read in the relevant part can settle
-  the overlap either way.
+  provisional warning. When a complete abstract itself states the same
+  question, setting, design and result, say "probably answered (from
+  abstract; confirm by reading)" and advise pausing data collection until
+  it is read. Only a paper read in the relevant part can settle the overlap
+  either way.
 - When a paper appears after the last search (for example in a monitor
   report), refresh the affected comparison before relying on the old label.
 - A monitor scan that found nothing does not raise the coverage level.

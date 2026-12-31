@@ -1,4 +1,4 @@
 interface:
   display_name: "ACCT Field Adapter"
-  short_description: "Build a private field profile from supplied papers."
-  default_prompt: "Use $acct-field-adapter to build a field profile from the papers I supply; show it before writing."
+  short_description: "Set a quick field profile from three questions, or build one from supplied papers."
+  default_prompt: "Use $acct-field-adapter to set a quick profile from three questions, or build a field profile from the papers I supply; show it before writing."

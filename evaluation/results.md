@@ -563,6 +563,50 @@ profile, the rules and the reviewer all changed.
   cannot be assessed"; the exemplar comparison for cases restated from
   exemplar cards; `reformulate` against `abandon`.
 
+## Blind run on the 0.8.0 rules (2026-12-31)
+
+Rules revised from an external fix list, an external Chinese-language
+review and one researcher's labels on the exemplar set (see the end of
+`cases.md`). Prompts from `build_blind.py` (seed 20270101), public profile,
+one fresh Claude agent, no searching, no one to answer questions; rows
+checked (22 rows, no errors), locked, then joined to the key. Same profile
+and tools as the 0.7.0 run; rules and reviewer differ.
+
+| Group | Weighted scores | Final verdicts |
+|---|---|---|
+| Strong, the rubric's anchors (S1 to S7) | 4.10 to 4.40 | 7 `develop` |
+| Tier (T1, T2) | 3.30, 3.15 | 2 `pivot-with-rescue-route` |
+| Weak, synthetic (W1 to W7) | 1.95 to 2.65 | 6 `reformulate`, 1 `abandon` |
+| Held-out published (HO1 to HO6) | 3.56 to 4.25 | 2 `develop`, 2 `revise`, 2 `incomplete` |
+
+- All seven anchors reached `develop`. S2 moved from `revise` (identification
+  2 in every earlier run) to `develop` at 4.10 with identification 3: this
+  reviewer read the cross-country design one level more generously. It is a
+  band-edge case and the stability line says so.
+- T2 returned to `pivot-with-rescue-route` (3.15; it was 2.95 under the
+  0.7.0 fit rule). The softened journal-fit rule did what the human label
+  asked: fundamentals-based research is not marked down for lacking a
+  disclosure channel.
+- `incomplete` fell from three held-out cases to two: one thin case was
+  scored with its tension marked "inferred by reviewer" and a provisional
+  band, as the new rule intends.
+- Nine of the 22 verdicts carry a band-edge line; the rest are stable.
+- The run could not apply "Topic today": with no search and recognition
+  barred, the reviewer had no admissible basis to call a restated published
+  idea dated. The three exemplar papers the labeller would pivot today
+  therefore still score as `develop`. That gap is by construction in a
+  blind, no-search run, and is the main thing a searched run should test.
+- Fixed after the run: confidence no longer comes out lower for an idea
+  built on a rule or event than for one with no event when searching is
+  not allowed.
+- Open points the reviewer raised, not changed: contribution 5 is easy to
+  reach before a search; an unnamed data source and the data cap; when a
+  named construct with no proxy is `incomplete`; `reformulate` against
+  `abandon`; the background-knowledge cap wording; the stability field
+  holds one direction.
+- Not run: the 17 new regression cases (C1 to C8, Q1a, Q1b, E1, A1, P1, D1,
+  D2, V1, V2) and F1, F2.
+
 ## Overall
 
 - The reviewer separates published top-three ideas from synthetic weak ideas

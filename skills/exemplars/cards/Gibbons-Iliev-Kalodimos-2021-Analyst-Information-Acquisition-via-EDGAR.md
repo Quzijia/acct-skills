@@ -54,3 +54,7 @@ Names the black box, says the paper opens it, then poses three questions and ans
 - The same identification of users works for any group with registered address blocks. Many groups have been studied already, so search first.
 - Pairs naturally with the taxi-ride paper in this set: public filings and private meetings as complements.
 - Question raised by the complexity papers: do analysts read more filings for complex firms, and does it help less?
+
+## Notes added later
+
+- 2026-12-31, human label (one researcher reviewing this card as an idea proposed today; an opinion, not a fact about the paper): As an idea proposed today the labeller would pivot, not revise: the method (who reads which filing, and when) is the part to keep; what it is used to study can change.

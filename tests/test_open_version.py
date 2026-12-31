@@ -502,6 +502,100 @@ class VersionsAndMatching(unittest.TestCase):
         self.assertEqual(recs[0].versions[0]["access"], "open")
 
 
+CAR_DOI = "10.1111/1911-3846.99001"      # invented identifiers for an invented two-version work
+WP_DOI = "10.2139/ssrn.4440001"
+CAR_TITLE = "Do Expanded Audit Reports Raise Fees?"
+WP_TITLE = "Expanded Audit Reports and Audit Fees: Early Evidence"
+
+
+def two_version_routes(relation=True):
+    """One work held as a journal article and an SSRN paper under another title.
+    OpenAlex files both under the journal DOI, as it does for merged works."""
+    journal = {"DOI": CAR_DOI, "type": "journal-article", "title": [CAR_TITLE], "author": AUTHORS,
+               "container-title": ["Contemporary Accounting Research"],
+               "published": {"date-parts": [[2025, 1]]}}
+    wp = {"DOI": WP_DOI, "type": "posted-content", "title": [WP_TITLE], "author": AUTHORS,
+          "created": {"date-parts": [[2021, 3, 20]]}}
+    if relation:
+        journal["relation"] = {"has-preprint": [{"id-type": "doi", "id": WP_DOI}]}
+        wp["relation"] = {"is-preprint-of": [{"id-type": "doi", "id": CAR_DOI}]}
+    oa = {"id": "https://openalex.org/W4400000001", "doi": "https://doi.org/" + CAR_DOI,
+          "title": CAR_TITLE.upper(), "publication_year": 2025,
+          "authorships": [{"author": {"display_name": "Ann Lee"}}],
+          "locations": [{"landing_page_url": "https://doi.org/" + CAR_DOI, "is_oa": False,
+                         "version": "publishedVersion"},
+                        {"landing_page_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4440001",
+                         "is_oa": True, "version": "submittedVersion"}]}
+    return [
+        ("api.crossref.org/prefixes", jraw(cr_list([]))),
+        ("api.crossref.org/works/" + CAR_DOI, jraw({"status": "ok", "message": journal})),
+        ("api.crossref.org/works/" + WP_DOI, jraw({"status": "ok", "message": wp})),
+        ("api.openalex.org", jraw(oa)),
+        ("api.openaire.eu", jraw({"results": []})),
+    ]
+
+
+class StableWorkIdentity(unittest.TestCase):
+    def resolve(self, doi, relation=True):
+        fake = FakeHTTP(two_version_routes(relation))
+        code, res, _ = run_json(["--doi", doi], fake)
+        self.assertEqual((code, res["outcome"]), (0, "complete"), res["attempts"])
+        self.assertEqual(len(res["works"]), 1)
+        self.assertTrue(fake.hosts() <= net.VETTED_HOSTS, fake.hosts())
+        return res, fake
+
+    def test_same_identity_from_either_doi(self):
+        for relation in (True, False):  # with and without Crossref's own version links
+            a, _ = self.resolve(CAR_DOI, relation)
+            b, fake = self.resolve(WP_DOI, relation)
+            wa, wb = a["works"][0], b["works"][0]
+            expected = ["doi:" + CAR_DOI, "doi:" + WP_DOI, "openalex:W4400000001"]
+            self.assertEqual(wa["ids"], expected)
+            self.assertEqual(wb["ids"], expected)
+            self.assertEqual(wa["work_id"], "doi:" + CAR_DOI, "the published DOI is the work id")
+            self.assertEqual(wb["work_id"], wa["work_id"])
+            self.assertEqual(wa["canonical_title"], CAR_TITLE)
+            self.assertEqual(wb["canonical_title"], wa["canonical_title"])
+            self.assertEqual((wb["title"], wb["year"]), (wa["title"], wa["year"]))
+            self.assertEqual(a["query"]["doi"], CAR_DOI)
+            self.assertEqual(b["query"]["doi"], WP_DOI, "query keeps what was asked")
+            self.assertTrue(core.same_work(wa["ids"], wb["ids"]))
+            self.assertTrue(any("works/" + CAR_DOI in u for u in fake.calls),
+                            "the linked published DOI is fetched when the lookup starts from SSRN")
+
+    def test_text_output_lists_all_identifiers_on_one_line(self):
+        code, out, _ = run(["--doi", WP_DOI], FakeHTTP(two_version_routes()))
+        self.assertEqual(code, 0)
+        self.assertIn("  id: doi:" + CAR_DOI + "\n", out)
+        self.assertIn("  ids: doi:%s, doi:%s, openalex:W4400000001\n" % (CAR_DOI, WP_DOI), out)
+        self.assertIn("open_version: doi " + WP_DOI, out)
+
+    def test_canonical_id_rule(self):
+        ssrn, arx, pub = "doi:10.2139/ssrn.5", "arxiv:2512.19705", "doi:10.1111/1911-3846.99001"
+        self.assertEqual(core.canonical_id([ssrn, "openalex:W1", pub, arx]), pub)
+        self.assertEqual(core.canonical_id([ssrn, "openalex:W1", arx]), arx, "no published DOI: lowest-sorting")
+        self.assertEqual(core.canonical_id(["openalex:W1", ssrn]), ssrn)
+        self.assertEqual(core.canonical_id(["doi:10.9999/z", "doi:10.9999/a"]), "doi:10.9999/a")
+        self.assertEqual(core.canonical_id(["doi:10.9999/pre", "doi:10.9999/z"],
+                                           {"doi:10.9999/pre": ["posted content"]}), "doi:10.9999/z")
+        self.assertFalse(core.is_published_doi("doi:10.3386/w31234"))
+        self.assertIsNone(core.canonical_id([]))
+
+    def test_same_work(self):
+        journal = ["doi:" + CAR_DOI, "openalex:W4400000001"]
+        self.assertTrue(core.same_work(journal, ["doi:" + WP_DOI, "openalex:W4400000001"]))
+        self.assertFalse(core.same_work(journal, ["doi:" + WP_DOI, "arxiv:2512.19705"]))
+        # the forms a ledger may hold are normalized before comparing
+        self.assertTrue(core.same_work(["https://doi.org/" + CAR_DOI.upper()], journal))
+        self.assertTrue(core.same_work("https://openalex.org/W4400000001", journal))
+        self.assertTrue(core.same_work(["ssrn:4440001"], ["https://ssrn.com/abstract=4440001"]))
+        self.assertTrue(core.same_work(["arXiv:2512.19705v2"], ["https://arxiv.org/abs/2512.19705"]))
+        self.assertTrue(core.same_work(["10.48550/arXiv.2512.19705"], ["2512.19705v1"]))
+        self.assertFalse(core.same_work([], journal))
+        self.assertFalse(core.same_work([None, ""], [None, ""]))
+        self.assertFalse(core.same_work(["Do Expanded Audit Reports Raise Fees?"], ["doi:" + CAR_DOI]))
+
+
 class OutputAndSafety(unittest.TestCase):
     def test_json_schema_fields(self):
         fake = FakeHTTP([

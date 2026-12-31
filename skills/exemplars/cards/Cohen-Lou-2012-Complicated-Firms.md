@@ -58,3 +58,9 @@ A one-line concept, then a memorable invented example (a chocolate, taco and lig
 - The pseudo-conglomerate construction transfers to any outcome: do auditors, lenders or managers of complex firms also react late to industry news?
 - Segment disclosure quality as a moderator: does finer or more reliable segment reporting shorten the delay?
 - Complexity as a cost of diversification links to the build-or-buy paper in this set.
+
+## Notes added later
+
+- 2026-12-31: Reading coverage was not recorded when this card was written. Treat the findings as taken from the paper but with the sections read unknown.
+
+- 2026-12-31, human label (one researcher reviewing this card as an idea proposed today; an opinion, not a fact about the paper): As an idea proposed today the labeller would pivot, not develop: the test design is ingenious and worth borrowing to build other topics.

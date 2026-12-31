@@ -59,7 +59,7 @@ keyword match is loose: most hits are irrelevant, and narrow topics such as
 Chinese state-owned enterprises are poorly covered. Treat it as a first
 screen, not as coverage.
 
-Also relevant for the owner's clusters, depending on topic: Journal of
+Also relevant for the scope's or the profile's clusters, depending on topic: Journal of
 Financial Economics, Review of Financial Studies, Journal of Finance, Research
 Policy, Journal of Management Accounting Research.
 
@@ -131,3 +131,11 @@ Prefer the journal page, the authors' own working paper, or an institutional
 repository. Treat blog summaries, press releases and aggregator pages as
 pointers, not evidence. Do not cite a paper's findings from a third-party
 summary without saying so.
+
+Give each reported paper its outlet tier: `target journal` (TAR, JAR, JAE) /
+`other field journal` / `other journal` / `working paper or preprint` /
+`thesis or proceedings`, as defined in
+`../../acct-literature-searcher/references/closest-work-table.md`. Scans on
+China and AI topics return many preprint-server and lower-tier journal
+hits. A paper in any outlet still counts for overlap; the tier only tells
+the researcher what kind of prior work it is.

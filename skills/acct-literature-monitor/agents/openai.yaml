@@ -1,4 +1,4 @@
 interface:
   display_name: "ACCT Literature Monitor"
   short_description: "Track new accounting research over time."
-  default_prompt: "Apply $acct-common, then use $acct-literature-monitor to scan for new work in the chosen window, grade overlap, save a dated report and update the seen list."
+  default_prompt: "Apply $acct-common, then use $acct-literature-monitor to scan for new work in the chosen window, grade overlap, save a dated report and update the seen list, or return a portable record when nothing can be saved."

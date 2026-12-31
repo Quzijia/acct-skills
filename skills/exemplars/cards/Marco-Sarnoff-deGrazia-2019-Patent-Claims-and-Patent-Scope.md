@@ -54,3 +54,7 @@ Establishes that everyone agrees breadth matters and that nobody measures it dir
 - A pattern more than a topic: build and validate a simple text-based measure of something everyone discusses and nobody measures, and release the data. The generative AI paper in this set does the same for accounting.
 - Accounting analogues of "before and after review" text: draft versus final filings, comment-letter rounds, audit-report revisions.
 - Breadth of patent protection as a determinant of disclosure or of intangible valuation.
+
+## Notes added later
+
+- 2026-12-31, human label (one researcher reviewing this card as an idea proposed today; an opinion, not a fact about the paper): Innovation is a currently active topic.

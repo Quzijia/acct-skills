@@ -183,7 +183,10 @@ a restatement of an assumption?
 Contemporary Accounting Research and Review of Accounting Studies are the
 fallback outlets when an idea is sound but its contribution or scope is
 smaller than the top three require. Name them only when advising on a
-fallback; their policies were not read for this file.
+fallback; their policies were not read for this file. A field profile may
+list its own fallback outlets (tax, auditing, behavioral and managerial
+researchers use others); when it does, the profile's list governs. Do not
+describe an outlet's policy from memory.
 
 ## Gaps in the exemplar set
 

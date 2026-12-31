@@ -5,8 +5,11 @@
         [--include-regression] [--profile evaluation/profiles/public.json]
 
 Reads `evaluation/cases.md` and exports the scoring cases (S, T, W, HO);
-`--include-regression` adds the regression cases (G, L, R, H and the others
-in that section).
+`--include-regression` adds the regression cases: every case under a
+"Regression" heading (G, L, R, H, W4a to W4c, F, M, the reviewer-rule
+cases Q, E, A, P, D and V, and the Chinese-language request cases C1 to
+C8). A regression case never enters a scoring export, and a case ID with a
+regression prefix placed under a scoring heading stops the build.
 
 Kept for a scoring case: question through target, in file order, including
 any "Builds on" field, the stated prior and every explicit gap. Kept for a
@@ -25,7 +28,7 @@ word count, digests) goes to `--key-out`, which must not lie inside
 `--out`. The profiles the prompts name are copied to `--out/profiles/`.
 
 Prints word counts per group (field labels excluded, hyphenated compounds
-one word) and whether length alone separates the synthetic cases from the
+one word, each Chinese character one word) and whether length alone separates the synthetic cases from the
 published ones. Standard library only.
 """
 import argparse
@@ -75,7 +78,11 @@ LEAK_SCORING = LEAK_UNIVERSAL + (
     r"\b[Aa]bstract\b", r"\b[Aa]rticle\b", r"\b[Pp]ublished\b", r"[Ww]orking[- ]paper", r"\bblog\b",
     r"[Dd]issertation", r"Review of Accounting Studies", r"finance journal", r"\bthe authors\b",
     r"[Ee]xemplar", r"[Cc]alibration", r"[Ss]ynthetic", r"\brun \d\b", r"\bReading depth\b")
-CASE_REF = re.compile(r"\b(?:HO|[STWGLRHFM])\d+[a-z]?\b")
+# Case IDs that must not appear inside a prompt. The C prefix (the
+# Chinese-language request cases) is left out on purpose: scenarios quote
+# concern IDs such as C1 and C2.
+CASE_REF = re.compile(r"\b(?:HO|[STWGLRHFMQEAPDV])\d+[a-z]?\b")
+CJK = re.compile(r"[\u3400-\u9fff]")
 ID_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 
@@ -203,8 +210,17 @@ def neutralise(text):
 
 
 def word_count(fields):
-    """Words in field texts only (labels excluded); hyphenated compounds count once."""
-    return sum(1 for f in fields for tok in f[1].split() if re.search(r"[A-Za-z0-9]", tok))
+    """Words in field texts only (labels excluded); hyphenated compounds count
+    once and each Chinese character counts as one word."""
+    total = 0
+    for _, text in fields:
+        for tok in text.split():
+            han = len(CJK.findall(tok))
+            if han:
+                total += han + len(re.findall(r"[A-Za-z0-9]+", CJK.sub(" ", tok)))
+            elif re.search(r"[A-Za-z0-9]", tok):
+                total += 1
+    return total
 
 
 def find_leaks(case, fields, surnames):

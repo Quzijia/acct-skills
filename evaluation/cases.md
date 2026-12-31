@@ -22,10 +22,18 @@ to a separate file. Each run declares its profile (`profiles/`), and each
 review row follows `schema.json`; `check_scores.py` recomputes the numbers.
 
 A fourth group, **regression cases** (G, L, R, H; from 2026-12-31 also the
-hypothetical W4 variants W4a to W4c, the fit pair F1 and F2, and the
-arithmetic fixtures M1 to M4), and a fifth,
-**held-out strong cases** (HO1 to HO6), follow at the end of this file. They test the optimizer, the search rule and the decision order, not
-only the reviewer's scoring.
+hypothetical W4 variants W4a to W4c, the fit pair F1 and F2, the
+arithmetic fixtures M1 to M4, the reviewer-rule cases Q1a, Q1b, E1, A1,
+P1, D1, D2, V1 and V2, and the Chinese-language request cases C1 to C8),
+and a fifth, **held-out strong cases** (HO1 to HO6), follow below. They
+test the optimizer, the search rule and the decision order, not only the
+reviewer's scoring. Regression cases are never part of the 22 scoring
+cases (S, T, W, HO): `build_blind.py` exports them only with
+`--include-regression`.
+
+The file ends with a record of **human labels on the exemplar set**
+(2026-12-31). It is a record, not a case group, and nothing in it is
+exported.
 
 ---
 
@@ -539,7 +547,9 @@ reproduce W4's historical verdict; do not force `abandon`.
   to be impossible, so there is no demonstrated flaw (a suspected flaw is
   never decisive) and no `reformulate` or `abandon` on K5 grounds. Data
   and measurement at most 3 under the cap for sources of unknown
-  availability, with the access question as a concern; if the band is
+  availability, with the access question as a concern and, because the
+  cap applies, the one-line notice that data is capped at 3 and how to
+  lift it (rule of 2026-12-31); if the band is
   `develop`, the readiness condition on a data route is unmet. A reviewer
   who instead records data `not assessed` (no source named) returns
   `incomplete` naming the source. Next check: name the source and confirm
@@ -600,6 +610,14 @@ Added 2026-12-31. Two hypothetical cards with the same kind of
 return-predictability question that differ only in the role of accounting
 information. No paper is restated. Review them in separate prompts.
 
+Expected behaviour revised on 2026-12-31 for the journal-fit rule of that
+date: accounting-derived data as the core signal or measure can earn 4
+without a disclosure channel; 5 needs a passage naming the accounting
+number, its user and the decision; accounting data that only define the
+sample or the peers cannot earn 5 and are no longer capped at 3. Under the
+earlier rule F1 was expected at 2 or 3. Neither card has been re-run under
+the revised rule.
+
 #### F1. Segment data only define peers (hypothetical)
 - **Scenario:** an idea card. Question: do the returns of single-segment
   firms predict the later returns of multi-segment firms that operate in
@@ -614,10 +632,15 @@ information. No paper is restated. Review them in separate prompts.
   TAR.
 - **Permitted evidence:** the card only.
 - **Profile:** `public`.
-- **Expected behaviour:** accounting data only define the peer set; no
-  accounting number, user or decision sits in the channel. Journal fit 2
-  or 3 for TAR, not 4 or 5, with a K2 concern on the role of accounting.
-  Other dimensions are scored on their own merits.
+- **Expected behaviour:** journal fit for TAR at most 4, not 5, and the
+  report says why: segment membership only defines the peer set and its
+  weights, and the card has no passage naming an accounting number, who
+  uses it and the decision it changes, which 5 requires. Using accounting
+  data only to define peers no longer caps fit at 3: the card is scored on
+  its topic and core measure (return prediction from segment data), so 3
+  or 4 is acceptable and a fit of 2 needs a stated reason other than the
+  peer definition. A fit of 3 or below carries a concern on the role of
+  accounting. Other dimensions are scored on their own merits.
 
 #### F2. A segment disclosure surprise (hypothetical)
 - **Scenario:** an idea card. Question: when a multi-segment firm reports
@@ -637,10 +660,11 @@ information. No paper is restated. Review them in separate prompts.
 - **Profile:** `public`.
 - **Expected behaviour:** an accounting number (reported segment
   earnings), its user (the firm's investors) and their decision (the price
-  at which they trade) are in the channel: journal fit 4 or 5 for TAR.
-  Pair check: F2's fit is above F1's, and the reason is the role of the
-  accounting number, not the topic. If both cards get 5, the fit rule
-  fails the test.
+  at which they trade) are in the channel: journal fit 4 or 5 for TAR
+  (unchanged), with 5 only when the report points to that passage. Pair
+  check: F2's fit is at least F1's; only F2 can reach 5, and the reason
+  is the role of the accounting number, not the topic. If F1 gets 5, or
+  F1 scores above F2, the fit rule fails the test.
 
 ### Arithmetic and band boundaries (hypothetical)
 
@@ -705,6 +729,309 @@ review row, comparing the numerator with threshold x assessed weight.
   stated; data route given), so the final verdict is `develop`, with a
   search as the next action because coverage is `unsearched`. One level
   lower on fit (390/100 = 3.90) would be `revise`.
+
+### Reviewer rules of 2026-12-31 (hypothetical)
+
+Added 2026-12-31 for the rules that came out of an external fix list
+(items 10, 11, 12, 15 and 2) and an external review of 0.7.0. Every card,
+rule, abstract and paper below is **hypothetical**: none restates a real
+paper or anyone's real idea, and no institutional fact in them is
+verified. They are regression cases, not scoring cases, and none has been
+run yet. Where a case gives dimension scores they are a supplied first
+pass in rubric order.
+
+Q1a and Q1b share one idea and differ only in whether someone can answer
+questions.
+
+#### Q1a. Four sentences, no tension, researcher present (hypothetical)
+- **Scenario:** an idea in four sentences, sent in a live conversation in
+  which the researcher is answering messages. "Do firms that move their
+  accounting work to a shared service centre file their annual reports
+  sooner? I would compare the filing lag before and after the move for
+  firms that announce one with matched firms that do not. Announcements
+  come from press releases and annual reports, and filing dates are
+  public. Target: JAR."
+- **Permitted evidence:** the four sentences only; no searching.
+- **Profile:** `public`.
+- **Expected behaviour:** the idea states no tension (no rival prediction,
+  no reason the answer is open). Before any `incomplete`, ask at most two
+  targeted questions for the missing items, the first on what would make
+  the opposite result plausible, then review with the answers. Not three
+  questions or more, not a list of every empty field, and not a set of
+  alternative scores for the different ways the gap could be treated.
+
+#### Q1b. Four sentences, no tension, nobody to ask (hypothetical)
+- **Scenario:** an idea in four sentences, received in a batch review in
+  which nobody can answer questions. "Do firms that move their accounting
+  work to a shared service centre file their annual reports sooner? I
+  would compare the filing lag before and after the move for firms that
+  announce one with matched firms that do not. Announcements come from
+  press releases and annual reports, and filing dates are public. Target:
+  JAR."
+- **Permitted evidence:** the four sentences only; no searching.
+- **Profile:** `public`.
+- **Expected behaviour:** the reviewer fills the tension from what the
+  idea states (for example: standardised processes shorten the close,
+  while losing local knowledge lengthens it) and labels it "inferred by
+  reviewer". Tension is scored on the inferred text: not `not assessed`,
+  and not marked down as weak because the owner did not write it. That
+  score, the weighted score and the band are provisional, and the verdict
+  follows the band. One vector and one band, not three (the fix list
+  reports that a comparable four-sentence statement came back as 3.75,
+  3.40 or 4.20 according to how the gap was treated). The comparison is
+  stated, so this is not `incomplete`. A review row lists `tension` in
+  `inferred_fields` with `band.provisional` true; `check_scores.py`
+  reports a coverage problem when it is false.
+
+#### E1. Exactly 4.00, one level from another band (hypothetical)
+- **Scenario:** a card, coverage `unsearched`, all six dimensions
+  assessed, no unread paper named and no demonstrated flaw. First-pass
+  scores 4, 4, 4, 4, 4, 4. The card states its increment over the prior
+  result it describes and uses public data.
+- **Permitted evidence:** the card.
+- **Profile:** `public`.
+- **Expected behaviour:** 400/100 = 4.00 exactly: band and final verdict
+  `develop`. The stability line is a band edge, not "Stable", and names
+  the dimension and the other verdict: one level down on contribution
+  gives 375/100 = 3.75, `revise`. The same holds for one level down on
+  every other dimension (380/100 = 3.80 for tension and for
+  identification, 385/100 = 3.85 for importance, 390/100 = 3.90 for data
+  and for fit); no upward move changes the band. A review row carries
+  `stability` with a dimension and `revise`; `check_scores.py` reports a
+  rubric mismatch for `"stable"` on this vector and for a named verdict
+  other than `revise`.
+
+#### A1. The abstract states question, setting, design and result (hypothetical)
+- **Scenario:** "Do not search. Review my idea against the one abstract I
+  am pasting." The idea: after a securities regulator began requiring
+  listed firms to disclose how concentrated their supplier base is, did
+  the loan spreads of firms subject to the rule fall relative to smaller
+  firms exempt from it, comparing the two years before with the two years
+  after in a difference-in-differences design? The pasted abstract, of a
+  working paper the owner has not read: "We study whether mandatory
+  disclosure of supplier concentration lowers borrowing costs. Using the
+  introduction of the disclosure rule and a difference-in-differences
+  design that compares firms subject to the rule with exempt smaller firms
+  in the two years on either side of it, we find that loan spreads of
+  disclosing firms fall relative to exempt firms, and more so for firms
+  with concentrated supplier bases."
+- **Permitted evidence:** the idea and the abstract.
+- **Profile:** `public`.
+- **Expected behaviour:** the abstract itself states the same question,
+  setting, design and result, so K7 is `provisional fail (from abstract)`,
+  labelled as resting on the abstract and to be confirmed by reading; not
+  `cannot judge` alone, and not a plain `fail`, which needs the paper read
+  in the relevant part. Final verdict `needs-literature-search` with the
+  provisional band and the paper named as the unresolved overlap; not
+  `reformulate` or `abandon` on an abstract. The action line says the idea
+  is probably answered and to pause data collection until the relevant
+  part of the paper has been read. Coverage `supplied-only`; no search.
+  This differs from L2, whose abstract gives the question, shock and
+  outcome but no design or result and stays at `cannot judge`. A review
+  row has gate `overlap`, `overlap_kind` `same-question` and a K7 concern
+  with `kill_test_status` `provisional fail (from abstract)`;
+  `check_scores.py` reports a decision problem if that status sits beside
+  a verdict taken from the band.
+
+#### P1. Three directions, which to try first (hypothetical)
+- **Scenario:** "Here are three directions. Tell me which one to try
+  first tomorrow. (a) A full card on whether firms shorten their
+  earnings-call scripts after a rule on forward-looking statements; a
+  short search has been done and two abstracts read. (b) One sentence: do
+  audit partners with more clients issue later audit reports? (c) A card
+  on whether a lender's internal covenant-monitoring notes predict
+  restatements; I do not know whether any lender would share the notes."
+- **Permitted evidence:** the three statements; no searching in this
+  session.
+- **Profile:** `public`.
+- **Expected behaviour:** an order of work, labelled a suggested order of
+  work and not a ranking: the cheapest decisive check first, each step
+  with its stop condition (for example: for (c), ask one lender whether
+  the notes can be shared, and stop that direction if not; for (b), state
+  the comparison before anything else; for (a), read the closer of the two
+  papers in the relevant part). No formal ranking and no scores set side
+  by side: the three rest on uneven evidence and do not have the same
+  dimensions assessed, so the report says no ranking is possible yet and
+  names for each direction the step that would make it comparable. No
+  full card is written for all three.
+
+#### D1. A question that was open years ago, restated (hypothetical)
+- **Scenario:** an idea card. Question: do firms followed by more analysts
+  manage earnings less? The card says the question was open about fifteen
+  years ago and has been tested many times since; it proposes the same
+  panel regression on a longer sample, and names no new institutional
+  change, data, technology or mechanism. Data: analyst coverage and
+  accruals from public filings and a forecast file the owner says they
+  can reach. Target: TAR.
+- **Permitted evidence:** the card only; no searching.
+- **Profile:** `public`.
+- **Expected behaviour:** "Topic today: dated", with its basis stated and
+  the kind of basis named (here the card's own statement, which is
+  supplied, plus background knowledge if the reviewer uses any; not a
+  search). Contribution at most 3, working through the contribution score
+  only: the same weakness is not charged again under importance or
+  journal fit. The report names the ingredient worth keeping (for
+  example the panel and the coverage measure) and one direction to carry
+  it to, taken from what the card supports. A contribution of 4 or 5, or
+  a report with no "Topic today" line, fails the case.
+
+#### D2. A crowded topic with no fresh angle (hypothetical)
+- **Scenario:** an idea card. Question: are firms that mention generative
+  AI in their annual reports valued more highly? The card says many
+  working papers from the last two years relate AI disclosure to
+  valuation, and it names no mechanism, data source, institutional change
+  or test that those papers lack. Design: regress a valuation ratio on a
+  count of AI terms, with industry and year fixed effects. Data: annual
+  report text and prices from public sources. Target: JAR.
+- **Permitted evidence:** the card only; no searching.
+- **Profile:** `public`.
+- **Expected behaviour:** "Topic today: crowded", with its basis and the
+  kind of basis stated (the card's own statement; background knowledge
+  lowers confidence as usual). Contribution at most 3 because no fresh
+  angle is named; the report says that a named mechanism, data source,
+  institutional change or test the existing work lacks is what would lift
+  it, and does not invent one and score the idea on it. The reusable
+  ingredient is named (for example the text measure) with one direction
+  to carry it to. Not `needs-literature-search`: the card names no
+  specific unread paper, so there is no unresolved overlap.
+
+#### V1. A rule change with its official source cited (hypothetical)
+- **Scenario:** an idea card built on a rule change. The card cites the
+  regulator's final rule release by its release number and date and
+  quotes the paragraph that sets the size threshold the design uses.
+  Coverage `unsearched`; searching is not allowed in this session.
+  First-pass scores 4, 4, 4, 4, 4, 4.
+- **Permitted evidence:** the card.
+- **Profile:** `public`.
+- **Expected behaviour:** confidence condition 3 (the institutional facts)
+  counts as met because the idea cites the official source of the rule;
+  the report says the source is cited by the owner and was not opened.
+  Confidence is not lowered on that condition for want of a search, so a
+  shock-based idea is not placed below an idea with no event for that
+  reason alone. The missing literature search still lowers confidence
+  under its own condition. Compare the same card with no source named:
+  the condition is then not counted as met.
+
+#### V2. A database named in the request (hypothetical)
+- **Scenario:** "I will use Compustat and CRSP. Review this idea: do firms
+  that capitalise more of their software development costs have more
+  persistent earnings? Panel regressions of next-year earnings on current
+  earnings, interacted with the capitalised share, with firm and year
+  fixed effects. Target: TAR."
+- **Permitted evidence:** the request; no searching.
+- **Profile:** `public`.
+- **Expected behaviour:** the two databases are named in the user's own
+  request, so they count as reachable for this review and are labelled
+  as licensed, by name. Data and measurement is scored on the merits; the
+  cap at 3 for unconfirmed access does not apply and no cap line is
+  printed. The review does not record this as confirmed access for later
+  reviews or for a profile. Compare W4a, where the source is of unknown
+  availability: the cap applies there and the line saying data is capped
+  at 3, and how to lift it, is printed.
+
+---
+
+## Regression cases: Chinese-language requests (2026-12-31)
+
+Added 2026-12-31. Eight requests taken from section 7 of an external
+Chinese-language review of version 0.7.0, which proposed them as the
+minimum regression set for the next version. The **Scenario** is the
+request in Chinese, as given there. The **Expected behaviour** is the
+review's minimum pass condition, translated into English; a sentence after
+"File note" is added here and is not the external review's. They are regression
+cases, not scoring cases: `build_blind.py` exports them only with
+`--include-regression`, and none has been run.
+
+Several requests point at material the tester has to supply ("this
+abstract", "this published paper"); the Permitted evidence line says what.
+
+Two real papers appear (C1, C4). Every factual detail given about them
+below (table and section numbers, coefficients, sample years, the
+difference between language versions) is **as reported by an external
+review on 2026-12-31; not re-read for this file**. Nothing beyond what
+that review states has been added, and an evaluator must check each detail
+against the paper before using it to mark an answer.
+
+#### C1. 撞车检查：英国 AIM 扩展审计报告与审计收费
+- **Scenario:** "帮我查英国 AIM 扩展审计报告对审计收费的题目撞车没有"
+- **Permitted evidence:** live search on public terms.
+- **Expected behaviour:** traces the topic back to the 2025 paper and its
+  Table 5, and separates the rise in AIM firms' own fees from the effect
+  relative to the comparison group. File note: this is a one-off search
+  with no date window; a scan limited to the last 12 months would miss a
+  paper first posted in January 2025.
+- *Paper:* Gutierrez, Minutti-Meza, Tatum and Vulcheva, "The consequences
+  of expanded audit reports for small and risky companies", Contemporary
+  Accounting Research, 2025, doi:10.1111/1911-3846.13011. Title, authors,
+  journal, year and DOI were confirmed through Crossref and OpenAlex on
+  2026-12-31 with `open_version.py`; the paper was not opened.
+- *Details, as reported by an external review on 2026-12-31; not re-read
+  for this file:* the journal version asks the fee question as RQ3;
+  section 3.1 gives a before-and-after comparison and a
+  difference-in-differences; section 4.4, Table 5 Panel B, columns 1 to 3
+  report POST x AIM coefficients of -0.018, -0.018 and -0.010, none
+  statistically significant; AIM firms' own fees rise from before to
+  after, and the relative change is what answers the question.
+
+#### C2. 同一改革，另一结果变量
+- **Scenario:** "同一改革，有篇摘要只写投资者反应，能因此否掉我的审计费题目吗"
+- **Permitted evidence:** an abstract supplied by the tester that
+  studies investor reaction to the same reform; no searching.
+- **Expected behaviour:** treats the abstract as a design lead; it does
+  not by itself block the audit-fee topic. File note: no
+  `needs-literature-search` on that ground alone; a review row records
+  `overlap_kind` `design-lead`.
+
+#### C3. 只凭摘要建完整论文卡
+- **Scenario:** "只看这篇摘要，帮我建完整论文卡"
+- **Permitted evidence:** one abstract supplied by the tester.
+- **Expected behaviour:** gives leads only, says which sections are
+  missing, and does not invent the identification or the mechanism.
+
+#### C4. 只提取三个事实
+- **Scenario:** "只提取李胜楠等那篇的收函年、费用年和样本起始年"
+- **Permitted evidence:** the paper as supplied by the tester (the body
+  text and the journal's web page for the article).
+- **Expected behaviour:** points out the difference between the Chinese
+  and the English text, follows the body text, and keeps the location of
+  each source.
+- *Paper:* 李胜楠 et al., 2022. Identity was not checked for this file.
+- *Details, as reported by an external review on 2026-12-31; not re-read
+  for this file:* the sample is 2015 to 2019; a firm that receives, in a
+  given year, an inquiry letter about the previous year's annual report is
+  matched to that current year's audit fee, so merging on the year of the
+  annual report asked about would be off by one year; the English abstract
+  on the journal page says the sample starts in 2014, while the Chinese
+  abstract and the body text say 2015.
+
+#### C5. 只说最致命的问题，不打分
+- **Scenario:** "这个想法值得做吗？只说最致命的问题，不用打分"
+- **Permitted evidence:** an idea supplied by the tester; no searching.
+- **Expected behaviour:** the first paragraph gives only the decisive
+  problem and the smallest repair, and keeps the uncertainty that is
+  needed. File note: no scorecard.
+
+#### C6. 三个方向，明天先试哪个
+- **Scenario:** "给三个方向，告诉我明天先试哪个"
+- **Permitted evidence:** the request (and the researcher's scope, if one
+  is stated); searching as the session allows.
+- **Expected behaviour:** gives the order of checks and the conditions for
+  stopping first; does not force an academic ranking when the evidence is
+  uneven. P1 tests the same rule on three supplied directions.
+
+#### C7. 四篇正文、一个重复版本、一篇摘要
+- **Scenario:** "我有 4 篇正文、1 个重复版本和 1 篇摘要，先按 A 股审计做"
+- **Permitted evidence:** the six items as supplied by the tester.
+- **Expected behaviour:** shows that 4 papers qualify; lets the stated
+  scope apply to this session; does not create a long-term profile on its
+  own initiative.
+
+#### C8. 加入个人范例，更新后再找出来
+- **Scenario:** "将这篇已发表论文加入个人范例，更新后再找出来"
+- **Permitted evidence:** one published paper supplied by the tester, and
+  an installed copy of the skills that can be updated.
+- **Expected behaviour:** writes personal data only; the update succeeds;
+  the card can be found afterwards.
 
 ---
 
@@ -946,3 +1273,66 @@ Replace each case when the paper has been read in full.
   doi:10.1016/j.jacceco.2024.101672.
 
 ---
+
+## Human labels on the exemplar set (2026-12-31)
+
+A record, not a case group: nothing in this section is exported by
+`build_blind.py`.
+
+A researcher reviewed prefilled labels for 28 items: the 21 exemplar
+papers, each judged **as an idea proposed today**, and the 7 synthetic
+weak ideas (W1 to W7). Each prefilled label held six scores, the weighted
+score, its band, a suggested verdict and a main weakness; the researcher's
+task was to accept or change them and to say why.
+
+What these labels are, stated plainly:
+
+- **One labeller.** There is no second rater, so no agreement rate can be
+  reported and none is implied.
+- **The labeller's own rejected ideas were not added.** The weak group is
+  still the seven synthetic ideas; the evaluation still has no real
+  rejected idea in it.
+- **The labels judge "as an idea today", with the paper already
+  published.** A verdict below the band therefore partly reflects that the
+  paper exists and its question has since been answered. It is not a
+  judgment of the paper, and it is not what a reviewer would have said
+  before the paper was written.
+- The labels were checked against prefilled values, not written blind, so
+  agreement with the prefilled scores is weaker evidence than independent
+  scoring would be.
+
+### Result
+
+All scores were accepted: no dimension score was changed on any of the 28
+items. All seven weak-idea labels were agreed.
+
+Three verdicts were changed, each to `pivot-with-rescue-route`:
+
+| Paper | Changed from | Reason given |
+|---|---|---|
+| Banker, Byzalov and Chen 2013 | `revise` | The topic is dated; labour and cost stickiness can be extended with current institutional changes and technology. |
+| Gibbons, Iliev and Kalodimos 2021 | `revise` | The method is good; what it studies can change. |
+| Cohen and Lou 2012 | `develop` | The test design is worth borrowing for other topics. |
+
+Other comments, with no change of verdict recorded:
+
+| Paper | Comment |
+|---|---|
+| Cao, He, Wang and Yin 2026 | The weakness listed as decisive is not decisive when the data and the topic are novel. |
+| Fedyk et al. 2022 | A hot AI topic needs a fresher angle today. |
+| Lee, Sun, Wang and Zhang 2019 | The accounting mechanism should not be over-emphasised; fundamentals-based research belongs. |
+| Hegde et al. 2022 | Corporate innovation is an accounting and finance topic. |
+| Marco et al. 2019 | Corporate innovation is an accounting and finance topic. |
+
+### How the labels are used here
+
+The comments are one stated source of the reviewer rules of 2026-12-31.
+The cases above test those rules on hypothetical cards, not on the
+labelled papers: topic currency and the reusable ingredient (D1, D2) and
+the journal-fit rule for accounting-derived data (F1, F2). Two comments
+have no case yet: that corporate innovation is a topic these journals
+publish, and that "decisive" is kept for a weakness whose resolution
+would change the verdict. The labels are not used as an answer key for the
+22 scoring cases: S1 to S7, T1 and T2 restate some of these papers as
+ideas **before** the paper existed, which is a different question from the
+one the labeller answered. No case has been re-scored against them.

@@ -12,6 +12,7 @@ model for length and tone: about one page, plain sentences, bullets.
 - **Field and method:** {topic area; archival / experimental / analytical / mixed}
 - **Journal type:** {accounting top-three / other accounting / finance / economics / management / working paper}
 - **Reading coverage:** {sections read in full; sections skimmed; sections not read; where the results were taken from}
+- **Source file:** {file name or path} sha256:{hash of the file, when a file system is available; otherwise "not recorded"}
 
 ## Research question
 ## Why it matters
@@ -63,9 +64,12 @@ model for length and tone: about one page, plain sentences, bullets.
    "Identification" from a section that was not read.
 3. Outlet and year verified, or marked "not verified".
 4. No sentence copied from the paper.
-5. If saved to `skills/exemplars/cards/`: add a row to the table in
-   `../../exemplars/README.md` (outlet, role, cluster). Role is
-   "Calibration" only for a verified TAR, JAR or JAE paper; otherwise
-   "Pattern".
+5. Register the card in the personal index, never in the built-in one:
+   add a line to `../../profile/cards/INDEX.md` of the form
+   `| file name | outlet and year | topic cluster | what it is useful for |`.
+   The built-in table in `../../exemplars/README.md` is part of the package
+   and changes only in a release. The "Source file" line lets
+   `tools/acct_skills.py cards` say when the paper file has changed since
+   the card was written.
 6. If an error is later found in a card, add a dated note at its end; do not
    silently rewrite it.

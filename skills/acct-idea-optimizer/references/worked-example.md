@@ -54,7 +54,7 @@ visible.
 - The records support the ordering and the comparison: continue to a
   closest-work comparison with `acct-literature-searcher`.
 - Only daily dates exist: assess a next-trading-day question and tell the
-  owner the intraday distinction is lost.
+  researcher the intraday distinction is lost.
 - Revision history is overwritten: look for an archived source before
   building a sample.
 
@@ -66,5 +66,5 @@ visible.
 | C2 Selection | The revised card adds analyst fixed effects but no evidence on changing portfolio composition | Unresolved. Keep the causal reading on hold. |
 | C3 Novelty | A close working paper is known by title only | Open. Read its comparison and outcome before deciding K7. |
 
-The sequence gives the owner a bounded next step even when the evidence
+The sequence gives the researcher a bounded next step even when the evidence
 does not yet justify a score or a full project.

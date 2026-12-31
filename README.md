@@ -8,6 +8,20 @@ and Economics. They are plain Markdown, so they work with Claude, GPT, Gemini
 or any agent that can read files. Ask in English, 简体中文 or 繁體中文; the
 answer comes back in the same language.
 
+## Quick start
+
+```text
+git clone https://github.com/Quzijia/acct-skills
+cd acct-skills
+python tools/acct_skills.py install --agent claude     # or codex, gemini, --target <skills folder>
+```
+
+No git? Download `acct-skills-<version>.zip` from the repository's Releases
+page when one is published, unzip it, and run the same install line with
+`--mode copy`. Then open a new session and ask, for example, "is this idea
+worth doing?" or 这个选题值得做吗. A casual question gets a short answer: the
+action first, then the verdict and the next check.
+
 ## What you can ask
 
 | You say | Skill | You get |
@@ -51,9 +65,9 @@ python tools/acct_skills.py install --agent claude
 
 | Agent | Command | What you get |
 |---|---|---|
-| Claude Code plugin | `/plugin marketplace add <owner>/<repo>`, then `/plugin install acct-skills@acct-skills` | All seven skills, invoked as `/acct-skills:acct-idea-reviewer` and so on |
-| Codex plugin | `codex plugin marketplace add <owner>/<repo>`, then install "Accounting Research Skills" from the Plugins directory | The seven skills from `skills/`, listed with a prefix: call one explicitly as `$acct-skills:acct-idea-reviewer` (in a test with Codex CLI 0.180.0 the short name `$acct-idea-reviewer` did not attach the skill); plain requests still pick the skill by its description |
-| Gemini CLI extension | `gemini extensions install https://github.com/<owner>/<repo>` | The seven skills from `skills/`, with `GEMINI.md` loaded as context |
+| Claude Code plugin | `/plugin marketplace add Quzijia/acct-skills`, then `/plugin install acct-skills@acct-skills` | All seven skills, invoked as `/acct-skills:acct-idea-reviewer` and so on |
+| Codex plugin | `codex plugin marketplace add Quzijia/acct-skills`, then install "Accounting Research Skills" from the Plugins directory | The seven skills from `skills/`, listed with a prefix: call one explicitly as `$acct-skills:acct-idea-reviewer` (in a test with Codex CLI 0.180.0 the short name `$acct-idea-reviewer` did not attach the skill); plain requests still pick the skill by its description |
+| Gemini CLI extension | `gemini extensions install https://github.com/Quzijia/acct-skills` | The seven skills from `skills/`, with `GEMINI.md` loaded as context |
 
 To install the plugin from your own clone, stage a clean copy first, so
 the plugin cache never receives your private files (profile, monitor
@@ -69,6 +83,11 @@ codex plugin add acct-skills@acct-skills
 
 Never add the working copy itself as a marketplace. If a marketplace named
 `acct-skills` is already registered (from GitHub, say), remove it first.
+
+`npx skills add` and similar generic installers are not supported: they
+copy only the seven skill folders and leave out `exemplars/`, `monitor/`
+and `profile/`. `python tools/acct_skills.py doctor --target <folder>`
+reports that state and prints the install line that repairs it.
 
 A plugin or extension is a read-only copy that is replaced on every update,
 so anything written beside the skills is lost: the field profile, the
@@ -113,8 +132,18 @@ folders once checked.
 ## Fit the skills to your field
 
 The published scope (`skills/acct-common/references/research-scope.md`) is neutral:
-any accounting area, public data, TAR, JAR and JAE. To fit the skills to
-your field, give `acct-field-adapter` papers from your area (PDFs in
+any accounting area, public data, TAR, JAR and JAE. Three ways to fit the
+skills to your field, lightest first:
+
+- **This session only:** say it in the request, for example "This time I
+  work on A-share auditing, archival, public announcements only; do not
+  assume CSMAR, CNRDS or WRDS; do not save a profile." Nothing is written.
+- **Quick profile, no papers:** ask for a "quick profile" (快速画像). Three
+  questions: area and method, databases you can reach, target journals and
+  markets. Starter profiles exist for auditing, tax, managerial, financial
+  reporting and experimental work. Naming the databases you can reach also
+  lifts the reviewer's cap of 3 on data.
+- **Profile from papers:** give `acct-field-adapter` papers from your area (PDFs in
 `skills/exemplars/inbox/`, or uploaded in a chat). It writes a card per paper and a
 field profile into `skills/profile/`, which is git-ignored and never published.
 Every skill loads the profile after the default scope.
@@ -125,6 +154,10 @@ Every skill loads the profile after the default scope.
   It never changes the evidence rules, kill tests, rubric, weights or bands.
 - `python tools/acct_skills.py profile status` shows it; `profile reset`
   removes it and restores the defaults.
+- Your own paper cards live in `skills/profile/cards/` with their own index
+  and survive updates; the built-in exemplar cards are read-only.
+  `python tools/acct_skills.py cards --query TEXT` lists both;
+  `cards --export DIR` copies yours out.
 
 ## Paper access and optional connectors
 
@@ -179,6 +212,7 @@ docs/mcp-setup.md           optional connectors: setup, checks, removal
 tools/acct_skills.py        install, update, status, schedule, connectors, profile
 tools/build_bundle.py       bundles for web chat apps (writes dist/)
 tools/stage_plugin.py       clean plugin copy from tracked files (writes dist/plugin-stage)
+tools/build_release.py      release zip from tracked files (writes dist/acct-skills-<version>.zip)
 tools/check_repo.py         checks run before publishing (--archive-only for an extracted copy)
 tests/                      offline tests: python -m unittest discover -s tests
 skills/acct-literature-searcher/scripts/open_version.py   find SSRN and other open versions of a paper
@@ -189,7 +223,8 @@ work/                       saved idea cards and reviews (never committed)
 ## Known limits
 
 - **Small calibration base.** The reviewer's top anchors rest on seven
-  published papers, four from one journal.
+  published papers, four from one journal, all archival; there is no tax,
+  experimental or analytical anchor. Human labels come from one researcher.
 - **JAE's scope comes from the publisher's catalogue page.** Its guide for
   authors is summarised from a paraphrase the owner supplied, not read directly.
 - **Evaluation is limited.** Weak test cases are synthetic and shorter

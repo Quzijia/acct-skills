@@ -1,7 +1,7 @@
 # Idea Sources
 
-A systematic way to generate accounting research ideas when the owner has
-none, or to widen a vague direction. The eight sources are ordered by how
+A systematic way to generate accounting research ideas when the researcher
+has none, or to widen a vague direction. The eight sources are ordered by how
 often they appear in the exemplar set (`../../exemplars/Exemplar-Synthesis.md`,
 section 2). Each comes with questions to ask, where to look, and real
 exemplar cards that illustrate it.
@@ -216,7 +216,7 @@ replicate a known result in another country (kill test K1).
 
 **Where to look:** Chinese and US regulators' and exchanges' rules; state-ownership
 and intervention practices; rules that differ by region or ownership type;
-the owner's data access.
+the data the request or the field profile says the researcher can reach.
 
 **Exemplars:** `Cao-He-Wang-Yin-2026-...` (state-controlled brokerages; China
 introduced in the third paragraph), `He-Liao-Wang-2022-...` (performance
@@ -254,7 +254,7 @@ Questions that published authors, discussants or editors say are open.
 
 **Ask:**
 - Which recent top-three paper lists open questions, and which of them does
-  the owner's data reach?
+  the researcher's data reach?
 - Which follow-up would add a second source rather than only a new setting
   (kill test K9)?
 - Is there a current journal call, conference theme or registered-report
@@ -318,49 +318,53 @@ since some of these papers were published.
 
 ## Clusters
 
-These are the clusters of the exemplar set. When a field profile exists,
-its clusters replace this table and its cards are in `../../profile/cards/`
-(if that folder is empty, use the exemplar cards listed here). A request
-for "my top cluster" scans the first priority cluster only; otherwise scan
-the first three.
-With no profile and a request that names no topic, scan all six and say so. The priority among them comes
-from the field profile (`../../profile/field-profile.md`) when one exists,
-or from the request. With neither, start from the clusters the request is
-closest to and say which were used. Use the others as sources of designs
-and second idea sources.
+No cluster set is built in. Take the clusters, and their priority, from
+the first of these that applies:
 
-| Cluster | Cards |
-|---|---|
-| 1. Disclosure and information processing, including generative AI and filing systems | `Blankespoor-deHaan-Li-2026-...`, `Gibbons-Iliev-Kalodimos-2021-...`, `Gustafson-Henry-Pisciotta-Kim-2025-...`; edge: `Fedyk-Hodson-Khimich-Fedyk-2022-...` |
-| 2. Analysts and information acquisition | `Du-Zhang-2026-...`, `Cao-He-Wang-Yin-2026-...`, `Gibbons-Iliev-Kalodimos-2021-...`, `Choy-Hope-2026-...` |
-| 3. State-owned enterprises and governance | `He-Liao-Wang-2022-...`, `Fauver-Hung-Li-Taboada-2017-...`; edge: `Cao-He-Wang-Yin-2026-...` |
-| 4. Firm complexity, diversification and linked firms | `Barinov-Park-Yildizhan-2022-...`, `Cohen-Lou-2012-...`, `Lee-Sun-Wang-Zhang-2019-...`, `Beaumont-Hebert-Lyonnet-2025-...` |
-| 5. Cost behavior and labor | `Banker-Byzalov-Plehn-Dujowich-2014-...`, `Banker-Byzalov-Chen-2013-...`, `He-Tian-Yang-Zuo-2020-...`, `Dai-Dong-Shroff-Tan-2025-...` |
-| 6. Patents and innovation | `Harhoff-Wagner-2009-...`, `Hegde-Ljungqvist-Raj-2022-...`, `Marco-Sarnoff-deGrazia-2019-...`, `Pairolero-et-al-2022-...` |
+1. **The request.** A topic, rule, data set or area named in the request,
+   including a one-off scope statement ("this time I work on ..."), which
+   governs for the session and is not saved.
+2. **The field profile** (`../../profile/field-profile.md`): its cluster
+   priority, with its cards in `../../profile/cards/` when that folder has
+   any. A request for "my top cluster" scans the first priority cluster
+   only; otherwise scan the first three.
+3. **Neither.** Ask one question: which area and method (for example
+   auditing, archival). If the conversation cannot wait for an answer, or
+   the researcher says to go ahead, use the exemplar set in
+   `../../acct-field-adapter/references/starter-profiles.md` and say in the
+   first line of the output that it is only an example (cost behavior and
+   capital markets), not a view about what the researcher should study.
 
-Cluster 3 has only two cards and no top-three accounting exemplar; lean on
-the literature searcher there. For cluster 5, also read
-`../../exemplars/Reading-Shortlist-Labor-Cluster.md`: abstract-level leads and
-notes on which synthesis seeds are already crowded. Leads are not cards.
+The starter profiles in that file (auditing, tax, managerial accounting,
+financial reporting and disclosure, experimental and behavioral work) give
+public topic clusters, typical data sources and typical designs for an
+area. Use one when the request names the area and nothing more; say which
+starter was used. A starter is a starting point, not evidence: it cites no
+paper and clears nothing.
 
-The scope lists existing topics (disclosure, supervision of state-owned
-enterprises, cost stickiness, generative AI, innovation, EDGAR,
-diversification, analysts). Build on them, and check any new idea in them
-against recent work before developing it.
+Whatever the clusters, the exemplar cards in `../../exemplars/cards/`
+remain a source of designs and of second idea sources, and the scope's
+exclusions and data rules still apply. Check any candidate against recent
+work before developing it.
 
-The synthesis's section 7 lists six cross-cluster seeds. They are unverified
-and unsearched. They may enter step 2 of the procedure as raw candidates,
+The synthesis's section 7 lists six cross-cluster idea prompts (it calls
+them seeds; they are not seeds in the `idea-card.md` format) drawn from
+the exemplar set. They are unverified and unsearched, and they belong to
+the exemplar set's own clusters. They may enter step 2 of the procedure as
+raw candidates,
 but none may be called worth pursuing before it has passed
 `acct-literature-searcher` and `acct-idea-reviewer`.
 
 ---
 
-## Procedure: from no idea to three idea cards
+## Procedure: from no idea to three seeds
 
 1. **Read the research scope.** Area, method, data, markets, exclusions,
-   cluster priority, working assumptions.
-2. **Scan the sources.** For the priority clusters (profile or request), run the questions of each
-   source, starting with S1. Use the cluster's cards as the starting point.
+   cluster priority, working assumptions; then the field profile and any
+   one-off scope statement in the request.
+2. **Scan the sources.** For the clusters chosen under "Clusters" above,
+   run the questions of each source, starting with S1. Use the cluster's
+   cards, when it has any, as the starting point.
    Write each raw candidate in one line: question, then the two sources
    (question source + means source).
 3. **Produce at least six raw candidates across at least three different
@@ -387,25 +391,56 @@ but none may be called worth pursuing before it has passed
    beliefs or separate different mechanisms. Say in one sentence each why
    it was chosen. If two routes rest on the same unverified data source,
    disclose that shared risk.
-8. **Develop only the survivors** into cards (`idea-card.md`), using
-   `tension-and-mechanism.md` and `identification-menu.md`. Each card
-   carries its coverage label, any unresolved overlap, and one cheap check
-   that could change the decision. If fewer than three survive, say why and
-   name the missing ingredient; do not pad the list.
-9. **Offer review.** Suggest running `acct-idea-reviewer` on the cards.
-   Scores and investment verdicts stay with the reviewer; a full
-   `acct-literature-searcher` run is for a card the owner chooses to pursue.
+8. **Write the survivors as seeds** (`idea-card.md`), each with its
+   variable most likely to fail. Steps 2 to 7 are applied silently: the
+   two sources, the status and the coverage label are worked out for every
+   seed and shown when asked or on the full card. If fewer than three
+   survive, say why and name the missing ingredient; do not pad the list.
+9. **Write the full card** only for the seed the researcher chooses, or
+   for every survivor when full cards were asked for, using
+   `tension-and-mechanism.md` and `identification-menu.md`. The card
+   carries its status, two sources, coverage label, any unresolved overlap
+   and one cheap check that could change the decision.
+10. **Offer the next step.** Offer the full card for a chosen seed and
+    `acct-idea-reviewer` for a card. Scores and investment verdicts stay
+    with the reviewer; a full `acct-literature-searcher` run is for an idea
+    the researcher chooses to pursue.
 
 The order of this procedure governs; the workflow in `../SKILL.md` lists
-what each step applies. When the owner supplies the candidates, they count
-as the raw list: group and screen them, and do not top the list up unless
-asked. If the owner says a data source is not available to them, treat it
-as unavailable, not as "unknown".
+what each step applies. When the researcher supplies the candidates, they
+count as the raw list: group and screen them, and do not top the list up
+unless asked. If the researcher says a data source is not available to
+them, treat it as unavailable, not as "unknown".
 
 A supplied idea skips steps 2 to 4: go directly to its weakest assumption.
 A request to review one idea never starts a new brainstorming round.
 
-**Default output is short:** a one-line list of raw candidates, the chosen
-cards, and a short account of the most consequential rejection. Expand the
-search log or the design discussion when asked. Always keep a proposed test
-apart from a completed check.
+## Which to try first: an order of work
+
+When the request asks for directions and which to try first ("give me
+three directions and tell me which to try tomorrow", 明天先试哪个), do not
+run a full search on every seed and do not rank them.
+
+1. **Share one first pass.** Run a single short search pass across the
+   seeds, reusing each result for every seed it bears on. Coverage stays
+   `partly searched`.
+2. **Order by information value.** Put first the check that is cheapest
+   and most decisive: the one whose result would stop a seed, or settle
+   something several seeds depend on (a shared data source, a rule date, a
+   named unread paper). A check that only refines a seed comes later.
+3. **Give each step a stop condition.** For each seed in the order: the
+   check, what it costs in rough terms (an hour of reading, twenty
+   records), "continue if", and "stop if".
+4. **Say what the order is.** State in one sentence that this is an order
+   of work, chosen by what is cheapest to learn first, and not a ranking
+   of the ideas' merit. Where the evidence on the seeds is uneven, say so
+   and do not imply the first is the best.
+
+A formal comparison ("which is the better paper", "rank these") goes to
+`acct-idea-reviewer`, which judges every idea under the same evidence
+standard and shows unresolved cases separately.
+
+**Default output is short:** the seeds (or the requested card) and a short
+account of the most consequential rejection. Expand the raw candidates,
+the search log, the two sources or the design discussion when asked.
+Always keep a proposed test apart from a completed check.

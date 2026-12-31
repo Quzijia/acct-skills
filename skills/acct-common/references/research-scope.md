@@ -20,12 +20,18 @@ the method adjustments in the rubric when the request calls for them.
 - Public sources anyone can download without a licence (EDGAR filings,
   regulators' and exchanges' sites, patent offices, OECD and similar
   statistics) count as available; label them "public (source)".
-- Licensed databases count as available only when the request or the field
-  profile says the researcher can reach them (for example CSMAR, or WRDS
-  with the databases named). Label them by name.
+- Licensed databases count as available when the request or the field
+  profile says the researcher can reach them. Saying in your own request
+  that you will use a named database ("using Compustat", 用CSMAR) counts as
+  saying you can reach it. A database named only on a generated idea card
+  is a proposed route, not confirmed access. Label them
+  "licensed (name the database)".
+- Without that, the reviewer caps data and measurement at 3 and says so in
+  one line, with how to lift it: name the databases you can reach, or set a
+  quick profile with `acct-field-adapter`.
 - Treat any other data set (proprietary, vendor-licensed or hand-collected
-  from non-public records) as "availability unknown" and say so on the idea
-  card.
+  from non-public records) as "other, availability unknown" and say so on
+  the idea card.
 
 ## Markets
 
@@ -49,5 +55,6 @@ and Economics.
 ## Cluster priority
 
 None by default. The idea optimizer and the monitor start from the clusters
-the request names, or from the profile's priority when one exists, or
-otherwise from the clusters of the exemplar set.
+the request names, or from the profile's priority when one exists. With
+neither, ask one question about the area, or use the clusters of the
+exemplar set as an example and say that it is only an example.

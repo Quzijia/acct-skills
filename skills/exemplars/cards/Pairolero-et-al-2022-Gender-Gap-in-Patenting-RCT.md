@@ -52,3 +52,7 @@ Policy problem first, then "no causal evidence exists", then the experiment, the
 
 ## Note added 2026-12-30
 Crossref records this paper as published in American Economic Journal: Economic Policy 17(3), 281-310 (August 2025), DOI 10.1257/pol.20230253. This card summarises the 2022 working paper; the published version was not read. See the verification log in `../README.md`.
+
+## Notes added later
+
+- 2026-12-31: Reading coverage was not recorded when this card was written. Treat the findings as taken from the paper but with the sections read unknown.

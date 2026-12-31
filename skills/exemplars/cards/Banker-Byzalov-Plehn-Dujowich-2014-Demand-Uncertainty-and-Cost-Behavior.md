@@ -56,3 +56,7 @@ Quotes the conventional view from a textbook, a published paper and a consulting
 - A setting with a plausibly exogenous change in demand uncertainty would be a direct extension.
 - The variance-versus-downside-risk distinction can be tested separately.
 - Links to other papers in this set: employment protection raises the cost of holding labor capacity, so does the uncertainty effect weaken where firing is costly?
+
+## Notes added later
+
+- 2026-12-31: Reading coverage was not recorded when this card was written. Treat the findings as taken from the paper but with the sections read unknown.

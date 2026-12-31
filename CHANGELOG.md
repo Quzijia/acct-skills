@@ -2,6 +2,20 @@
 
 Built from the git history. Newest first. Versions are those in `VERSION`.
 
+## 0.8.0 (2026-12-31)
+
+From an external fix list, an external Chinese-language review and one researcher's labels on the 21 exemplar papers and 7 weak ideas.
+
+- **Shorter answers first.** The reviewer has a quick take (action first, verdict, at most three deciding concerns, next check) for casual questions, and a five-line verdict block; the optimizer answers brainstorming with up to three five-line seeds and writes a full card only for the one you choose. "Which should I try first" gets an order of work, not a ranking. In Chinese the action comes first and the English label follows.
+- **Reviewer rules.** A stability line on every verdict; a thin idea gets at most two questions or a field marked "inferred by reviewer" before `incomplete`; a complete abstract stating the same question, setting, design and result gives a provisional K7 fail; confidence no longer penalises ideas built on a rule or event; the data cap is announced with how to lift it, and a database you name in your own request counts as reachable; "decisive" is used only when it changes the verdict. The revision log moved to `calibration-log.md` and the decision order is one table. Weights and bands unchanged.
+- **From the human labels.** Journal fit no longer marks down fundamentals-based or innovation research for lacking a disclosure channel (fit 4 available; 5 still needs the named channel); contribution is judged against today's literature ("Topic today: live / crowded / dated"); reports at pivot or below name what is worth keeping. Dated notes with the labeller's comments were added to eight exemplar cards, and a reading-coverage note to the five cards that lacked one.
+- **Search and monitor.** "Has this been done" (撞车, 查重) is a one-off search with no date window; the monitor covers what changed in a window. Alert level and "could answer the same question" are recorded separately; a same-shock, other-outcome paper is a design lead everywhere. The answer leads with the papers most likely to overturn the idea; every row shows its outlet tier. The resolver gives the same work identity from the working-paper and the journal DOI.
+- **Profiles.** Quick profile from three questions, no papers; a one-off scope stated in the request; starter profiles for auditing, tax, managerial, financial reporting and experimental work. The shipped clusters and watch terms are now labelled as an example. Data labels are "licensed (name the database) / public (source) / other, availability unknown".
+- **Personal cards.** Your cards and their index live in `skills/profile/cards/`; built-in exemplars are read-only, so registering a card no longer blocks an update. New `cards` command (list, query, export).
+- **Install.** Quick start and the real repository address in the READMEs; `tools/build_release.py` builds a release zip that installs without git; `doctor` reports an install made by a tool that copied only the skill folders.
+- **Web bundles** are 75 to 170 KB per skill (were 232 to 265 KB): no scripts, direct references only, one worked example card in the paper-to-card bundle.
+- **Evaluation.** The score checker rejects a band verdict beside a named unresolved same-question paper, checks the stability line and the new statuses; 17 new regression cases, including eight Chinese-language requests; the human labels are recorded in `cases.md`; blind run on these rules in `results.md`.
+
 ## 0.7.0 (2026-12-31)
 
 Repairs from an external audit (installation tests on Linux and Windows, a blind run with GPT through Codex, and a literature check of two generated ideas).

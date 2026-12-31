@@ -55,3 +55,9 @@ States that the central proposition of an accepted theory had never been tested 
 - Reforms that change dismissal costs within a country over time would give a much stronger design than a static index.
 - Regional or industry differences in labor rules inside one country.
 - Links to other papers in this set: build-or-buy finds acquisitions substitute for costly hiring where contracts are rigid; demand uncertainty raises committed capacity. How do labor adjustment costs interact with both?
+
+## Notes added later
+
+- 2026-12-31: Reading coverage was not recorded when this card was written. Treat the findings as taken from the paper but with the sections read unknown.
+
+- 2026-12-31, human label (one researcher reviewing this card as an idea proposed today; an opinion, not a fact about the paper): As an idea proposed today the labeller would pivot, not revise: the employment-protection question looks dated, while labour and cost stickiness remain open separately and could be carried to current institutional changes or technology such as AI.

@@ -160,7 +160,7 @@
         },
         "provisional": {
           "type": "boolean",
-          "description": "Must be true when a dimension is not_assessed, when assessed weight is below 70, or when the final verdict is incomplete or needs-literature-search."
+          "description": "Must be true when a dimension is not_assessed, when assessed weight is below 70, when the final verdict is incomplete or needs-literature-search, or when inferred_fields is non-empty."
         }
       }
     },
@@ -246,7 +246,78 @@
         "string",
         "null"
       ],
-      "description": "The named unread paper, or the unexamined literature after a partial search, that keeps the overlap open; null if none. Required for gate 'overlap'."
+      "description": "The named unread paper, or the unexamined literature after a partial search, that keeps the overlap open; null if none. Required for gate 'overlap'. What kind of overlap it is goes in overlap_kind, stored apart from this text."
+    },
+    "overlap_kind": {
+      "enum": [
+        "same-question",
+        "design-lead",
+        "none",
+        null
+      ],
+      "description": "Optional. same-question: the named work may already answer this idea's question and has not been read (a possible K7). design-lead: it shares the shock, setting or method but studies another question or outcome; it is recorded and never requires needs-literature-search. none: no open overlap. When the field is absent or null, a non-empty unresolved_overlap is read as same-question (rows written before this field existed) and an empty one as none. same-question and design-lead need a non-empty unresolved_overlap."
+    },
+    "stability": {
+      "anyOf": [
+        {
+          "type": "string",
+          "const": "stable"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dimension",
+            "verdict"
+          ],
+          "properties": {
+            "dimension": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/dimension"
+                },
+                {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/dimension"
+                  }
+                }
+              ]
+            },
+            "verdict": {
+              "enum": [
+                "develop",
+                "revise",
+                "pivot-with-rescue-route",
+                "reformulate",
+                "abandon",
+                "reformulate-or-abandon"
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Optional. The stability line of the verdict block. 'stable' when no one-level move of one scored dimension, up or down, changes the band; otherwise the band edge: the dimension (or list of dimensions) whose one-level move changes the band, and the verdict that band gives. Under a develop verdict a downward move that takes identification to 2 also counts (readiness), giving revise or pivot-with-rescue-route. When scope, a demonstrated flaw, a missing basis or overlap set the final verdict, the line describes the provisional band. The checker recomputes it."
+    },
+    "inferred_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Optional. Fields of the idea the reviewer filled in because the statement left them out (for example 'tension'), each reported as 'inferred by reviewer'. When non-empty the band must be provisional."
+    },
+    "reusable_ingredient": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional. The ingredient worth carrying to another project (a design, a data source, a measure), or 'none identified'. When the field is present and the final verdict is pivot-with-rescue-route, reformulate or abandon it must not be empty."
     },
     "coverage": {
       "enum": [
@@ -343,6 +414,29 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "overlap_kind": {
+            "enum": [
+              "same-question",
+              "design-lead"
+            ]
+          }
+        },
+        "required": [
+          "overlap_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unresolved_overlap": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -513,6 +607,16 @@
     }
   ],
   "$defs": {
+    "dimension": {
+      "enum": [
+        "contribution",
+        "tension",
+        "identification_or_validation",
+        "importance",
+        "data",
+        "fit"
+      ]
+    },
     "null_reason": {
       "type": "object",
       "additionalProperties": false,
@@ -570,6 +674,16 @@
             "null"
           ],
           "pattern": "^K([1-9]|1[01])$"
+        },
+        "kill_test_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "cannot judge",
+            "provisional fail (from abstract)",
+            null
+          ],
+          "description": "Optional. 'provisional fail (from abstract)' is for K7 only: the abstract itself states the same question, setting, design and result, and the paper has not been read."
         },
         "title": {
           "type": [
@@ -633,7 +747,12 @@
     "gate scope: final verdict out-of-scope; all scores null; band value null; no submitted score; next_check may be null.",
     "gate demonstrated-flaw: final verdict reformulate or abandon; at least one concern of type 'demonstrated flaw'.",
     "gate missing-basis: final verdict incomplete; assessed weight below 70 or an essential dimension not_assessed; band provisional.",
-    "gate overlap: final verdict needs-literature-search; unresolved_overlap named; band provisional.",
+    "gate overlap: final verdict needs-literature-search; unresolved_overlap named; overlap_kind not design-lead; band provisional.",
+    "Overlap is stored in two fields: unresolved_overlap (the text) and overlap_kind (same-question, design-lead, none). A non-empty unresolved_overlap of kind same-question with gate readiness or band is a decision mismatch: step 4 expects needs-literature-search unless scope, a demonstrated flaw or a missing basis settled the verdict. Without overlap_kind a non-empty unresolved_overlap is read as same-question. A design-lead never requires needs-literature-search; kind none with a non-empty text is rejected as inconsistent.",
+    "A K7 concern with kill_test_status 'provisional fail (from abstract)' needs final verdict needs-literature-search unless gate scope, demonstrated-flaw or missing-basis applies. The status is for K7 only.",
+    "inferred_fields non-empty: band provisional.",
+    "stability: 'stable' is a mismatch when a one-level move of one scored dimension, up or down, changes the recomputed band; a named band edge is a mismatch when a named dimension's move does not change the band or none gives the named verdict (rubric group). Under gate band with final verdict develop, identification moving down to 2 inside the develop band counts as a move (readiness).",
+    "reusable_ingredient, when present, is non-empty at final verdict pivot-with-rescue-route, reformulate or abandon.",
     "gate readiness: band develop; final verdict revise or pivot-with-rescue-route; identification_or_validation 2 or below, or readiness.failed_condition stated; at least one concern.",
     "gate band: final verdict equals the band (reformulate or abandon for the band below 3.00). A develop final verdict needs identification_or_validation scored 3 or more (null is rejected), no failed readiness condition, and readiness.increment when contribution is 2 or below.",
     "identification_or_validation is never not_applicable outside gate scope: measurement ideas score validation credibility, analytical ideas score the model (rubric.md).",

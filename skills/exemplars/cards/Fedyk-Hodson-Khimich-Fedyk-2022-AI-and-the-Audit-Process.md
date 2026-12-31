@@ -54,3 +54,7 @@ Starts with a general economics question and presents auditing as the ideal test
 - Résumé and job-posting data can measure other unreported inputs in accounting functions.
 - Pairs with the generative AI paper in this set (preparer side) to give auditor side and preparer side.
 - Connects to the labor cluster: technology as a force changing the cost of holding junior staff.
+
+## Notes added later
+
+- 2026-12-31, human label (one researcher reviewing this card as an idea proposed today; an opinion, not a fact about the paper): AI is a crowded topic now; as an idea today this needs a fresher angle.

@@ -19,6 +19,8 @@ them as independent referees or as a consensus.
 - Fit: which of TAR, JAR, JAE fits, using
   `../../acct-common/references/journal-lenses.md`? Is accounting
   information in the mechanism?
+- Topic today: is the question live, crowded or dated against the current
+  literature and practice? For a crowded topic, what is the fresh angle?
 - Would this be desk-rejected, and for what reason?
 
 ## Identification referee
@@ -70,7 +72,7 @@ Merge findings into concerns with stable IDs
 (see `../../acct-common/references/review-output-standards.md`). A concern
 raised by two lenses is one concern. Then fill:
 
-| Lens | Decisive finding (concern ID) | Basis | What would change the judgment |
+| Lens | Main finding (concern ID) | Basis | What would change the judgment |
 |---|---|---|---|
 
 Rules:
@@ -81,4 +83,6 @@ Rules:
 - If a lens finds no serious concern, say why.
 - If a lens cannot judge, write `insufficient evidence` and name the input.
 - A demonstrated decisive flaw cannot be averaged away. A speculative
-  objection is not a decisive flaw.
+  objection is not a decisive flaw. A concern is called decisive only if
+  resolving it would change the verdict; otherwise it is the main
+  limitation.

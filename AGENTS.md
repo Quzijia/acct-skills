@@ -57,7 +57,7 @@ natively, and for anyone working inside this repository.
 - Frontmatter holds only `name` and `description`.
 - After changing the reviewer's rubric, kill tests or bands, rerun the
   blind evaluation described in `evaluation/results.md` and log the change in
-  `skills/acct-idea-reviewer/references/calibration.md`.
+  `skills/acct-idea-reviewer/references/calibration-log.md`.
 - Bump `VERSION` when skill behavior changes, and set the same version in
   `.claude-plugin/plugin.json`, `plugin.json` and `gemini-extension.json`
   (`python tools/check_repo.py` fails if they differ).

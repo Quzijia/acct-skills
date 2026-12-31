@@ -1,6 +1,51 @@
-# Idea Card
+# Idea Seed and Idea Card
 
-The optimizer's output and the reviewer's input. One card per idea.
+Two formats. The **seed** is the default output of brainstorming: short
+enough to compare three directions at a glance. The **card** is written for
+the one idea the researcher chooses, or when a full card is asked for; it
+is the reviewer's input.
+
+## The seed (five lines)
+
+```text
+Question (one sentence: unit, population, outcome):
+Tension (the two explanations, and the observation that would tell them apart):
+Setting and data (the rule, event or institution; each source labelled licensed (name the database) / public (source) / other, availability unknown):
+Why it may be new (what the short pass found and did not find; never "novel"):
+First check (one cheap check; continue if ...; stop if ...):
+```
+
+Under each seed add one line, `Most likely to fail:`, naming the variable
+most likely to fail and why (source, timestamp, unit or join key).
+
+- Up to three seeds. Fewer is acceptable; say what is missing.
+- The two-source rule, the status (lead / conditional design / pilot
+  candidate), the kill-test screen and the search-effort rule are all
+  applied before a seed is shown. They are not printed on it; they appear
+  on the full card. A candidate with one useful source is not shown as a
+  seed: list it as a lead in one line, with what would make it developable.
+- "Why it may be new" reports the short pass honestly. A named unread paper
+  that may answer the same question is written on this line as unresolved
+  overlap. A seed is never cleared by a short pass.
+- A detail that is not a verified fact (a date, a field, a disclosure
+  duty) is marked "to verify" or hypothetical.
+- When the researcher picks a seed, write its full card below. Nothing on
+  the card may contradict the seed without saying what changed.
+
+Hypothetical example of the form (no paper, rule or data set is implied):
+
+```text
+Question: Do firms that must explain a revised forecast in a filing revise later than firms that may revise without explanation?
+Tension: Explanation duties raise the cost of each revision (later, fewer revisions) or discipline the first forecast (no delay, smaller revisions). Timing separates them: the first predicts a longer gap between the news and the revision, the second does not.
+Setting and data: a hypothetical explanation duty that applies above a size threshold (to verify); public (the exchange's announcement site); other, availability unknown (time-stamped forecast revisions).
+Why it may be new: a short pass found work on forecast accuracy under such duties, none on revision timing; three abstracts read, no full text. Partly searched.
+First check: read the rule text and twenty announcements. Continue if the revision date and the news date are both printed; stop if only the filing date is observable.
+Most likely to fail: the date the firm learned the news (not disclosed; inferred from the announcement text).
+```
+
+## The card
+
+One card per chosen idea.
 
 ```text
 Working title:
@@ -12,7 +57,7 @@ Tension (opposite sign, or same sign with a different observable):
 Mechanism:
 Setting or shock:
 Identification (who selects exposure; comparison; key assumption; narrowest claim supported):
-Data and sample (CSMAR / WRDS (which database) / public (source) / other, availability unknown; period; rough size):
+Data and sample (licensed (name the database) / public (source) / other, availability unknown; period; rough size):
 Main measures (and what they proxy for):
 Variable most likely to fail (source; access; unit; timestamp; join key; validation):
 Closest three to five papers (version and reading depth; what each already shows):
@@ -84,10 +129,13 @@ idea look like a finished study.
 - **Identification:** who selects exposure, the comparison, the key
   assumption, the main threat with the planned answer, and the narrowest
   claim the design supports.
-- **Data and sample:** every data source carries exactly one label: "CSMAR",
-  "WRDS (which database)" for Compustat, CRSP, I/B/E/S or Audit Analytics,
-  "public (source)" for openly downloadable sources such as EDGAR or a
-  regulator's site, or "other, availability unknown". Then the period and rough size.
+- **Data and sample:** every data source carries exactly one label:
+  "licensed (name the database)" for a subscription database, naming the
+  database itself and not only the platform that hosts it; "public
+  (source)" for openly downloadable sources such as a regulator's or an
+  exchange's site; or "other, availability unknown". Add "access not
+  confirmed" to a licensed source unless the request or the field profile
+  says the researcher can reach it. Then the period and rough size.
 - **Main measures:** each measure and the construct it stands for, with the
   planned validation.
 - **Variable most likely to fail:** its source, access status, unit,
@@ -128,7 +176,7 @@ idea look like a finished study.
 - **First and second idea sources:** identifier and name from
   `idea-sources.md` (S1 to S8), with one phrase each. For the second, say
   which test is lost without it. A candidate with one source is a lead, not
-  a card.
+  a seed or a card.
 - **Literature coverage:** one label from
   `../../acct-common/references/evidence-and-privacy.md`, with the date.
 - **Unresolved overlap:** any named paper that might answer the same
@@ -141,8 +189,10 @@ idea look like a finished study.
 
 ## Rules
 
-- No results. A card describes a planned study.
+These hold for seeds and cards alike.
+
+- No results. A seed or a card describes a planned study.
 - Every paper named is verified, supplied, or marked unverified.
 - Every illustrative detail that is not a verified fact is marked
   hypothetical.
-- The card does not carry a score. Scoring belongs to the reviewer.
+- Neither carries a score. Scoring belongs to the reviewer.

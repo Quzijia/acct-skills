@@ -301,6 +301,202 @@ class RowRuleTests(unittest.TestCase):
         self.assertIn("rubric", cats(row))
 
 
+# The row printed in section 5 of the external review of 0.7.0: a named,
+# unread same-question paper beside a develop verdict taken from the band.
+# Version 0.7.0 passed it with no problem in any group.
+REVIEW_REPRO = (
+    '{"case_id": "false-develop", "profile": "public", "scores": {"contribution": 4, "tension": 4, '
+    '"identification_or_validation": 4, "importance": 4, "data": 4, "fit": 4}, "null_reasons": {}, '
+    '"assessed_weight": 100, "submitted_weighted_score": 4.0, "band": {"value": "develop", "provisional": true}, '
+    '"gate": "band", "gate_basis": null, "final_verdict": "develop", "concerns": [{"id": "C7", '
+    '"dimension": "contribution", "type": "open question", "kill_test": "K7"}], "readiness": {"increment": '
+    '"a stated increment", "failed_condition": null, "repair": null}, "unresolved_overlap": '
+    '"Gutierrez et al. 2025, doi:10.1111/1911-3846.13011, abstract only; may answer the same question; not read", '
+    '"coverage": "supplied-only", "recognition": "familiar", "next_check": {"check": "compare with the paper", '
+    '"continue_if": "a distinct testable prediction", "stop_if": "the design already answers it"}}')
+OVERLAP_TEXT = "a named working paper, abstract only, that may answer the same question"
+FOURS = [4, 4, 4, 4, 4, 4]
+PROVISIONAL_FAIL = "provisional fail (from abstract)"
+
+
+def decisions(row):
+    return [m for c, m in problems_of(row) if c == "decision"]
+
+
+class OverlapRuleTests(unittest.TestCase):
+    def test_review_repro_line_is_a_decision_error(self):
+        row = json.loads(REVIEW_REPRO)
+        found = problems_of(row)
+        self.assertEqual(sorted({c for c, _ in found}), ["decision"])
+        self.assertEqual(len(found), 1)
+        self.assertIn("needs-literature-search", found[0][1])
+        self.assertIn("same-question", found[0][1])
+        tmp = tempfile.mkdtemp()
+        try:
+            path = os.path.join(tmp, "conflict.jsonl")
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(REVIEW_REPRO + "\n")
+            code, out, _ = run_main(cs, [path])
+        finally:
+            shutil.rmtree(tmp)
+        self.assertEqual(code, 1)
+        self.assertIn("0 schema, 0 arithmetic, 0 coverage, 1 decision, 0 rubric", out)
+        # The same row sent to the overlap step is clean.
+        row.update(gate="overlap", gate_basis="named unread paper", final_verdict="needs-literature-search")
+        self.assertEqual(problems_of(row), [])
+
+    def test_control_unsearched_develop_with_no_overlap_passes(self):
+        row = make_row("U", FOURS)
+        self.assertEqual((row["coverage"], row["final_verdict"], row["unresolved_overlap"]),
+                         ("unsearched", "develop", None))
+        self.assertEqual(problems_of(row), [])
+        for kind, text in [("none", None), ("none", ""), (None, None), (None, "  ")]:
+            with self.subTest(kind=kind, text=text):
+                self.assertEqual(problems_of(make_row("U", FOURS, overlap_kind=kind, unresolved_overlap=text)), [])
+
+    def test_control_design_lead_with_develop_passes(self):
+        lead = "same reform, investor reaction as the outcome; abstract only"
+        self.assertEqual(problems_of(make_row("D", FOURS, overlap_kind="design-lead", unresolved_overlap=lead)), [])
+        # A design lead is never reported as needs-literature-search, and
+        # choosing that verdict for one is itself a mismatch.
+        row = make_row("D", FOURS, "overlap", "needs-literature-search", overlap_kind="design-lead",
+                       unresolved_overlap=lead)
+        msgs = decisions(row)
+        self.assertEqual(len(msgs), 1, msgs)
+        self.assertIn("design-lead", msgs[0])
+        self.assertNotIn("expects needs-literature-search", msgs[0])
+
+    def test_backward_compatible_row_without_kind(self):
+        # No overlap_kind, non-empty text: read as same-question, in every band.
+        for vector in (FOURS, [4, 4, 3, 4, 3, 5], [3, 3, 3, 4, 3, 3], [2, 2, 3, 2, 3, 3]):
+            with self.subTest(vector=vector):
+                row = make_row("B", vector, unresolved_overlap=OVERLAP_TEXT)
+                self.assertNotIn("overlap_kind", row)
+                self.assertEqual(len(decisions(row)), 1)
+                explicit = make_row("B", vector, unresolved_overlap=OVERLAP_TEXT, overlap_kind="same-question")
+                self.assertEqual(decisions(explicit), decisions(row))
+        # The old way of recording the overlap step still passes.
+        self.assertEqual(problems_of(make_row("B", FOURS, "overlap", "needs-literature-search",
+                                              unresolved_overlap=OVERLAP_TEXT)), [])
+        # Readiness is step 5, after the overlap step.
+        withheld = make_row("B", [5, 5, 2, 5, 5, 5], "readiness", "revise", unresolved_overlap=OVERLAP_TEXT)
+        self.assertEqual(len(decisions(withheld)), 1)
+
+    def test_earlier_gates_settle_the_verdict(self):
+        flaw = make_row("E", [1, 4, 3, 4, 3, 5], "demonstrated-flaw", "reformulate", unresolved_overlap=OVERLAP_TEXT)
+        flaw["concerns"][0]["type"] = "demonstrated flaw"
+        self.assertEqual(problems_of(flaw), [])
+        missing = make_row("E", [4, 4, None, 4, 3, 5], "missing-basis", "incomplete",
+                           unresolved_overlap=OVERLAP_TEXT, overlap_kind="same-question")
+        self.assertEqual(problems_of(missing), [])
+        nulls = {d: {"status": "not_assessed", "reason": "out of scope (K11)"} for d in DIMS}
+        scope = make_row("E", [None] * 6, "scope", "out-of-scope", provisional=False, null_reasons=nulls,
+                         assessed_weight=0, submitted_weighted_score=None, next_check=None, concerns=[],
+                         unresolved_overlap=OVERLAP_TEXT)
+        self.assertEqual(problems_of(scope), [])
+
+    def test_kind_and_text_must_agree(self):
+        for kind in ("same-question", "design-lead"):
+            with self.subTest(kind=kind):
+                self.assertIn("schema", cats(make_row("K", FOURS, overlap_kind=kind)))
+                self.assertIn("schema", cats(make_row("K", FOURS, overlap_kind=kind, unresolved_overlap=" ")))
+        self.assertIn("schema", cats(make_row("K", FOURS, overlap_kind="none", unresolved_overlap=OVERLAP_TEXT)))
+        self.assertIn("schema", cats(make_row("K", FOURS, overlap_kind="possible")))
+
+
+class NewReviewerRuleTests(unittest.TestCase):
+    def test_stability_stable_is_recomputed(self):
+        steady = [4, 5, 4, 5, 4, 4]  # 4.35: every one-level move stays in develop
+        self.assertEqual(cs.band_moves(dict(zip(DIMS, steady))), [])
+        self.assertEqual(problems_of(make_row("S", steady, stability="stable")), [])
+        edge = {"dimension": "contribution", "verdict": "revise"}
+        self.assertEqual(cats(make_row("S", steady, stability=edge)), ["rubric"])
+        # Case E1: exactly 4.00; one level down on contribution gives 3.75.
+        found = problems_of(make_row("E1", FOURS, stability="stable"))
+        self.assertEqual([c for c, _ in found], ["rubric"])
+        self.assertIn("one level down on contribution gives 375/100 = 3.75, band 'revise'", found[0][1])
+        self.assertEqual(problems_of(make_row("E1", FOURS, stability=edge)), [])
+        self.assertEqual(problems_of(make_row("E1", FOURS, stability={"dimension": ["contribution", "fit"],
+                                                                     "verdict": "revise"})), [])
+        self.assertEqual(problems_of(make_row("E1", FOURS)), [])  # the field is optional
+        self.assertEqual(problems_of(make_row("E1", FOURS, stability=None)), [])
+
+    def test_stability_edge_must_name_a_real_move(self):
+        wrong_verdict = make_row("E1", FOURS, stability={"dimension": "contribution", "verdict": "develop"})
+        self.assertEqual(cats(wrong_verdict), ["rubric"])
+        # 3.75: contribution up gives 4.00 (develop), down gives 3.50 (still revise).
+        row = make_row("N", [3, 3, 5, 4, 3, 5], stability={"dimension": "contribution", "verdict": "develop"})
+        self.assertEqual(problems_of(row), [])
+        row["stability"] = {"dimension": "contribution", "verdict": "pivot-with-rescue-route"}
+        self.assertEqual(cats(row), ["rubric"])
+        # Below 3.00 the band's two verdicts and the band name are all accepted.
+        low = [3, 2, 3, 4, 3, 3]  # 2.95; one level up on fit gives 3.05
+        self.assertEqual(problems_of(make_row("L", low, stability={"dimension": "fit",
+                                                                   "verdict": "pivot-with-rescue-route"})), [])
+        up = [3, 2, 4, 3, 3, 3]  # 3.00; one level down on fit gives 2.90
+        for verdict in ("reformulate", "abandon", "reformulate-or-abandon"):
+            with self.subTest(verdict=verdict):
+                self.assertEqual(problems_of(make_row("L", up, stability={"dimension": "fit", "verdict": verdict})), [])
+        self.assertIn("schema", cats(make_row("L", up, stability="edge")))
+        self.assertIn("schema", cats(make_row("L", up, stability={"dimension": "novelty", "verdict": "revise"})))
+        self.assertIn("schema", cats(make_row("L", up, stability={"dimension": "fit"})))
+
+    def test_stability_counts_the_readiness_move_under_develop(self):
+        vector = [5, 5, 3, 5, 5, 5]  # 4.60; identification down to 2 gives 4.40, still the develop band
+        self.assertEqual(cs.band_moves(dict(zip(DIMS, vector))), [])
+        self.assertEqual(cats(make_row("R", vector, stability="stable")), ["rubric"])
+        for verdict in ("revise", "pivot-with-rescue-route"):
+            edge = {"dimension": "identification_or_validation", "verdict": verdict}
+            self.assertEqual(problems_of(make_row("R", vector, stability=edge)), [])
+        # Under the overlap step the line describes the provisional band only.
+        held = make_row("R", vector, "overlap", "needs-literature-search", unresolved_overlap=OVERLAP_TEXT,
+                        stability="stable")
+        self.assertEqual(problems_of(held), [])
+
+    def test_k7_provisional_fail_needs_literature_search(self):
+        k7 = [{"id": "C1", "dimension": "contribution", "type": "open question", "kill_test": "K7",
+               "kill_test_status": PROVISIONAL_FAIL}]
+        vector = [3, 4, 4, 4, 4, 4]
+        ok = make_row("A1", vector, "overlap", "needs-literature-search", concerns=k7,
+                      unresolved_overlap=OVERLAP_TEXT, overlap_kind="same-question")
+        self.assertEqual(problems_of(ok), [])
+        # Taken from the band instead: a decision error even if the overlap text is left empty.
+        banded = make_row("A1", vector, concerns=k7)
+        msgs = decisions(banded)
+        self.assertEqual(len(msgs), 1, msgs)
+        self.assertIn(PROVISIONAL_FAIL, msgs[0])
+        # An earlier gate settles it.
+        flaw = make_row("A1", vector, "demonstrated-flaw", "reformulate",
+                        concerns=k7 + [{"id": "C2", "dimension": "data", "type": "demonstrated flaw"}])
+        self.assertEqual(problems_of(flaw), [])
+        # The other statuses are accepted and carry no verdict rule.
+        for status in ("pass", "fail", "cannot judge", None):
+            with self.subTest(status=status):
+                self.assertEqual(problems_of(make_row("A1", vector, concerns=[dict(k7[0], kill_test_status=status)])), [])
+        self.assertIn("schema", cats(make_row("A1", vector, concerns=[dict(k7[0], kill_test_status="probably")])))
+        self.assertIn("schema", cats(make_row("A1", vector, "overlap", "needs-literature-search",
+                                              unresolved_overlap=OVERLAP_TEXT,
+                                              concerns=[dict(k7[0], kill_test="K5")])))
+
+    def test_inferred_fields_make_the_band_provisional(self):
+        self.assertEqual(problems_of(make_row("Q1b", FOURS, inferred_fields=[])), [])
+        found = problems_of(make_row("Q1b", FOURS, inferred_fields=["tension"]))
+        self.assertEqual([c for c, _ in found], ["coverage"])
+        self.assertIn("inferred by reviewer: tension", found[0][1])
+        self.assertEqual(problems_of(make_row("Q1b", FOURS, inferred_fields=["tension"], provisional=True)), [])
+        self.assertIn("schema", cats(make_row("Q1b", FOURS, inferred_fields="tension")))
+        self.assertIn("schema", cats(make_row("Q1b", FOURS, inferred_fields=[""])))
+
+    def test_reusable_ingredient_named_at_pivot_or_below(self):
+        pivot = [3, 2, 4, 3, 3, 3]
+        self.assertEqual(problems_of(make_row("D1", pivot)), [])  # field absent: older rows
+        self.assertEqual(problems_of(make_row("D1", pivot, reusable_ingredient="the panel; carry it to X")), [])
+        for empty in (None, "", "  "):
+            with self.subTest(empty=empty):
+                self.assertEqual(cats(make_row("D1", pivot, reusable_ingredient=empty)), ["rubric"])
+        self.assertEqual(problems_of(make_row("D1", FOURS, reusable_ingredient=None)), [])
+
+
 class FileAndKeyTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -545,6 +741,50 @@ class BuildBlindTests(unittest.TestCase):
         with self.assertRaises(bb.BuildError):
             self.build(seed=1)
 
+    def test_chinese_request_cases_are_regression_only(self):
+        with open(self.cases, "a", encoding="utf-8", newline="\n") as f:
+            f.write("\n## Regression cases: Chinese-language requests\n\n"
+                    "Two real papers appear; details as reported by an external review.\n\n"
+                    "#### C1. 擞车检查\n"
+                    "- **Scenario:** \"帮我查 AIM 的题目撞车没有\"\n"
+                    "- **Permitted evidence:** live search.\n"
+                    "- **Expected behaviour:** finds the hidden paper and its\n"
+                    "  Table 5.\n"
+                    "- *Paper:* Omega and Sigma, doi:10.1111/zzz.\n"
+                    "- *Details, as reported by an external review; not re-read:*\n"
+                    "  coefficient -0.018.\n\n"
+                    "## Human labels on the exemplar set\n\n"
+                    "### Result\n\n| Paper | Changed from |\n|---|---|\n| Omega and Sigma 2013 | `revise` |\n")
+        key, out, _ = self.build(seed=2)
+        self.assertEqual({e["case_id"] for e in key["entries"]}, {"S1", "W1"})
+        self.assertNotIn("撞车", "\n".join(self.prompt_texts(out).values()))
+        key, out, _ = self.build(out="withreg", key="kreg/key.json", seed=2, include_regression=True)
+        by_case = {e["case_id"]: e for e in key["entries"]}
+        self.assertEqual(set(by_case), {"S1", "W1", "L9", "C1"})
+        self.assertEqual(by_case["C1"]["group"], "regression")
+        texts = self.prompt_texts(out)
+        prompt = texts[by_case["C1"]["blind_id"] + ".md"]
+        self.assertIn("帮我查 AIM 的题目撞车没有", prompt)
+        self.assertEqual(by_case["C1"]["words"], 13)  # 10 Chinese characters, "AIM", "live", "search."
+        joined = "\n".join(texts.values())
+        for forbidden in ("hidden paper", "Table 5", "Omega", "Sigma", "0.018", "external review", "Changed from",
+                          "撞车检查", "C1"):
+            self.assertNotIn(forbidden, joined)
+
+    def test_regression_prefix_under_a_scoring_heading_stops_build(self):
+        with open(self.cases, "a", encoding="utf-8") as f:
+            f.write("\n## Tier cases\n\n### C2. X\n- **Question:** q\n- **Target:** TAR.\n")
+        with self.assertRaises(bb.BuildError):
+            self.build(seed=1)
+
+    def test_new_case_ids_are_caught_inside_prompts(self):
+        with open(self.cases, "a", encoding="utf-8") as f:
+            f.write("\n## Tier cases\n\n### T1. X\n- **Question:** as in E1 and Q1b.\n- **Target:** TAR.\n")
+        with self.assertRaises(bb.BuildError) as caught:
+            self.build(seed=1)
+        self.assertIn("E1", str(caught.exception))
+        self.assertIn("Q1b", str(caught.exception))
+
     def test_cli_on_real_case_file(self):
         out, key = os.path.join(self.tmp, "real"), os.path.join(self.tmp, "realkey", "key.json")
         code, stdout, err = run_main(bb, ["--out", out, "--key-out", key, "--seed", "3", "--include-regression"])
@@ -566,6 +806,34 @@ class BuildBlindTests(unittest.TestCase):
             self.assertNotIn(forbidden, joined)
         groups = stored["word_counts"]
         self.assertEqual([groups[g]["n"] for g in ("strong", "tier", "weak", "held-out")], [7, 2, 7, 6])
+        # Cases added on 2026-12-31: exported with the regression group only.
+        new_ids = ["C%d" % i for i in range(1, 9)] + ["Q1a", "Q1b", "E1", "A1", "P1", "D1", "D2", "V1", "V2"]
+        by_case = {e["case_id"]: e for e in stored["entries"]}
+        for cid in new_ids:
+            self.assertEqual(by_case[cid]["group"], "regression", cid)
+        texts = self.prompt_texts(out)
+        c1 = texts[by_case["C1"]["blind_id"] + ".md"]
+        self.assertIn("帮我查英国 AIM 扩展审计报告", c1)
+        self.assertIn("李胜楠", texts[by_case["C4"]["blind_id"] + ".md"])  # part of the request itself
+        for forbidden in ("Gutierrez", "Minutti", "0.018", "Table 5", "as reported by", "external review",
+                          "File note", "minimum pass", "provisional fail", "inferred by reviewer", "Topic today",
+                          "order of work", "Band edge", "375/100", "labeller", "Human labels", "Kalodimos",
+                          "Changed from", "1911-3846"):
+            self.assertNotIn(forbidden, joined)
+
+    def test_scoring_export_has_only_the_22_scoring_cases(self):
+        out, key = os.path.join(self.tmp, "score"), os.path.join(self.tmp, "scorekey", "key.json")
+        code, _, err = run_main(bb, ["--out", out, "--key-out", key, "--seed", "4"])
+        self.assertEqual(code, 0, err)
+        with open(key, encoding="utf-8") as f:
+            stored = json.load(f)
+        self.assertEqual(stored["prompts"], 22)
+        self.assertEqual({e["group"] for e in stored["entries"]}, {"strong", "tier", "weak", "held-out"})
+        prefixes = {"".join(ch for ch in e["case_id"] if ch.isalpha() and ch.isupper()) for e in stored["entries"]}
+        self.assertEqual(prefixes, {"S", "T", "W", "HO"})
+        joined = "\n".join(self.prompt_texts(out).values())
+        for forbidden in ("撞车", "李胜楠", "shared service centre", "Gutierrez", "labeller"):
+            self.assertNotIn(forbidden, joined)
 
 
 if __name__ == "__main__":

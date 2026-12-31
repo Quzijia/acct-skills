@@ -22,6 +22,14 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
 
 ## Notes on use
 
+- **"Decisive" has one meaning.** Call a concern decisive only if resolving
+  it would change the verdict; otherwise it is the main limitation. A kill
+  test that fails with a plausible repair is a concern, not a decisive one.
+- **K2 and accounting data.** K2 passes when reported accounting data is
+  the core signal or measure of the idea (fundamental analysis, return
+  prediction from financial-statement, segment or disclosure data), even
+  with no disclosure channel. Corporate innovation (patents, R&D) is a
+  topic these journals publish. Journal fit is scored in `rubric.md`.
 - **Record overlapping failures once.** K1 and K9 overlap (K1 is about
   country or period; K9 about any extension of one paper). K3 and K8 overlap
   (K3: no opposing argument; K8: nobody would doubt the answer). Record the
@@ -48,7 +56,7 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
   no confidence.
 - **Background knowledge.** K1 and K8 may be judged from background
   knowledge stated as inference (see `rubric.md`, scoring rules). K7 needs a
-  paper read. K7 `cannot judge` under unsearched coverage has no separate
+  paper read, or a complete abstract for a provisional fail. K7 `cannot judge` under unsearched coverage has no separate
   confidence effect: the coverage condition in `calibration.md` already
   counts it.
 - **K10 boundary.** A within-unit change chosen by the units, or one placebo
@@ -70,17 +78,36 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
   contribution against the question the design can answer, and raise the
   mismatch as its own concern under identification.
 - **A proxy for the treatment.** When treatment is observed only through a
-  proxy (a citation of a tool instead of its use, a launch date instead of
-  access), say so under identification and describe the contrast as
-  exposure, not use. If a paper's account of an institutional fact differs
+  proxy or is inferred (a citation of a tool instead of its use, a launch
+  date instead of access, a status inferred from observed behaviour), say
+  so under identification and describe the contrast as
+  exposure, not use. This is the main limitation, not a decisive concern,
+  and it does not by itself hold identification below 4 when the idea
+  plans tests that validate the inference (sign tests, reversals, placebo
+  periods) and the data or setting is new. Say what would make the
+  treatment direct. If a paper's account of an institutional fact differs
   from the primary source, report both and resolve neither.
-- **K7 needs reading.** A matching title warrants investigation; K7 is
-  `cannot judge`. A close abstract (one that shares the question,
-  not only the construct or the setting) warrants a provisional warning; K7
-  is still `cannot judge`, and the paper is named as an unresolved overlap. A
-  K7 failure requires the question, setting, design and result read, and a
-  sentence on why no incremental test survives. Different versions of one
-  paper are one paper; name the version read.
+- **K7 needs reading.** Four levels, by what was read:
+  - A matching title warrants investigation; K7 is `cannot judge`.
+  - A close abstract (one that shares the question, not only the construct
+    or the setting) warrants a provisional warning; K7 is `cannot judge`
+    and the paper is named as an unresolved overlap.
+  - A complete abstract that itself states the same question, setting,
+    design and result: record K7 as "provisional fail (from abstract;
+    confirm by reading)". The paper is an unresolved overlap, the final
+    verdict is `needs-literature-search`, and the action line says the idea
+    is probably answered and to pause data collection until the paper is
+    read. An abstract a tool paraphrased or cut short does not qualify.
+  - A full K7 failure requires the question, setting, design and result
+    read in the paper, and a sentence on why no incremental test survives.
+  A paper that shares only the shock or the data and studies another
+  outcome is a design lead at every level. Different versions of one paper
+  are one paper; name the version read.
+- **K8, K9 and topic currency.** A question that was open years ago and is
+  restated with no new institutional change, data, technology or mechanism
+  is K8 or K9 territory; `rubric.md` ("Topic today") caps its contribution
+  at 3. The method, data or test design may still be worth carrying to
+  another question.
 - **K10 is judged by current standards.** Older calibration papers
   (`Banker-Byzalov-Plehn-Dujowich-2014-...`, `Banker-Byzalov-Chen-2013-...`)
   were published on cross-sectional association; recent ones (`Dai-...-2025`,

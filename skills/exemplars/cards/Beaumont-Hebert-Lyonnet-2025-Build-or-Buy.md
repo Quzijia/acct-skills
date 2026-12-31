@@ -59,3 +59,7 @@ Opens with a broad question, states the two competing views in one paragraph, gi
 - The occupation-distance measure could be built wherever workforce composition is disclosed or observable.
 - SG&A as a proxy for organizational capital connects directly to the cost-behavior literature: is "sticky" SG&A partly investment in integration capacity?
 - Segment disclosures identify entry into new lines of business for listed firms, a possible substitute for the French sales-by-sector data.
+
+## Notes added later
+
+- 2026-12-31: Reading coverage was not recorded when this card was written. Treat the findings as taken from the paper but with the sections read unknown.
