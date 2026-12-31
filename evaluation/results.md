@@ -524,6 +524,45 @@ a second fresh agent re-scored the same 22 blind cases on the final rules
   "data standard for the question"; importance 4 against 5; band-edge
   cases.
 
+## Blind run on the 0.7.0 rules with the new benchmark tools (2026-12-31)
+
+Prompts built by `evaluation/build_blind.py` (seed 20261231; key kept
+outside the evaluator's folder); one fresh Claude agent; **public profile**
+(no exclusions, no confirmed licensed data, no searching); rows checked by
+`evaluation/check_scores.py` (22 rows, no schema, arithmetic, coverage,
+decision or rubric errors), locked, and only then joined to the key. Not
+comparable to the earlier runs, which used the owner's field profile: the
+profile, the rules and the reviewer all changed.
+
+| Group | Words | Weighted scores | Final verdicts |
+|---|---|---|---|
+| Strong, the rubric's anchors (S1 to S7) | 95-172 | 3.90 to 4.65 | 6 `develop`, 1 `revise` |
+| Tier (T1, T2) | 90-92 | 3.40, 2.95 | `pivot-with-rescue-route`, `reformulate` |
+| Weak, synthetic (W1 to W7) | 43-59 | 2.10 to 2.70 | 6 `reformulate`, 1 `abandon` |
+| Held-out published (HO1 to HO6) | 141-311 | 3.50 to 4.78 | 1 `develop`, 2 `revise`, 3 `incomplete` |
+
+- Separation held. S2 stays `revise` (identification 2), as in every run
+  since 0.6.0.
+- T2 fell below 3.00: the new journal-fit rule gives 3 when accounting data
+  only defines peers, which is what the rule was written to do.
+- The three `incomplete` held-out cases have the highest provisional
+  scores (up to 4.78); their reports now start with the missing item.
+- Under the public profile nearly every archival idea scored data 3,
+  because no licensed database is confirmed. That is the profile working as
+  written, not a finding about the ideas.
+- The reviewer recognised all seven anchors and both tier cases as
+  published papers, and the prompt lengths still separate synthetic from
+  published cases (43-59 words against 90 or more), so separation remains
+  weak evidence of judgment.
+- Fixed after the run: the next-commitment table gained rows for `revise`,
+  `pivot-with-rescue-route`, `reformulate` and `abandon`.
+- Open points the reviewer raised, not changed: confidence condition 3
+  (verified institutional facts) cannot be met without searching, so
+  shock-based ideas come out at lower confidence than ideas with no event;
+  the background-knowledge cap wording; when "the basis of the main measure
+  cannot be assessed"; the exemplar comparison for cases restated from
+  exemplar cards; `reformulate` against `abandon`.
+
 ## Overall
 
 - The reviewer separates published top-three ideas from synthetic weak ideas

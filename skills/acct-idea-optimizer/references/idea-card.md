@@ -4,6 +4,7 @@ The optimizer's output and the reviewer's input. One card per idea.
 
 ```text
 Working title:
+Status: lead / conditional design / pilot candidate (evidence for the status):
 Research question (one sentence):
 Claim type and what is learned if it succeeds:
 Prior belief (whose; basis: supplied / verified / inferred / unknown):
@@ -19,14 +20,31 @@ Incremental contribution over them:
 Strongest alternative explanation:
 Pattern a rival explanation cannot produce:
 What we learn if the result is null:
-So what (which group would change which decision or belief):
+So what (which group would change which decision or belief; status: supplied / verified / inferred / unknown):
+What would make the first pilot fail (field, source, date, unit, join key; how failures and missing records are sampled):
 Best-fit journal and why:
 Biggest risk:
 First idea source (supplies the question):
 Second idea source (supplies the means; the test lost without it):
 Literature coverage: searched / partly searched / supplied-only / unsearched (date checked)
-Unresolved overlap (named unread paper, or "none"):
+Unresolved overlap (named unread paper, why it could remove the increment, or "none"):
 Next decision (one check; what counts as success; what to do if it fails):
+```
+
+Optional hand-off block, for passing a card between tools. It repeats what
+the prose says; it never replaces it, and a longer or fuller block earns
+nothing at review:
+
+```text
+test_lost_without_means:
+competing_prediction:
+unsupported_assumption:
+selection_risk:
+data_status:
+pilot_pass:
+pilot_stop:
+next_search:
+coverage:
 ```
 
 For exploratory work, leave unverified fields open and say so. The card
@@ -36,6 +54,17 @@ idea look like a finished study.
 ## How to fill each field
 
 - **Working title:** plain words, no hype. Not for publication.
+- **Status:** separate what the second source adds intellectually from
+  proof that it exists and can be used:
+
+  | Status | Evidence | What to write |
+  |---|---|---|
+  | Lead | A label, an unverified premise doing all the work, or no contrast survives the deletion test | The missing contrast and the one record or rule to request |
+  | Conditional design | The contrast is distinct, but the document, variable, permission or timing is unverified | A short hypothetical comparison, its largest risk, the first check and a stopping condition; mark any longer illustration conditional |
+  | Pilot candidate | A traceable example supports the key fields and an observable difference | The full pilot plan with its evidence limits; search before any claim of originality |
+
+  A renamed field in the same file, two columns, two vendors or two labels
+  do not by themselves make a second, independent source.
 - **Research question:** one sentence naming the unit, the population and
   the outcome; general question first, setting second where possible
   ("Does X change Y? We use Z as the laboratory.").
@@ -77,7 +106,21 @@ idea look like a finished study.
   and what size of effect would matter (planned interpretation only).
 - **So what:** the group (standard setters, regulators, investors,
   auditors, managers, researchers) and the decision or belief that would
-  change. The reviewer scores importance from this line.
+  change, with its status. If an important user practice is inferred,
+  write the one observation that would make it untenable. The reviewer
+  scores importance from this line.
+- **What would make the first pilot fail:** the exact field, source, date,
+  unit and join key, or "unknown" for each. A public source does not
+  guarantee that the field is observable. Sample failures and missing
+  records as well as successes; keep one zero-event and one unidentifiable
+  example for every measurement idea. A pilot reports two things
+  separately: whether the measurement works (it can pass with a zero
+  result) and whether the effect was observed.
+- **Measurement ideas built on an accounting identity:** say what would
+  still be learned by a reader who already knows the identity, and check
+  whether one document already prints both values being compared. A
+  validation target rebuilt from the same reported numbers is a consistency
+  check, not independent validation.
 - **Best-fit journal and why:** using
   `../../acct-common/references/journal-lenses.md`; name a fallback if fit is
   marginal.
@@ -88,9 +131,11 @@ idea look like a finished study.
   a card.
 - **Literature coverage:** one label from
   `../../acct-common/references/evidence-and-privacy.md`, with the date.
-- **Unresolved overlap:** any named paper that might answer the question
-  and has not been read in the relevant part. It stays on the card until
-  read.
+- **Unresolved overlap:** any named paper that might answer the same
+  question and has not been read in the relevant part, with the reason it
+  could remove the increment. It stays on the card until read. A paper that
+  shares only a shock, data set or setting and studies another outcome is a
+  design lead: list it under closest papers, not here.
 - **Next decision:** one cheap check, what result means continue, and what
   to do if it fails.
 

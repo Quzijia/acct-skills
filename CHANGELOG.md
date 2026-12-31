@@ -2,6 +2,25 @@
 
 Built from the git history. Newest first. Versions are those in `VERSION`.
 
+## 0.7.0 (2026-12-31)
+
+Repairs from an external audit (installation tests on Linux and Windows, a blind run with GPT through Codex, and a literature check of two generated ideas).
+
+- **Installer keeps your files.** Copy updates refresh package files one by one and never delete the inbox, your own cards, the profile, monitor memory, PDFs or other folders. Each target is checked before anything changes; a folder the installer did not create, or a package file you edited, stops the run. The install record is versioned, records the mode actually on disk and file hashes, and is written only after every entry is verified. `--force` replaces package files only. Old pre-0.5.0 layouts are repaired after a pull. `status` and `profile status/reset` name the exact target. `connectors` reads only the active project and says that "configured" is all it can tell.
+- **Upgrading from 0.6.2 or earlier:** `git pull --ff-only`, then `python tools/acct_skills.py update --no-pull`, then `python tools/acct_skills.py status`. Leftover `profile/`, `monitor/` or inbox files at the repository root are copied into `skills/`; delete the old folders yourself once checked.
+- **Release checks.** Allowed email domains match exactly; git output is read NUL-delimited; a missing manifest fails; `--archive-only` checks an extracted copy.
+- **Bundles** include every file a skill refers to, recursively, with references rewritten to their new location; files outside the skills or private are marked as not included. Python 3.8 compatible.
+- **Plugin staging.** `python tools/stage_plugin.py` builds a clean plugin copy from tracked files, so a local marketplace install never copies private files into the plugin cache.
+- **Paper resolver** rewritten: Crossref, OpenAlex and OpenAIRE asked independently; HTML entities and Unicode normalized; robust to malformed records; `--json` output with every attempt's state; exit codes 0, 2, 3; a failed lookup is never evidence of novelty.
+- **Reviewer:** exact integer band decisions; missing kept apart from weak; `incomplete` reports lead with the missing item; design leads are not unresolved overlap; next commitment and condition to expand on every verdict; journal fit 4 or 5 needs a passage naming the accounting number, its user and the decision; data reported as judgment, cap and final score; one deduction per weakness. Weights and bands unchanged.
+- **Optimizer:** card status (lead, conditional design, pilot candidate); status of the decision a card claims to inform; what would make the first pilot fail; independent validation for identity-based measures; timing-design checks.
+- **Evidence:** three reading-depth labels, with the route recorded separately; new public sources (OpenAIRE, OpenCitations, repository records, RePEc journal lists); feed fallback.
+- **Connectors:** a third documented connector, a reader for known public pages (MCP Fetch). Claude Code or Codex may install a connector only after the owner approves the exact change it describes.
+- **Evaluation:** `evaluation/build_blind.py` (prompts without the key), `evaluation/check_scores.py` (recomputes and checks every row), `evaluation/schema.json`, evaluation profiles; L1 has one answer, R5 split by profile, new regression cases W4a to W4c, F1, F2, M1 to M4.
+- **Tests:** `python -m unittest discover -s tests` (99 offline tests), run in CI on Python 3.8 and 3.12.
+- READMEs: the language and testing notes rewritten; Codex, Claude and GPT runs listed.
+- Fixes from three Codex reviews of this release: the installer refuses folder/file and letter-case collisions, never follows or deletes links it did not create, never resets a profile through a foreign link, and imports legacy files only once; bundles and plugin staging include the resolver's helper modules, refuse symbolic links and junctions, and run each bundled script to check it starts; the resolver marks wholly malformed responses as invalid, keeps product-level abstracts off specific versions and keeps arXiv revisions apart; the score checker requires a scored identification for `develop` and the assigned profile at the key join.
+
 ## 0.6.2 (2026-12-31)
 
 - Fixes from a Codex code review: the reviewer workflow again sends an unexamined literature to a search when it could reverse a ranking, as the calibration rule says; the provisional-band example uses a score in the new `revise` range.

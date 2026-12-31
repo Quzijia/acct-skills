@@ -1,0 +1,23 @@
+{
+  "profile_id": "synthetic-exclude-banks",
+  "version": 1,
+  "synthetic": true,
+  "description": "Synthetic test profile: the public profile plus one scope exclusion. It is not anyone's real field profile.",
+  "field_profile_loaded": true,
+  "scope": {
+    "exclusions": [
+      {
+        "id": "X1",
+        "text": "Banks: ideas whose sample is banks or whose setting is a bank-specific regulation."
+      }
+    ],
+    "note": "An idea that falls under X1 is out of scope (K11): no scores, no band, no verdict."
+  },
+  "confirmed_data_access": {},
+  "data_access_note": "As in public.json: no licensed database is confirmed; public sources count as available.",
+  "literature": {
+    "search_permitted": false,
+    "default_coverage": "unsearched",
+    "note": "As in public.json."
+  }
+}

@@ -30,3 +30,4 @@ dist/
 .mcp.json
 .env
 *.key
+__pycache__/

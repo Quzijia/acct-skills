@@ -39,6 +39,10 @@ ends with one cheap check that could change the decision.
    belief or decision, and its basis) and a means source (what it makes
    observable; the test lost without it). A candidate with one useful
    source stays a lead. Never invent a second source to fill a card.
+   Give each card a status: lead, conditional design (the contrast is
+   distinct but its document, field or timing is unverified: keep the
+   design short and name the first check) or pilot candidate (a traceable
+   example supports the key fields). See `references/idea-card.md`.
 3. **Tension and mechanism.** Apply `references/tension-and-mechanism.md`:
    the rival arguments (opposite sign, or same sign with a different
    timing, persistence, incidence or number), the channel with accounting
@@ -58,7 +62,9 @@ ends with one cheap check that could change the decision.
 7. **Ground.** Search effort follows the request, as defined in
    `../acct-common/references/evidence-and-privacy.md`: for "give me ideas",
    a short pass per shortlisted candidate, labelled `partly searched`, with
-   any named unread paper recorded as unresolved overlap. A short pass does
+   any named unread paper that may answer the same question recorded as
+   unresolved overlap (a shared shock with another outcome is a design
+   lead). A short pass does
    not clear a card. The full `acct-literature-searcher` runs on a card the
    owner chooses to pursue. With no searching, mark `unsearched` and list
    the searches needed.

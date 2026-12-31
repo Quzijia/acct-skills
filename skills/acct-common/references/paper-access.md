@@ -24,6 +24,12 @@ Do not assume a level from the product name. Test it: try one harmless
 lookup. If a tool is missing or refused, drop to the level below and say so.
 Never fill a gap from memory.
 
+The level is for display; the tools decide what can be done. Check them
+separately: search, opening a known public address, shell networking,
+local files, and reading PDFs. A web reader can work when shell networking
+does not. A supplied-only request makes no external request at all. Never
+claim that a shell command ran in a browser-only session.
+
 ## 2. What to do at each level
 
 **Level A: supplied only.** Work from pasted text, uploaded files and the
@@ -41,8 +47,10 @@ the abstracts or PDFs of the closest three to five papers.
   treat numbers from a summary as unverified until checked against the paper.
 - Full text comes mainly from files the owner uploads. Ask for the few
   papers that decide the verdict, not for everything.
-- Reading depth is usually `abstract only` unless a file was uploaded; text
-  seen only through the fetch tool is `read (fetch-tool extract)`.
+- Reading depth is usually `abstract only`. An uploaded file is one route to
+  `read`, not the only one: an article body returned in HTML by a fetch
+  tool also counts when the question, setting, design and main result are
+  all there (route: fetch tool). A fetch tool's summary does not.
 - With a small allowance of searches and fetches, match open versions for
   the two or three closest papers first, not for every row. For full text
   that refuses, hand the owner the DOI or link and ask for the PDF.
@@ -92,10 +100,15 @@ feeds and indexes below were opened on 2026-12-30 unless marked.
 |---|---|---|
 | Crossref | New and early-view articles by journal; SSRN and NBER records | `https://api.crossref.org/journals/{ISSN}/works?...` |
 | OpenAlex | All versions of a paper; citing papers; open copies | `https://api.openalex.org/works/doi:{DOI}` |
+| OpenAIRE Graph | Links a DOI to its SSRN, arXiv and repository versions | `https://api.openaire.eu/graph/v4/research-products?filter=pids.value:{DOI}`; check both scheme and value in `pids`, then `instances[].urls`. Zero records is common for new articles (2026-12-31) |
+| OpenCitations | Forward citations by DOI | `https://api.opencitations.net/index/v2/citations/doi:{DOI}` (a top-level array); merge with OpenAlex `cites:` and deduplicate; counts differ by provider |
+| DataCite and arXiv records | Version history of a known arXiv paper | `https://api.datacite.org/dois/10.48550/arXiv.{id}`, `https://export.arxiv.org/api/query?id_list={id}`; dates from the individual entry. A DataCite miss does not invalidate a DOI held at Crossref |
+| Institutional repositories (OAI-PMH) | Metadata and the accepted-manuscript PDF of a known item | the repository's advertised `?verb=GetRecord&metadataPrefix=oai_dc&identifier=...`; parse repeated identifier and relation fields; not every identifier is a URL |
 | NBER | Working papers | search on nber.org |
-| RePEc / IDEAS, EconPapers | Versions, series, repository copies | search by title |
+| RePEc / IDEAS, EconPapers | Versions, series, repository copies | journal directories, e.g. `https://ideas.repec.org/s/bla/joares.html`, `https://econpapers.repec.org/article/eeejaecon/`; parse the article links and check the DOI on the item page. IDEAS and EconPapers are one source family. An abstract link can be labelled as a PDF |
 | Journal feeds | New articles without opening the publisher page | JAE `https://rss.sciencedirect.com/publication/science/01654101`; JAR `https://onlinelibrary.wiley.com/feed/1475679x/most-recent`; CAR `https://onlinelibrary.wiley.com/feed/19113846/most-recent`; RAST `https://link.springer.com/search.rss?facet-journal-id=11142&query=`; Management Science `https://pubsonline.informs.org/action/showFeed?type=etoc&feed=rss&jc=mnsc`. TAR: no feed address found; verify on the journal's home page or use Crossref |
 | Conference programmes | Work one to three years from publication | official programme pages |
+| When a feed refuses | Journal feeds returned 403 for JAE, JAR and CAR on 2026-12-31 | fall back to Crossref by ISSN with separate `created` and online-publication date windows; report pagination and date gaps; filter non-research items (editorials, awards) |
 | Web search on the exact title plus "pdf" | Author and university copies | built-in search |
 
 ### Discovery that needs something from the owner
@@ -113,7 +126,12 @@ feeds and indexes below were opened on 2026-12-30 unless marked.
 In order of preference:
 
 1. An open copy: open-access article, NBER, institutional repository,
-   author page, arXiv copy of an identified paper.
+   author page, arXiv copy of an identified paper. For a paper that could
+   change a verdict, if one route is blocked, try a different permitted
+   source family (repository, conference, author page); two links that
+   lead to the same blocked location count once. Check what came back: a
+   PDF request that returns an HTML page is HTML; a header-only PDF or a
+   sign-in page is not the paper.
 2. The owner's own copy: uploaded or in a local folder.
 3. A browser session the owner is signed into through their library.
 
@@ -132,13 +150,19 @@ found with their original titles, and say when this pass was not done:
 ## 4. Optional connectors (opt-in only)
 
 Connectors extend access in command-line and desktop agents. None is
-required. Never install, enable or configure one without the owner asking
-for that specific connector in the current session. See `docs/mcp-setup.md`
-at the repository root.
+required. Offer one only when it would close a specific gap, and only an
+account-free tool. Never install, enable or configure one without the
+owner's explicit approval of that exact change in the current session:
+first state the publisher, pinned version, commands, paths, client and
+scope, hosts contacted, data sent and how to remove it. After approval, run
+the client's own command, check one public page, and report. If the owner
+declines or does not answer, continue with the routes available. The
+procedure and templates are in `docs/mcp-setup.md` at the repository root.
 
 | Connector | What it adds | Conditions |
 |---|---|---|
 | Browser the owner controls | Pages that refuse automated requests: journal early-view lists, Google Scholar, library databases | The owner signs in themselves. One page at a time, no bulk downloading, no challenge solving on their behalf, stop at any refusal |
+| Reader for known public pages (MCP Fetch) | Opening a known public page when the session's tools cannot: repository records, author pages, RePEc items | Approved host list only; robots rules and the private-address guard stay on; no proxies; not a search index or PDF reader |
 | Research-data checks for WRDS | Checking that a variable or table exists, for the feasibility score | Preferred route: the owner runs the official `wrds` package and pastes table and column names. No community server is recommended (see `docs/mcp-setup.md`); WRDS's AI policy restricts sending its data to a model. Names and types only, never rows, no export |
 
 arXiv is a secondary route: read an identified paper's copy there when
@@ -179,7 +203,7 @@ Add to every search or scan report:
 Access level: [A / B / C / D], [tools actually used]
 Connectors used: [none / names]
 Not reachable this session: [sources]
-Papers read from: [open copy / fetch-tool extract / owner's copy / library / abstract only], per paper
+Route per paper: [open copy / fetch tool / owner's copy / library], with the depth (`read` / `abstract only` / `title only`) given separately
 ```
 
 ## 7. Test log, 2026-12-30

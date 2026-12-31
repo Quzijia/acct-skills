@@ -19,8 +19,12 @@ Title-only leads go in the coverage block, not in the table.
   2015, Compustat").
 - **What it already shows:** the main finding and the mechanism tests that
   succeeded. Facts from the paper only.
-- **Overlap with the idea:** which of question, construct, setting, design
-  and mechanism coincide. This column is inference; say so where unclear.
+- **Overlap with the idea:** compare each element separately: question,
+  reporting unit, the period being measured, the date of the document used,
+  benchmark, outcome and the extra test. Say which coincide. Tie each
+  judgment to the version inspected (title: lead; abstract: provisional;
+  findings: with their page, section or table). This column is inference;
+  say so where unclear.
 - **What remains new:** what the idea adds that this paper does not. If
   nothing, write "nothing found" and report it under "papers that hurt".
 
@@ -29,6 +33,11 @@ close abstract is a provisional warning. A statement that a paper answers
 the question needs the question, setting, design and result read, and a
 sentence on why no incremental test survives. One paper in several versions
 is one row; name the version read and note any difference that matters.
+Group renamed drafts under one family only when identity evidence supports
+it (same authors, the same SSRN or other identifier, a matching question);
+reading one version never certifies the others. A working paper and the
+journal article can have different identifiers and dates; keep the page
+references for each.
 
 Order rows from closest to least close. Three to ten rows is normal; there
 is no quota.
@@ -55,7 +64,7 @@ when close papers' results conflict, say so instead of choosing.
 Access level: A / B / C / D, with the tools actually used
 Connectors used: none / names
 Not reachable this session: (sources)
-Papers read from: open copy / fetch-tool extract / owner's copy / library / abstract only, per paper
+Route per paper: open copy / fetch tool / owner's copy / library, with the depth (`read` / `abstract only` / `title only`) given separately
 Coverage: searched / partly searched / supplied-only / unsearched
 Date of search:
 Sources searched: (journals, SSRN, conference programmes, forward citations)
@@ -64,8 +73,13 @@ Queries used:
 Matched to an open version: (which papers, where; which not)
 Unread leads: (title, outlet, why not read)
 Screened out at abstract level: (paper, and the reason in a few words)
-Unresolved overlap: (a named paper that might answer the question and was
-  not read in the relevant part; "none" if none) and the next source to read
+Unresolved overlap: (a named paper that might answer the same question and
+  was not read in the relevant part, with why it could remove the
+  increment; "none" if none) and the next source to read
+Design leads: (papers sharing only a shock, data set or setting, with
+  another outcome; not overlap)
+Failed lookups: (provider and state, e.g. rate limited, blocked, no match;
+  a failed lookup is not evidence of novelty)
 ```
 
 The four access lines are defined in

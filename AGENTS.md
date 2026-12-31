@@ -33,8 +33,11 @@ natively, and for anyone working inside this repository.
 1. Build the bundles once: `python tools/build_bundle.py` (writes `dist/`).
 2. Upload `dist/acct-all-skills.md`, or the one skill you need, to the chat.
 3. State the request. Expect access level A or B: the skills search with the
-   chat's own web tool and read full text only from PDFs you upload.
-4. Upload the PDFs of the few papers that decide the answer.
+   chat's own web tool and read full text from article pages it can open or
+   from PDFs you upload. Reading depth is one of `read`, `abstract only`,
+   `title only`; how the text was reached is stated separately.
+4. Upload the PDFs of the few papers that decide the answer when the chat
+   cannot open them.
 
 ## Rules that hold for every model
 
@@ -58,3 +61,7 @@ natively, and for anyone working inside this repository.
 - Bump `VERSION` when skill behavior changes, and set the same version in
   `.claude-plugin/plugin.json`, `plugin.json` and `gemini-extension.json`
   (`python tools/check_repo.py` fails if they differ).
+- Run `python -m unittest discover -s tests` before committing a change to
+  `tools/` or a skill's `scripts/`.
+- A local plugin install is made from `python tools/stage_plugin.py`
+  (tracked files only), never from the working copy.

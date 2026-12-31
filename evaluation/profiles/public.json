@@ -1,0 +1,18 @@
+{
+  "profile_id": "public",
+  "version": 1,
+  "synthetic": false,
+  "description": "Neutral public profile for blind evaluation runs. It reproduces the default research scope in skills/acct-common/references/research-scope.md and adds nothing from any researcher's field profile.",
+  "field_profile_loaded": false,
+  "scope": {
+    "exclusions": [],
+    "note": "No exclusions: kill test K11 passes for every idea."
+  },
+  "confirmed_data_access": {},
+  "data_access_note": "Empty means no licensed database is confirmed. Public sources anyone can download without a licence (EDGAR, regulators' and exchanges' sites, patent offices, OECD and similar statistics) count as available under the rubric. A commercial or proprietary source named in an idea is a proposed route, not a confirmed licence, and stays 'availability unknown'.",
+  "literature": {
+    "search_permitted": false,
+    "default_coverage": "unsearched",
+    "note": "Reviewers may not search. Coverage is 'unsearched' unless the prompt supplies papers, in which case it is 'supplied-only'."
+  }
+}

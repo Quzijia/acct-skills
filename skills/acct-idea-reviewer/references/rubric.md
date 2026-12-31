@@ -15,8 +15,15 @@ Six dimensions, each scored with a whole number from 1 to 5. Weights sum to
 ## Scoring rules
 
 - **Whole numbers only.** Weighted score = sum(score × weight) / sum(assessed
-  weights), rounded to two decimals. Band thresholds in `calibration.md`
-  include their lower bound (4.00 is `develop`).
+  weights). Decide the band with exact integers: compare the numerator with
+  the threshold times the assessed weight (for full coverage, 400 or more is
+  `develop`). Round to two decimals only for display. Band thresholds in
+  `calibration.md` include their lower bound (4.00 is `develop`).
+- **Missing is not weak.** A field the idea does not give is `not given`,
+  and a dimension with no basis is `not assessed`; a field that is given
+  but flawed is scored low. Do not score an absent comparison or measure
+  as a weak one. For each omission that matters, record the field, why it
+  is essential and the smallest answer that would fill it.
 - **Idea stage.** Score what the idea states or plans, not what a finished
   paper would contain. Do not demand results. Where an anchor mentions
   something only a finished paper can have, the planned version counts.
@@ -31,6 +38,11 @@ Six dimensions, each scored with a whole number from 1 to 5. Weights sum to
 - **Each feature is credited once.** A placebo, reversal or other pattern
   that rival stories cannot produce is credited under **identification**.
   Tension and mechanism is about the two-sided argument and the channel.
+  Each weakness is charged once, too: when one missing element (a lost
+  benchmark, say) lowers two dimensions, give a separate reason for each,
+  or keep the deduction in the dimension it belongs to. Lower contribution
+  only if the promised new observation disappears, and tension only if the
+  rival accounts no longer differ on any observation still in the design.
 - **What the reviewer may know.** Three kinds of literature knowledge, with
   different effects:
   - *Verified overlap* (a paper read in the relevant part) can lower
@@ -167,7 +179,12 @@ measure should move, or whose coverage is not assessed; 3: the measure is standa
 construct; 2: no validation and known reasons to doubt the measure; 1: no
 measure of the construct. A bare association question with no measure to
 validate is not descriptive in this sense; score it as association (K10
-applies). Causal side claims in such an idea (for
+applies). Credit a planned check for what it could expose, not as proof
+that it is feasible. Record whether the benchmark is independent of the
+measure's inputs: a target rebuilt from the same reported numbers is a
+consistency check, and the report says so. A stricter score for partly
+independent benchmarks is under consideration and is not part of the
+rubric until a separate calibration run supports it. Causal side claims in such an idea (for
 example "adoption follows cost and benefit") are scored as cross-sectional
 association, and do not lower the validation score.
 
@@ -205,6 +222,11 @@ key assumption is defended and its relaxation discussed.
 - **2:** The key variable needs data that probably cannot be obtained (K5).
 - **1:** The construct cannot be measured.
 
+Report data in three parts: the measurement judgment without any access
+cap, the access cap that applies (from "Data availability" above, or
+"none"), and the final score. Confirming a licence can lift a cap; it does
+not improve construct validity.
+
 Experiments: score the measures and the feasibility of recruiting the pool.
 Analytical ideas: score whether predictions map to observable quantities;
 `N/A` only for purely theoretical work by design.
@@ -221,6 +243,13 @@ applied to accounting phenomena); the earlier cap of 4 on JAE fit no
 longer applies. Show the fit score beside
 the weighted score in every report, so research quality and outlet fit stay
 visible separately.
+
+For 4 or 5, quote or point to the part of the idea that names the
+accounting number or disclosure, who uses it and the decision or belief it
+changes. If no such passage exists, the score is at most 3. Accounting
+data used only to define the sample or the peer groups (for example,
+segment membership that only defines peers) is not an accounting channel;
+a disclosure that changes what investors know is.
 
 - **5:** Accounting information is central to the mechanism, and the method
   and topic are ones the journal states it publishes.

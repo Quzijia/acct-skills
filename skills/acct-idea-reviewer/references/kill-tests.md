@@ -61,7 +61,10 @@ Report each test as `pass`, `fail`, or `cannot judge` (with what is missing).
   enough to matter is informative; an imprecise estimate near zero leaves
   the question open. At idea stage ask for the planned interpretation only.
   Do not ask for, or supply, invented coefficients, base rates or power
-  calculations.
+  calculations. When K4 is a concern, name the group, subsample or
+  precision statement that would make the null informative, so the repair
+  is concrete. A K4 concern with a plausible repair does not cap tension;
+  the cap applies only when no repair is plausible.
 - **Stated question and testable question.** When the question an idea
   states differs from the only question its design can answer, judge K7 and
   contribution against the question the design can answer, and raise the

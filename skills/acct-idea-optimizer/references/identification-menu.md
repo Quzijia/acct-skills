@@ -92,6 +92,14 @@ claiming an effect. The reviewer scores against the same table
 - **Believable when:** short windows, clean dates, cross-sectional
   predictions about which firms should react more.
 
+**Timing designs with repeated actors** (for example, analysts revising
+after a guidance cut and a later call): use variation in the gap between
+the two events, keep actors who never revise in the risk set, treat
+same-day ordering as unknown when times are missing, and separate calendar
+delay from delay relative to the second event. A revision after the call
+can reflect news from the call or the call drawing attention; without
+these checks, keep the claim at timing association.
+
 ## Structural estimation
 
 - **Fits:** the question needs a counterfactual or a parameter that reduced

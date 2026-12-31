@@ -22,8 +22,14 @@ Journal fit: {score} ({journal})
 Development potential: high / medium / low
 Confidence: high / medium / low
 Literature coverage: {label} ({date}); unresolved overlap: {paper, or "none"}
+Missing items: {field: why essential; smallest answer}, or "none"
 Next action: {one check}; continue if {result}; stop or change if {result}
+Next commitment: {how far the evidence supports going (calibration.md, "Next commitment")}
+Condition to expand: {what would justify more}
 ```
+
+For an `incomplete` idea, put the missing items first, before the band, so
+the reason for withholding a verdict is as visible as the number.
 
 Then one paragraph on the deciding reasons. If the verdict is `develop` on
 `unsearched` or `supplied-only` coverage, say here that the search comes
@@ -77,6 +83,9 @@ Type: demonstrated flaw / gap / open question
 |---|---:|---:|---|---|
 
 Then the weighted score, coverage and comparable calibration exemplar(s).
+For data, give the measurement judgment, the access cap (or "none") and the
+final score. For journal fit 4 or 5, point to the passage that names the
+accounting number, its user and the decision.
 
 ### 9. What would change the verdict
 
@@ -111,7 +120,9 @@ Five blocks:
 4. **Literature coverage:** the label, what was not checked, and any
    unresolved overlap by name.
 5. **Next step:** the single check most likely to change the verdict, with
-   what result means continue and what result means stop.
+   what result means continue and what result means stop, and the next
+   commitment. For an `incomplete` idea, start block 1 with the missing
+   item.
 
 The brief and the detailed report must give the same band, final verdict
 and basis.
@@ -127,3 +138,18 @@ Then report only the sections affected by the change. Keep IDs; never
 renumber. If the card is resubmitted with no new evidence, do not rescore:
 say which concern is still open and what would settle it. A review request
 does not license rewriting the idea.
+
+**Evidence update on the same card.** When new evidence arrives (a search,
+a filing, a read paper) for an unchanged card, keep the earlier review as
+it was and add rows, not overwrite:
+
+| Row | Scores (C, T, I, Imp, D, F) | Weighted (assessed weight) | Band | Final verdict |
+|---|---|---|---|---|
+| Earlier review ({date}) | | | | |
+| Contribution only updated, other five held fixed | | | | |
+| Current review on the current rubric | | | | |
+
+Explain every score that changed in words, with its anchor. Keep coverage,
+confidence, band and final verdict on separate lines. If the question, the
+estimand or the population changes, it is a new card: give it a new ID and
+a new search.

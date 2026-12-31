@@ -19,7 +19,7 @@ Every finding carries one signal:
 - `RESEARCH`: partial overlap; a specific distinction needs checking.
 - `FOLLOW-UP`: substantial overlap; a decision about the idea is needed.
 
-A signal describes the finding. It does not start another skill by itself. When no idea is under watch (for example in `cited-by-watch`), grade overlap against the tracked paper's question and the scope's clusters, and say so; a paper read by title only is `not graded`.
+A signal describes the finding. It does not start another skill by itself. For `RESEARCH` and `FOLLOW-UP`, record the lead reason and whether the paper could remove the idea's increment: only a paper that may answer the same question is an unresolved overlap for the reviewer; one sharing only a shock or data set is a design lead. When no idea is under watch (for example in `cited-by-watch`), grade overlap against the tracked paper's question and the scope's clusters, and say so; a paper read by title only is `not graded`.
 
 ## Modes
 

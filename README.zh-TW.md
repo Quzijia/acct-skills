@@ -53,6 +53,19 @@ python tools/acct_skills.py install --agent claude
 | Codex 外掛 | `codex plugin marketplace add <owner>/<repo>`，然後在外掛目錄中安裝「Accounting Research Skills」 | `skills/` 中的七個技能，名稱帶前綴：明確呼叫請寫 `$acct-skills:acct-idea-reviewer`（在 Codex CLI 0.180.0 的測試中，短名稱 `$acct-idea-reviewer` 沒有叫用技能）；直接用自然語言提問仍會依描述自動選用技能 |
 | Gemini CLI 擴充 | `gemini extensions install https://github.com/<owner>/<repo>` | `skills/` 中的七個技能，並把 `GEMINI.md` 作為上下文載入 |
 
+從你自己的複製安裝外掛時，先產生一份乾淨副本，這樣外掛快取不會收到你的私人檔案
+（領域畫像、追蹤紀錄、收件匣、工作目錄）：
+
+```text
+python tools/stage_plugin.py
+claude plugin marketplace add ./dist/plugin-stage
+claude plugin install acct-skills@acct-skills
+codex plugin marketplace add ./dist/plugin-stage
+codex plugin add acct-skills@acct-skills
+```
+
+不要把工作副本本身加為外掛市集。如果已經註冊了名為 `acct-skills` 的市集（例如來自 GitHub），先移除它。
+
 外掛和擴充是唯讀副本，每次更新都會被取代，所以寫在技能旁邊的內容會遺失：領域畫像、
 追蹤紀錄和儲存的工作。適合試用。日常使用請複製儲存庫並執行上面的安裝程式，它把技能連結到
 你的工作副本，這些目錄得以保留。
@@ -60,10 +73,10 @@ python tools/acct_skills.py install --agent claude
 安裝程式把七個技能目錄以及 `skills/exemplars/`、`skills/monitor/` 和私有的 `skills/profile/` 連結到代理的 skills
 目錄，儲存庫始終是唯一來源。無法建立連結時加上 `--mode copy`。安裝後請開啟新的工作階段。
 
-已測試：Windows 上向 Claude Code 的連結安裝和複製安裝，以及用 `claude plugin validate`
-驗證 Claude Code 外掛清單。Codex 和 Gemini 的目錄位置、Codex 外掛檔案和 Gemini 擴充檔案
-依據這兩個工具 2026-12-30 的文件，均未完整實測；Codex 市集條目使用的本機路徑寫法在其文件中
-有說明但沒有範例。
+已測試：Windows 上向 Claude Code 的連結安裝和複製安裝；用 `claude plugin validate` 驗證
+Claude Code 外掛清單；Codex 在 Windows（CLI 0.180.0）和 Linux 上從連結安裝和本機外掛兩種方式
+都識別並載入了全部七個技能；評審測試分別用 Claude 模型和 Codex 中的 GPT 執行過。Gemini 的
+目錄位置和擴充檔案依據其文件撰寫，尚未完整實測。
 
 ## 更新
 
@@ -77,6 +90,8 @@ python tools/acct_skills.py status
 `update` 執行 `git pull --ff-only` 並重新整理複製安裝的副本；連結安裝無需其他操作。
 在執行 `schedule --enable` 之前不會自動更新（Windows 上建立排程工作；macOS 和
 Linux 上會印出一行 cron 設定供你加入）。
+
+更新會保留收件匣檔案、你自己的卡片、領域畫像、追蹤紀錄和 PDF。如果你修改過某個程式檔案，`update` 會停下並指出它；`install --force` 會換成發布版本，不會動你的資料。**從 0.6.2 或更早版本升級：** 先執行 `git pull --ff-only`，再執行 `python tools/acct_skills.py update --no-pull`，然後執行 `status`；儲存庫根目錄下殘留的 `profile/`、`monitor/` 或收件匣檔案會被複製到 `skills/`，確認後請自行刪除舊目錄。
 
 ## 按你的領域調整
 
@@ -98,13 +113,15 @@ Linux 上會印出一行 cron 設定供你加入）。
 | 級別 | 工作階段具備 | 可以期待 |
 |---|---|---|
 | A | 只有對話 | 依據你貼上或上傳的內容 |
-| B | 網頁搜尋和上傳（聊天應用） | 透過搜尋發現論文；全文來自你上傳的 PDF |
+| B | 網頁搜尋和上傳（聊天應用） | 透過搜尋發現論文；全文來自聊天工具能開啟的文章頁面，或你上傳的 PDF |
 | C | 命令列和網路（命令列代理） | 索引查詢、期刊訂閱源、把開放版本當作檔案閱讀 |
 | D | C 加上你啟用的連接器 | 需要你自己瀏覽器的頁面；資料核對 |
 
-`docs/mcp-setup.md` 記錄了兩個連接器：由你自己操作的瀏覽器，以及用於 WRDS 可行性核對的
-研究資料連接器。兩者都需要你主動啟用：本儲存庫不安裝、不設定任何東西，每條指令由你自己
-執行，金鑰不會提交。`python tools/acct_skills.py connectors` 只印出它們的狀態。
+`docs/mcp-setup.md` 記錄了三個連接器：由你自己操作的瀏覽器、用於 WRDS 可行性核對的
+研究資料連接器，以及讀取已知公開網頁的閱讀器。三者都需要你主動啟用：安裝或更新技能
+不會設定任何連接器，金鑰不會提交。你可以自己執行指令，也可以讓 Claude Code 或 Codex
+在你核准它說明的具體變更（工具、版本、指令、路徑、存取的網站、移除方法）之後代為執行。
+`python tools/acct_skills.py connectors` 只印出它們的狀態。
 
 ## 在網頁聊天中使用
 
@@ -113,7 +130,7 @@ python tools/build_bundle.py
 ```
 
 會產生 `dist/`（被 git 忽略）：每個技能一個 Markdown 檔案、一個 `acct-all-skills.md`，
-以及每個技能一個 zip。上傳檔案，說明需求，再上傳關鍵論文的 PDF。那裡的取得級別是 A 或 B。
+以及每個技能一個 zip。上傳檔案，說明需求，再上傳關鍵論文的 PDF。那裡的取得級別是 A 或 B。每個打包檔都包含該技能引用的全部檔案；技能以外的檔案標為「(not included)」，私人目錄標為「(private, not included)」。
 
 ## 目錄結構
 
@@ -132,7 +149,9 @@ evaluation/                 測試案例與評審結果
 docs/mcp-setup.md           可選連接器：設定、檢查、移除
 tools/acct_skills.py        安裝、更新、狀態、排程、連接器、畫像
 tools/build_bundle.py       產生網頁聊天用的打包檔（寫入 dist/）
-tools/check_repo.py         發布前的檢查
+tools/stage_plugin.py       從已追蹤檔案產生乾淨的外掛副本（寫入 dist/plugin-stage）
+tools/check_repo.py         發布前的檢查（檢查解壓副本時用 --archive-only）
+tests/                      離線測試：python -m unittest discover -s tests
 AGENTS.md                   任何模型如何使用這些技能
 work/                       儲存的選題卡片與評審（不會提交）
 ```
@@ -141,14 +160,13 @@ work/                       儲存的選題卡片與評審（不會提交）
 
 - **校準樣本少。** 評審的高分錨點基於七篇已發表論文，其中四篇來自同一期刊。
 - **JAE 的範圍取自出版商目錄頁。** 作者指南的內容來自擁有者提供的摘要，未直接讀取。
-- **評估有限。** 弱選題案例是人工建構的，強選題案例同時也是評分標準的錨點，
-  0.3.0 版規則修訂只在為它編寫的 15 個迴歸案例上測試過。見 `evaluation/results.md`。
+- **評估有限。** 弱選題案例是人工建構的，而且比已發表論文的案例短；強選題案例同時也是評分標準的錨點，
+  所以僅憑「分得開」還不足以說明判斷力。見 `evaluation/results.md`。
 - **出版商網站拒絕自動存取。** 檢索使用 Crossref 和 OpenAlex，再為每篇接近的論文比對開放版本（SSRN 紀錄、NBER、機構典藏、作者網頁）；沒有開放版本的論文只讀摘要並列出供你自行開啟；在聲稱
   重疊之前仍須閱讀論文。除非提供 PDF，追蹤掃描只讀摘要。
-- **0.4.0 的新功能測試很少。** 領域適配尚未在其他領域的論文上執行，網頁聊天打包檔尚未在聊天應用中試用，連接器指令來自文件、未實際設定。
+- **部分功能測試較少。** 領域適配已在另一個領域（審計）上執行過；網頁聊天打包檔已產生並檢查，但尚未在聊天應用中實際使用；連接器指令尚未實際執行。
 - **掃描按需執行。** 文獻追蹤沒有排程。
-- **技能檔案為英文。** 提問和回答支援三種語言，模型讀取的指令只有英文版。
-- **僅在 Claude 上測試過。** 技能是純文字指令，其他模型應當可用，但尚未比較效果。
+- **指令為英文，回答用你的語言。** 技能檔案以英文撰寫，每個技能的描述都包含簡體和繁體中文的觸發詞。用英文、简体中文或繁體中文提問，就會用同一種語言回答。
 - **結論只是「是否值得繼續投入」的建議**，不是對錄用的預測。
 
 ## 致謝

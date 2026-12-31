@@ -59,16 +59,45 @@ Publisher pages and SSRN's own pages refuse automated access. Before
 settling for `abstract only`, match the paper to an open version. Do this
 for every paper that would enter the closest-work table.
 
-One command runs the first two lookups below (checked 2026-12-30):
+One command runs the index lookups below (rewritten 2026-12-31):
 
 ```text
 python ../scripts/open_version.py --doi {DOI}
 python ../scripts/open_version.py --title "{exact public title}" --abstract
+python ../scripts/open_version.py --doi {DOI} --json
+python ../scripts/open_version.py --probe
 ```
 
 The script is in this skill's `scripts/` folder (path shown relative to this
-file) and needs only Python 3.8+. An agent that cannot run Python makes the
-same calls directly.
+file), with its two helper modules beside it; it runs from any folder and
+needs only Python 3.8+. An agent that cannot run Python makes the same calls
+directly.
+
+- For a DOI it asks Crossref, OpenAlex and OpenAIRE independently, so one
+  refusal or rate limit does not stop the others; DataCite only when
+  Crossref has no record. It follows SSRN DOIs and arXiv identifiers it
+  finds, then searches the paper's own title under the SSRN prefix. A title
+  you give with `--title` is the only text it searches; never pass an
+  unpublished idea.
+- Records join one work only through a shared or linked identifier, or the
+  same normalized title plus a matching author. A same-title record
+  without that link, or a similar title, stays a separate lead.
+- Output: links are leads; nothing has been read. `access` is what the
+  provider asserts, never checked. `--json` prints one object (schema
+  `acct.paper-access/1`) with every attempt and its state (`metadata`,
+  `no_match`, `missing`, `auth_required`, `blocked`, `rate_limited`,
+  `timeout`, `server_error`, `network_error`, `tls_error`,
+  `invalid_response`, `refused`).
+- Exit 0: a usable result, partial results, or a completed search with no
+  match. Exit 2: invalid arguments. Exit 3: nothing answered, or some
+  lookups failed and nothing usable was found. A failed lookup is not
+  evidence that no open version exists, or of novelty.
+- An abstract that an index gives for the whole work, without saying which
+  version it describes (OpenAIRE, OpenAlex), is reported once per work
+  (`work_abstracts` in the JSON), never under a version. Only Crossref,
+  DataCite and arXiv abstracts belong to a specific version.
+- It does not open landing pages or PDFs, so it cannot tell a PDF from an
+  HTML page; check that when you open the link.
 
 | Step | Call | What it gives |
 |---|---|---|

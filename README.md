@@ -55,6 +55,21 @@ python tools/acct_skills.py install --agent claude
 | Codex plugin | `codex plugin marketplace add <owner>/<repo>`, then install "Accounting Research Skills" from the Plugins directory | The seven skills from `skills/`, listed with a prefix: call one explicitly as `$acct-skills:acct-idea-reviewer` (in a test with Codex CLI 0.180.0 the short name `$acct-idea-reviewer` did not attach the skill); plain requests still pick the skill by its description |
 | Gemini CLI extension | `gemini extensions install https://github.com/<owner>/<repo>` | The seven skills from `skills/`, with `GEMINI.md` loaded as context |
 
+To install the plugin from your own clone, stage a clean copy first, so
+the plugin cache never receives your private files (profile, monitor
+memory, inbox, work):
+
+```text
+python tools/stage_plugin.py
+claude plugin marketplace add ./dist/plugin-stage
+claude plugin install acct-skills@acct-skills
+codex plugin marketplace add ./dist/plugin-stage
+codex plugin add acct-skills@acct-skills
+```
+
+Never add the working copy itself as a marketplace. If a marketplace named
+`acct-skills` is already registered (from GitHub, say), remove it first.
+
 A plugin or extension is a read-only copy that is replaced on every update,
 so anything written beside the skills is lost: the field profile, the
 monitor's memory and saved work. Use it to try the skills. For regular use,
@@ -66,12 +81,12 @@ three folders they read. The installer links all ten
 into the agent's skills folder, so the repository stays the single source.
 Add `--mode copy` if links are not possible. Start a new session afterwards.
 
-Tested: link and copy installs on Windows into Claude Code, and the Claude
-Code plugin manifest with `claude plugin validate`. The Codex and Gemini
-folder locations, the Codex plugin files and the Gemini extension file
-follow those tools' documentation as read on 2026-12-30; none of them has
-been run end to end, and the Codex marketplace entry uses a local path form
-that its documentation describes but does not show as an example.
+Tested: link and copy installs into Claude Code on Windows; the Claude Code
+plugin manifest with `claude plugin validate`; Codex on Windows (CLI
+0.180.0) and Linux, where it discovered and loaded all seven skills from
+both the linked install and the local plugin; and review runs with Claude
+models and with GPT through Codex. The Gemini folder location and extension
+file follow Gemini's documentation and have not been run end to end.
 
 ## Update
 
@@ -86,6 +101,14 @@ python tools/acct_skills.py status
 installs need nothing more. Nothing updates automatically until you run
 `schedule --enable` (a Windows scheduled task; on macOS and Linux the
 command prints a cron line to add).
+
+Updates keep your inbox files, own cards, profile, monitor memory and PDFs.
+If you edited a package file, `update` stops and names it; `install --force`
+takes the released file without touching your data. **Coming from 0.6.2 or
+earlier:** run `git pull --ff-only`, then `python tools/acct_skills.py update
+--no-pull`, then `status`; any `profile/`, `monitor/` or inbox files left at
+the repository root are copied into `skills/`, and you delete the old
+folders once checked.
 
 ## Fit the skills to your field
 
@@ -112,15 +135,17 @@ at the access level the session really has
 | Level | The session has | What to expect |
 |---|---|---|
 | A | The conversation only | Work from what you paste or upload |
-| B | Web search and uploads (chat apps) | Discovery by search; full text from PDFs you upload |
+| B | Web search and uploads (chat apps) | Discovery by search; full text from article pages the chat can open, or PDFs you upload |
 | C | Shell and network (command-line agents) | Index lookups, journal feeds, open copies read as files |
 | D | C plus connectors you enabled | Pages that need your own browser; data checks |
 
-Two connectors are documented in `docs/mcp-setup.md`: a browser you drive
-yourself, and a research-data connector for WRDS feasibility checks. Both
-are opt-in: nothing is installed or configured by this repository, you run
-each command yourself, and no key is committed.
-`python tools/acct_skills.py connectors` only prints their state.
+Three connectors are documented in `docs/mcp-setup.md`: a browser you
+drive yourself, a research-data connector for WRDS feasibility checks, and
+a reader for known public pages. All are opt-in: installing or updating the
+skills never sets one up, and no key is committed. You either run the
+commands yourself, or let Claude Code or Codex run them after you approve
+the exact change it describes (tool, version, commands, paths, hosts,
+removal). `python tools/acct_skills.py connectors` only prints their state.
 
 ## Use in a web chat
 
@@ -130,8 +155,11 @@ python tools/build_bundle.py
 
 writes `dist/` (git-ignored): one Markdown file per skill, one
 `acct-all-skills.md`, and a zip per skill for apps that accept a skill
-folder. Upload a bundle, state your request, and upload the PDFs that
-matter. Expect level A or B there.
+folder. Upload a bundle and state your request. The chat reads full text
+from article pages its own tools can open, or from PDFs you upload for the
+few papers that matter. Expect level A or B there. Each bundle carries every
+file its skill refers to; anything outside the skills is marked "(not
+included)" and private folders "(private, not included)".
 
 ## Layout
 
@@ -150,7 +178,9 @@ evaluation/                 test cases and reviewer results
 docs/mcp-setup.md           optional connectors: setup, checks, removal
 tools/acct_skills.py        install, update, status, schedule, connectors, profile
 tools/build_bundle.py       bundles for web chat apps (writes dist/)
-tools/check_repo.py         checks run before publishing
+tools/stage_plugin.py       clean plugin copy from tracked files (writes dist/plugin-stage)
+tools/check_repo.py         checks run before publishing (--archive-only for an extracted copy)
+tests/                      offline tests: python -m unittest discover -s tests
 skills/acct-literature-searcher/scripts/open_version.py   find SSRN and other open versions of a paper
 AGENTS.md                   how any model uses the skills
 work/                       saved idea cards and reviews (never committed)
@@ -162,22 +192,22 @@ work/                       saved idea cards and reviews (never committed)
   published papers, four from one journal.
 - **JAE's scope comes from the publisher's catalogue page.** Its guide for
   authors is summarised from a paraphrase the owner supplied, not read directly.
-- **Evaluation is limited.** Weak test cases are synthetic, strong cases
-  are also the rubric's anchors, and the 0.3.0 rule revision was tested only on 15 regression cases written for it.
-  See `evaluation/results.md`.
+- **Evaluation is limited.** Weak test cases are synthetic and shorter
+  than the published ones, and strong cases are also the rubric's anchors,
+  so clean separation is weak evidence of judgment on its own. See
+  `evaluation/results.md`.
 - **Publisher sites block automated access.** Searches use
   Crossref and OpenAlex, then match each close paper to an open version
   (SSRN record, NBER, repositories, author pages). Papers with no
   open version are read as abstracts only and listed for you to open. Monitor scans read abstracts only unless a PDF is supplied.
 - **Scans run on request.** The monitor is not scheduled.
-- **New in 0.4.0 and lightly tested.** The field adapter has not been run on
-  papers from another area, the web-chat bundles have not been tried in a
-  chat app, and the connector commands come from documentation without a
-  live setup.
-- **Skill files are in English.** Requests and answers work in three
-  languages; the instructions the model reads are English only.
-- **Tested with Claude only.** Other models should work because the skills
-  are plain instructions, but results with them have not been compared.
+- **Lightly tested parts.** The field adapter has been run on one other
+  area (auditing); the web-chat bundles have been built and checked but not
+  used in a chat app; the connector commands have not been run live.
+- **Instructions in English, answers in your language.** The skill files
+  are written in English, and each skill's description includes Simplified
+  and Traditional Chinese trigger phrases. Ask in English, 简体中文 or
+  繁體中文 and the answer comes back in that language.
 - **Verdicts are advice on whether to invest more work**, never a prediction
   of acceptance.
 

@@ -1,8 +1,12 @@
 # Optional connectors (MCP): setup, checks, removal
 
-Nothing here is required, and nothing in this repository installs, enables
-or configures a connector. You run each command yourself and approve each
-server yourself. No key or password belongs in any committed file.
+Nothing here is required. Installing the skills, updating them and running
+scans never install, enable or configure a connector, and
+`tools/acct_skills.py connectors` only reads. You decide whether a
+connector is set up. Either run the commands below yourself, or let the
+agent you are working in (Claude Code or Codex CLI) run them after you
+approve the exact change (see "Installing with the agent, after your
+approval"). No key or password belongs in any committed file.
 
 **Checked 2026-12-30** against each tool's own documentation. Nothing below
 was installed or run when this page was written: commands marked *(from the
@@ -12,8 +16,8 @@ printed on a page in that exact form. Re-check the cited page before use.
 
 These are third-party tools. This project has not audited them.
 
-Two connectors are covered, and no others: a browser you drive, and
-research-data checks for WRDS.
+Three connectors are covered, and no others: a browser you drive,
+research-data checks for WRDS, and a reader for known public pages.
 
 ## How connectors are managed
 
@@ -72,6 +76,50 @@ Most agents with MCP support take the same three things: a server name, a
 command with arguments, and environment variables. Use the agent's own
 documentation for where they go; the version pins and the options to keep
 off below apply everywhere.
+
+## Installing with the agent, after your approval
+
+The skills offer a connector only when it would close a specific gap (for
+example, a public repository page that the session's own tools cannot
+open). They prefer the tools the session already has, and a web reader can
+work even when shell networking cannot. Only account-free tools are offered
+this way: no library sign-in, WRDS, email, key, paid service or new server
+development.
+
+Before running any package or changing any configuration, the agent tells
+you, in one message:
+
+- the publisher, the pinned version and where the package comes from;
+- the exact commands and the exact paths it will create or change;
+- the client (Claude Code or Codex) and the scope (this project only, or
+  all projects);
+- which hosts the tool may contact and what it sends to them;
+- its dependencies and how to remove it.
+
+Example request:
+
+> I can install {reader and pinned version} for {client and scope} to open
+> {specific public source}. It will create {isolated path} and change
+> {configuration path}. The installer contacts {package sources}. The reader
+> can send {public fields} to {approved hosts}. I will run {exact
+> commands}, check one public page, and remove the new entry if that check
+> fails. Without it I can continue with {fallback}. Do you approve this
+> change?
+
+Rules:
+
+- Approval covers that one tool, client and scope. Approval for one does
+  not cover another. If you decline or do not answer, nothing is set up and
+  the work continues with the routes already available.
+- After approval the agent uses the client's own command, does not overwrite
+  an existing entry, and checks the result by opening one public page with
+  an expected title. A configuration entry alone is not a successful check.
+  If the client needs a restart or a separate permission, it says so.
+- Rollback removes only what this procedure created.
+- Normal permission prompts stay on. The agent never approves its own
+  permission prompt, never turns on options that bypass robots rules or
+  route through proxies, and stops at refusals, challenges and sign-in
+  pages.
 
 ## Connector 1: a browser you drive
 
@@ -239,15 +287,68 @@ agreement, and the minimum conditions are:
 
 The skills never ask a connector for data rows, and never export.
 
+## Connector 3: a reader for known public pages (MCP Fetch)
+
+**What it adds.** Opening a known public page (a repository record, an
+author's PDF page, a RePEc item) when the session's own tools cannot. It is
+not a search index and it does not read PDFs.
+
+**What it can see.** Only the hosts you list with `--allowed-hosts`. By
+default it refuses private network addresses.
+
+**Package.** `mcp-server-fetch` on PyPI, version 2026.12.25, published by
+Anthropic from <https://github.com/modelcontextprotocol/servers/tree/main/src/fetch>;
+requires Python 3.11.5 or newer. Checked on PyPI on 2026-12-31: the version,
+the Python requirement and the `--allowed-hosts` and `--no-readability-js`
+options are documented there. Re-check before use.
+
+Keep off: `--ignore-robots-txt` and `--proxy-url`. Use `--no-readability-js`
+so the server never starts Node.js or contacts npm.
+
+*(assembled)* In a new virtual environment outside the repository
+(`Scripts` on Windows, `bin` on macOS and Linux):
+
+```text
+<PYTHON_3_11_5_OR_NEWER> -m venv <NEW_PRIVATE_ENV>
+<ENV_PYTHON> -m pip install "mcp-server-fetch==2026.12.25"
+<ENV_PYTHON> -m mcp_server_fetch --help
+```
+
+Claude Code, this project only:
+
+```text
+claude mcp add --transport stdio --scope local acct-public-fetch -- <ENV_PYTHON> -m mcp_server_fetch --no-readability-js --allowed-hosts ideas.repec.org lbsresearch.london.edu
+claude mcp get acct-public-fetch
+```
+
+Codex CLI (this registers for your user; for one project only, use a
+trusted project's own configuration with `enabled_tools` limited to the
+fetch tool, and say which you chose):
+
+```text
+codex mcp add acct-public-fetch -- <ENV_PYTHON> -m mcp_server_fetch --no-readability-js --allowed-hosts ideas.repec.org lbsresearch.london.edu
+codex mcp get acct-public-fetch
+```
+
+The host list is an example; approve the actual list. An HTML extract can
+drop tables, so check any deciding passage directly.
+
+Remove: `claude mcp remove acct-public-fetch` or `codex mcp remove
+acct-public-fetch` (check the scope first), then delete the environment
+created for it, and only that one.
+
 ## What `python tools/acct_skills.py connectors` does
 
-It prints which of the two connectors appears to be configured, by looking
-for server names in the usual config files, and points here. It reads names
-only. It installs, enables and writes nothing.
+It prints which of the three connectors appears to be configured for the
+current project and the current client's own configuration, by looking for
+server names, and points here. It reads names only and prints no
+configuration contents. "Configured" does not mean the tool is available in
+a session or was used; it cannot check those. It installs, enables and
+writes nothing.
 
 ## Not verified when this page was written
 
-- None of the commands was executed.
+- None of the commands was executed, including the MCP Fetch templates.
 - The flags and tool lists were read from each project's main-branch README,
   not from the pinned package.
 - Whether Claude Code on Windows needs a `cmd /c` wrapper for `npx` servers.

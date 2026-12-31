@@ -1,0 +1,644 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "acct-skills/evaluation/schema.json",
+  "title": "One review row",
+  "description": "One reviewer output for one case in an evaluation run. Write one row per case, as JSON lines or a JSON array. During a blind run case_id holds the blind ID from the prompt. evaluation/check_scores.py validates rows against this schema and recomputes every number; the rules it adds beyond the schema are listed under x-rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "profile",
+    "scores",
+    "null_reasons",
+    "assessed_weight",
+    "submitted_weighted_score",
+    "band",
+    "gate",
+    "gate_basis",
+    "final_verdict",
+    "concerns",
+    "readiness",
+    "unresolved_overlap",
+    "coverage",
+    "recognition",
+    "next_check"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Blind ID during a blind run; the case ID otherwise. Unique within a file."
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1,
+      "description": "profile_id of the evaluation profile used (evaluation/profiles/)."
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contribution",
+        "tension",
+        "identification_or_validation",
+        "importance",
+        "data",
+        "fit"
+      ],
+      "description": "Whole-number scores 1 to 5 in rubric order. null when the dimension was not assessed or does not apply; every null needs an entry in null_reasons.",
+      "properties": {
+        "contribution": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "tension": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "identification_or_validation": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "importance": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "data": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "fit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "null_reasons": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One entry for each null score, and only for null scores.",
+      "properties": {
+        "contribution": {
+          "$ref": "#/$defs/null_reason"
+        },
+        "tension": {
+          "$ref": "#/$defs/null_reason"
+        },
+        "identification_or_validation": {
+          "$ref": "#/$defs/null_reason"
+        },
+        "importance": {
+          "$ref": "#/$defs/null_reason"
+        },
+        "data": {
+          "$ref": "#/$defs/null_reason"
+        },
+        "fit": {
+          "$ref": "#/$defs/null_reason"
+        }
+      }
+    },
+    "assessed_weight": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Sum of the weights of the scored dimensions, as the reviewer computed it."
+    },
+    "submitted_weighted_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5,
+      "description": "The weighted score the reviewer reported, two decimals. Saved as submitted; the checker recomputes it separately. null only when no dimension was scored."
+    },
+    "band": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "provisional"
+      ],
+      "properties": {
+        "value": {
+          "enum": [
+            "develop",
+            "revise",
+            "pivot-with-rescue-route",
+            "reformulate-or-abandon",
+            null
+          ],
+          "description": "Band implied by the weighted score alone. null only when no dimension was scored (out of scope)."
+        },
+        "provisional": {
+          "type": "boolean",
+          "description": "Must be true when a dimension is not_assessed, when assessed weight is below 70, or when the final verdict is incomplete or needs-literature-search."
+        }
+      }
+    },
+    "gate": {
+      "enum": [
+        "scope",
+        "demonstrated-flaw",
+        "missing-basis",
+        "overlap",
+        "readiness",
+        "band"
+      ],
+      "description": "The decision-order step that settled the final verdict (calibration.md). 'band' means no step replaced the band."
+    },
+    "gate_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Why that step applied, in one sentence. Required (non-empty) for every gate except 'band'."
+    },
+    "final_verdict": {
+      "enum": [
+        "develop",
+        "revise",
+        "pivot-with-rescue-route",
+        "reformulate",
+        "abandon",
+        "needs-literature-search",
+        "incomplete",
+        "out-of-scope"
+      ]
+    },
+    "concerns": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/concern"
+      },
+      "description": "Every concern raised, with its stable ID. Each score of 3 or below needs at least one concern on that dimension."
+    },
+    "readiness": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "increment",
+        "failed_condition",
+        "repair"
+      ],
+      "description": "Readiness record for the develop band. Required (an object) when the band is develop; null otherwise.",
+      "properties": {
+        "increment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The concrete incremental observation the idea adds over what is known, or null if none is stated. Required when final verdict is develop and contribution is 2 or below."
+        },
+        "failed_condition": {
+          "enum": [
+            "increment",
+            "design",
+            "data",
+            null
+          ],
+          "description": "The readiness condition that is missing or fails, or null."
+        },
+        "repair": {
+          "enum": [
+            "local",
+            "substantive",
+            null
+          ],
+          "description": "local gives revise, substantive gives pivot-with-rescue-route."
+        }
+      }
+    },
+    "unresolved_overlap": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The named unread paper, or the unexamined literature after a partial search, that keeps the overlap open; null if none. Required for gate 'overlap'."
+    },
+    "coverage": {
+      "enum": [
+        "searched",
+        "partly searched",
+        "supplied-only",
+        "unsearched"
+      ]
+    },
+    "recognition": {
+      "enum": [
+        "unfamiliar",
+        "possibly-familiar",
+        "familiar"
+      ],
+      "description": "Whether the reviewer recognised the idea as a known paper."
+    },
+    "next_check": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "check",
+        "continue_if",
+        "stop_if"
+      ],
+      "description": "One decision-changing next check with its stopping condition. null only for gate 'scope'.",
+      "properties": {
+        "check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "continue_if": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stop_if": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "next_commitment": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional. How far the present evidence supports going (calibration.md, 'Next commitment')."
+    },
+    "condition_to_expand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional. What would justify more work than the next commitment."
+    },
+    "omissions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/omission"
+      },
+      "description": "Optional. Missing items (field, evidence, why essential, smallest answer), recorded apart from weak information."
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        null
+      ]
+    },
+    "development_potential": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        null
+      ]
+    },
+    "transfer_ingredient": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Out-of-scope rows: the ingredient that would transfer, or null."
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "contribution": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "contribution"
+            ]
+          }
+        },
+        "required": [
+          "scores"
+        ]
+      },
+      "then": {
+        "properties": {
+          "null_reasons": {
+            "required": [
+              "contribution"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "tension": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "tension"
+            ]
+          }
+        },
+        "required": [
+          "scores"
+        ]
+      },
+      "then": {
+        "properties": {
+          "null_reasons": {
+            "required": [
+              "tension"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "identification_or_validation": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "identification_or_validation"
+            ]
+          }
+        },
+        "required": [
+          "scores"
+        ]
+      },
+      "then": {
+        "properties": {
+          "null_reasons": {
+            "required": [
+              "identification_or_validation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "importance": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "importance"
+            ]
+          }
+        },
+        "required": [
+          "scores"
+        ]
+      },
+      "then": {
+        "properties": {
+          "null_reasons": {
+            "required": [
+              "importance"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "data": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        },
+        "required": [
+          "scores"
+        ]
+      },
+      "then": {
+        "properties": {
+          "null_reasons": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "fit": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "fit"
+            ]
+          }
+        },
+        "required": [
+          "scores"
+        ]
+      },
+      "then": {
+        "properties": {
+          "null_reasons": {
+            "required": [
+              "fit"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "null_reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_assessed",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "concern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "dimension",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^C[0-9]+$"
+        },
+        "dimension": {
+          "enum": [
+            "contribution",
+            "tension",
+            "identification_or_validation",
+            "importance",
+            "data",
+            "fit",
+            null
+          ]
+        },
+        "type": {
+          "enum": [
+            "demonstrated flaw",
+            "gap",
+            "open question"
+          ]
+        },
+        "kill_test": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^K([1-9]|1[01])$"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "omission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "evidence",
+        "why_essential",
+        "minimal_answer"
+      ],
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_essential": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minimal_answer": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "x-weights": {
+    "contribution": 25,
+    "tension": 20,
+    "identification_or_validation": 20,
+    "importance": 15,
+    "data": 10,
+    "fit": 10
+  },
+  "x-band-thresholds": {
+    "develop": "4.00",
+    "revise": "3.50",
+    "pivot-with-rescue-route": "3.00"
+  },
+  "x-minimum-assessed-weight": 70,
+  "x-essential-dimensions": [
+    "identification_or_validation",
+    "data"
+  ],
+  "x-rules": [
+    "Weighted score = sum(score x weight) / assessed weight. The band compares the integer numerator with threshold x assessed weight exactly (4.00, 3.50, 3.00; each band includes its lower bound). Only the displayed score is rounded, half up to two decimals; on an exact tie at the third decimal either neighbour is accepted.",
+    "assessed_weight equals the sum of the weights of the non-null scores.",
+    "Assessed weight below 70: final verdict incomplete unless scope or demonstrated-flaw settled it first.",
+    "gate scope: final verdict out-of-scope; all scores null; band value null; no submitted score; next_check may be null.",
+    "gate demonstrated-flaw: final verdict reformulate or abandon; at least one concern of type 'demonstrated flaw'.",
+    "gate missing-basis: final verdict incomplete; assessed weight below 70 or an essential dimension not_assessed; band provisional.",
+    "gate overlap: final verdict needs-literature-search; unresolved_overlap named; band provisional.",
+    "gate readiness: band develop; final verdict revise or pivot-with-rescue-route; identification_or_validation 2 or below, or readiness.failed_condition stated; at least one concern.",
+    "gate band: final verdict equals the band (reformulate or abandon for the band below 3.00). A develop final verdict needs identification_or_validation scored 3 or more (null is rejected), no failed readiness condition, and readiness.increment when contribution is 2 or below.",
+    "identification_or_validation is never not_applicable outside gate scope: measurement ideas score validation credibility, analytical ideas score the model (rubric.md).",
+    "An essential dimension not_assessed with gate overlap, readiness or band is a mismatch: decision step 3 returns incomplete.",
+    "Every score of 3 or below has at least one concern on that dimension.",
+    "case_id is unique within a file."
+  ]
+}

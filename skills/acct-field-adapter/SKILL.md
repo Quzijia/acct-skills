@@ -32,9 +32,11 @@ folder. Deleting `../profile/` restores the defaults.
    after the owner agrees. A paper given only by title or DOI is not
    fetched: ask the owner for the file. A paper with only an abstract gets
    a lead note and does not count towards the thresholds.
-3. **Apply the thresholds** in `references/profile-format.md`: fewer than 5
-   papers, cards only; 5 to 9, a provisional profile; 10 or more with at
-   least 5 read in full, a full profile; otherwise provisional.
+3. **Apply the thresholds** in `references/profile-format.md`, counting
+   unique eligible cards after merging versions of the same paper
+   (abstract-only leads do not count): fewer than 5, cards only; 5 to 9, a
+   provisional profile; 10 or more with at least 5 read in full, a full
+   profile after the owner confirms; otherwise provisional.
 4. **Synthesise** across the cards into the sections of
    `references/profile-format.md` that the threshold allows; for a
    provisional profile, draft the other sections and hold them back. Mark every statement that rests on fewer

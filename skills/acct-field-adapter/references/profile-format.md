@@ -5,7 +5,13 @@ loads it after the default scope. Keep it under about 200 lines.
 
 ## Thresholds
 
-| Papers supplied | What is written |
+Count unique eligible cards: one per paper after merging its versions,
+and only papers with a file (abstract-only leads are excluded). For
+example, four eligible papers plus five abstracts give cards only; ten
+eligible papers with four read in full give a provisional profile; ten
+with five read in full allow a full profile once the owner confirms it.
+
+| Unique eligible cards | What is written |
 |---|---|
 | Fewer than 5 | Cards only. No profile. |
 | 5 to 9 | A profile marked **provisional**, with Scope, Search clusters and the watchlist only. |

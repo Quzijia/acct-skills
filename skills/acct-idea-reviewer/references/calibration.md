@@ -54,7 +54,11 @@ sequence; later steps still inform the report.
    report the score on the assessed dimensions and the band it implies,
    both labelled provisional. A comparison that is named but has no
    design detail at all (no groups, timing or model) counts as not
-   assessable.
+   assessable; so does a treated group and date with no comparison group
+   for a causal claim. Groups and timing without a model can be scored.
+   "Main measure" is the outcome or treatment variable the primary claim
+   rests on. An `incomplete` report starts with the missing item and the
+   smallest evidence that would supply it, and the idea is not ranked.
 4. **Overlap.** Apply "When `needs-literature-search` replaces the band".
    Reassess K7 and contribution whenever new evidence arrives.
 5. **Readiness.** Applies to the `develop` band only; see "Readiness for
@@ -62,7 +66,30 @@ sequence; later steps still inform the report.
 6. **Report.** Show band, final verdict, confidence and development
    potential on separate lines. Give one next action with a stopping
    condition: what to check, what result means continue, what result means
-   stop or change. No publication probabilities.
+   stop or change. Add the next commitment (below). No publication
+   probabilities.
+
+## Next commitment
+
+The verdict says whether the idea is worth more work; the next commitment
+says how far the present evidence supports going. Report both.
+
+| Situation after the decision order | Next commitment | Condition to expand |
+|---|---|---|
+| Essential comparison or measure missing | Ask for the one named missing item; keep the idea unranked | The added item identifies the comparison or construct and survives re-review |
+| Named unresolved overlap | Read the deciding section of that version | An incremental test survives and is written down |
+| Readiness restriction with a local repair | Make the smallest design change the concern names | The revised comparison answers the named rival and the primary claim still holds |
+| `develop` on unsearched or supplied-only coverage | A targeted search on public terms before costly work | The comparison stays distinct |
+| `revise` or `pivot-with-rescue-route` from the band | Make the smallest repair the deciding concern names, or test the rescue route's first check | The repaired card passes re-review on that concern |
+| `reformulate` or `abandon` | Start a new card from the ingredient worth keeping; no further work on this one | The new card is reviewed on its own |
+| A measure that can be observed but whose user or decision is unverified | Check who uses the measure, their current practice and the fields available, in a small pilot | A rule fixed in advance separates useful errors from trivial ones, and the field check passes; a true zero is an admissible result |
+
+A written proposal alone does not establish novelty, validate a proxy,
+grant data access or justify expensive collection, so a `develop` without
+a search starts with verification and a small feasibility check. Keep two
+flags apart in a pilot: whether the measurement works (it can pass with a
+zero result) and whether the effect was observed (which never shows the
+data are valid by itself).
 
 ## When `needs-literature-search` replaces the band
 
@@ -79,7 +106,10 @@ The band is replaced only when one of these holds:
 1. **Named gap.** There is an unresolved overlap: a specific paper, not read
    in the relevant part, whose title or abstract suggests it asks the same
    question with a similar setting or design, so it could remove the
-   contribution (a possible K7). This counts whatever the score.
+   contribution (a possible K7). This counts whatever the score. A paper
+   that shares only the shock, data or setting and studies another outcome
+   is a design lead, not an unresolved overlap; record it with its reason
+   and leave the band alone.
 2. **Unexamined literature after a search.** A search was run
    (`partly searched`), it left a named literature on the same question
    unexamined, and moving contribution one level up or down would change the
@@ -101,6 +131,9 @@ it is by the design or the data, not by unread work, the band stands.
 `reformulate` and `abandon` count as one band for this test. A demonstrated
 decisive flaw takes precedence over `needs-literature-search`.
 
+A failed lookup is not evidence either way: a rate limit, an empty result
+or an abstract that would not load neither raises nor lowers contribution.
+
 A `develop` on `unsearched` or `supplied-only` coverage says so in the
 verdict paragraph: on what is known the idea is worth investing in, and the
 search comes first. Confidence already reflects the missing search.
@@ -115,9 +148,10 @@ the band are provisional and are labelled so.
 A score in the `develop` band becomes the verdict `develop` unless one of
 these is missing or fails outright:
 
-- the idea states what it adds over what is known. When it names no
-  closest work, the contribution cap in `rubric.md` already prices that in;
-  readiness does not block a second time;
+- the idea states what it adds over what is known: a concrete additional
+  observation or test, not only a better implementation of a known test.
+  When it names no closest work, the contribution cap in `rubric.md`
+  already prices that in; readiness does not block a second time;
 - the design can speak to the primary claim (the claim table in
   `rubric.md`): identification 3 with the main threat named, by the idea or
   by the reviewer, counts; only identification 2 or below, or a design that
@@ -125,8 +159,9 @@ these is missing or fails outright:
 - some route to the data the main measure needs is stated, or the data are
   standard for the question.
 
-An imperfect element is a concern to list, not a block. If one condition is
-missing or fails, the final verdict is
+An imperfect element is a concern to list, not a block. Every override
+names the condition that fails and the plausible local repair. If one
+condition is missing or fails, the final verdict is
 `revise` when the repair is local (the question, mechanism and main data
 stay; one design element, measure or comparison changes), or
 `pivot-with-rescue-route` when the change is substantive (the question, the
@@ -234,3 +269,4 @@ refers to when the two differ.
 | 2026-12-30 | After the 22-case re-score, live overlap test and chain run (0.5.1): journal fit 3 for a topic the journal publishes without an accounting number in the channel; no upward search trigger below 3.00, on admitted or background knowledge, or when the design holds the score; a demonstrated K7 flaw gives `reformulate` or `abandon` at any score; confidence credits a deciding paper that was read; validation credibility 5 at idea stage without a coverage statement; ranking fallback. Weights and bands unchanged. | Two published TAR papers scored 2 and 3 on fit; a weak idea was sent to `needs-literature-search`; an answered idea had no defined verdict above 3.00. Not re-tested. |
 | 2026-12-30 | JAE fit no longer capped at 4. | The JAE lens was filled from the publisher's catalogue description. Not re-tested. |
 | 2026-12-31 | Bands moved: `develop` from 4.00, `revise` 3.50 to 3.99, `pivot-with-rescue-route` 3.00 to 3.49. Incomplete coverage alone no longer replaces the band; `needs-literature-search` needs a named unread paper on the same question, or an unexamined literature after a partial search that would move the band. Readiness blocks `develop` only when a condition is missing or fails (identification 2 or below), not when it is imperfect. Trial flags removed. Weights unchanged. | Owner decision: ideas published in the top three journals are good ideas, and only one of the seven anchors reached `develop` in the 22-case re-score (three were held for a search no one could run, three scored 4.15 to 4.25, one was held at identification 3). The trial flags added nothing beyond the readiness rule. |
+| 2026-12-31 | After an external audit run with GPT (0.7.0): bands decided with exact integers; missing kept apart from weak, with field, reason and smallest answer; `incomplete` reports lead with the missing item, partial-design cases defined; a design lead (shared shock, other outcome) is not an unresolved overlap; failed lookups count neither way; readiness asks for a concrete additional observation; every override names the failing condition and the local repair; a next commitment and condition to expand on every verdict; journal fit 4 or 5 needs a passage naming the accounting number, its user and the decision; data reported as judgment, cap and final score; one deduction per weakness; K4 repairs named. Weights and bands unchanged. | The audit's blind run (22 cases, GPT): 12 cases in the `develop` band, 7 `develop` verdicts, 4 `incomplete` with high provisional scores; 17 of 22 fit scores were 5; 18 of 20 data scores were 3. |

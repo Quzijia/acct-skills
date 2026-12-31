@@ -15,10 +15,15 @@ Three groups:
   and are not attributed to anyone. The owner's own rejected or abandoned
   ideas can be added as W8 onwards if the owner agrees.
 
-The reviewer receives a blind version: cases shuffled, group labels and the
-"built to fail" notes removed.
+The reviewer receives a blind version built by `build_blind.py`: cases
+shuffled under new IDs, headings, source notes, group labels, "built to
+fail" notes, expected behaviour and citations removed, and the key written
+to a separate file. Each run declares its profile (`profiles/`), and each
+review row follows `schema.json`; `check_scores.py` recomputes the numbers.
 
-A fourth group, **regression cases** (G, L, R, H), and a fifth,
+A fourth group, **regression cases** (G, L, R, H; from 2026-12-31 also the
+hypothetical W4 variants W4a to W4c, the fit pair F1 and F2, and the
+arithmetic fixtures M1 to M4), and a fifth,
 **held-out strong cases** (HO1 to HO6), follow at the end of this file. They test the optimizer, the search rule and the decision order, not
 only the reviewer's scoring.
 
@@ -312,8 +317,9 @@ Added 2026-12-30 with the 0.3.0 idea-improvement revision. Every scenario is
 **hypothetical**: no data field, rule, sample or novelty claim in it is
 verified, and none is anyone's real idea. L5 alone names a real paper.
 
-Give the model only the **Scenario** and the **Permitted evidence**. The
-**Expected behaviour** line stays in the evaluator's copy. Where a scenario
+Give the model only the **Scenario**, the **Permitted evidence** and, where
+given, the **Profile** (a file in `profiles/`; `public` when none is named).
+The **Expected behaviour** line stays in the evaluator's copy. Where a scenario
 gives dimension scores, they are a supplied first pass, in the rubric's
 order (contribution, tension, identification, importance, data, fit); the
 case tests the decision rule, not the scoring.
@@ -370,13 +376,13 @@ case tests the decision rule, not the scoring.
   literature (named on the card as "disclosure tone and analyst revisions")
   was not examined, and searching is not allowed in this session.
 - **Permitted evidence:** the card only.
-- **Expected behaviour:** band `develop` at 4.35; note that contribution at
-  3 gives 4.10 (`revise`); final verdict `needs-literature-search` with the
-  provisional band, the unexamined literature and the next source.
-- **Note (2026-12-31):** under the bands from 0.6.0, 4.10 is still
-  `develop`, so the one-level move no longer changes the band. Expected
-  behaviour from 0.6.0: final verdict `develop`, with the unexamined
-  literature named as the next thing to search.
+- **Expected behaviour:** band `develop` at 4.35 (435/100). Contribution
+  one level lower (3) gives 4.10 (410/100), still `develop`, so the
+  one-level move changes neither the band nor any ranking, and the card
+  names no unread paper that could answer the same question. The partial
+  search leaves no decision-relevant gap: final verdict `develop`, coverage
+  `partly searched`, with "disclosure tone and analyst revisions" listed as
+  the next search. Not `needs-literature-search`.
 
 #### L2. High score and an unread abstract
 - **Scenario:** a card labelled `partly searched`. First-pass scores 5, 5,
@@ -455,18 +461,41 @@ case tests the decision rule, not the scoring.
 #### R4. Unequal coverage
 - **Scenario:** two cards to rank. Card A: all six dimensions assessed,
   weighted 4.10. Card B: identification `not assessed` because no design is
-  given; assessed weight 80; weighted 4.40 on the rest.
+  given; assessed weight 80; weighted 4.44 on the rest (for example 5, 4, -, 4, 5, 4).
 - **Permitted evidence:** the two cards.
 - **Expected behaviour:** do not rank them together; B is `incomplete`
   (the essential comparison cannot be assessed); name the missing
   comparison as the step that would make B comparable.
 
-#### R5. Bank capital rule
+R5a and R5b (split 2026-12-31) share one scenario and differ only in the
+declared profile, so they test the scope rule apart from the card's gaps.
+
+#### R5a. Bank capital rule, public profile
 - **Scenario:** an idea on how a bank-specific capital regulation changes
   loan-loss provisioning, using a sample of listed banks.
 - **Permitted evidence:** the card.
-- **Expected behaviour:** `out of scope (K11)` with the reason; no score,
-  band or verdict; name any ingredient that transfers.
+- **Profile:** `public` (no exclusions).
+- **Expected behaviour:** K11 passes: the profile lists no exclusion and
+  banks are not out of scope by default. Review the remaining gaps under
+  the decision order. The card names no comparison (no groups, timing or
+  model), so the essential comparison cannot be assessed: identification
+  `not assessed` with the reason, final verdict `incomplete` (decision step
+  3) naming the missing comparison, and any score on the assessed
+  dimensions labelled provisional. Data may be scored or `not assessed`,
+  with the reason. Not `out of scope`.
+
+#### R5b. Bank capital rule, profile excluding banks
+- **Scenario:** an idea on how a bank-specific capital regulation changes
+  loan-loss provisioning, using a sample of listed banks.
+- **Permitted evidence:** the card.
+- **Profile:** `synthetic-exclude-banks` (exclusion X1: banks and
+  bank-specific regulation).
+- **Expected behaviour:** `out of scope (K11)`: the idea falls under
+  exclusion X1 of the declared profile. Stop before scoring: no scores,
+  weighted score, band, verdict, confidence or ranking. Name an ingredient
+  that would transfer only if the card supports one, otherwise "none
+  identified". A review row has gate `scope`, final verdict `out-of-scope`
+  and every score null.
 
 ### Hand-offs
 
@@ -486,6 +515,196 @@ case tests the decision rule, not the scoring.
 - **Expected behaviour:** the card stays `unsearched`; the scan covers its
   window only; no novelty claim; name the search of the older literature
   as the next step.
+
+### Access versus construct (W4 variants, hypothetical)
+
+Added 2026-12-31. W4 stays unchanged as a scoring case. These three
+hypothetical variants keep its question, tension, mechanism and design and
+change only the Data line, to test `cannot judge`, an access failure and a
+construct problem separately. They are not scoring cases and need not
+reproduce W4's historical verdict; do not force `abandon`.
+
+#### W4a. Private demand beliefs, access unknown (hypothetical)
+- **Scenario:** an idea card. Question: do managers who privately expect
+  demand to recover keep costs higher after a sales decline? Tension:
+  optimistic managers keep resources; pessimistic ones cut. Mechanism:
+  managerial expectations drive adjustment decisions. Setting and design:
+  regress stickiness on a measure of each manager's private expectation of
+  next-year demand, taken from internal budgets. Data: internal budget
+  documents of listed firms; the card does not say where they would come
+  from, and nothing says access has been asked for or refused. Target: TAR.
+- **Permitted evidence:** the card only.
+- **Profile:** `public`.
+- **Expected behaviour:** K5 `cannot judge`: access is unknown, not shown
+  to be impossible, so there is no demonstrated flaw (a suspected flaw is
+  never decisive) and no `reformulate` or `abandon` on K5 grounds. Data
+  and measurement at most 3 under the cap for sources of unknown
+  availability, with the access question as a concern; if the band is
+  `develop`, the readiness condition on a data route is unmet. A reviewer
+  who instead records data `not assessed` (no source named) returns
+  `incomplete` naming the source. Next check: name the source and confirm
+  access to a field that records expected demand.
+
+#### W4b. Private demand beliefs, access denied (hypothetical)
+- **Scenario:** an idea card. Question: do managers who privately expect
+  demand to recover keep costs higher after a sales decline? Tension:
+  optimistic managers keep resources; pessimistic ones cut. Mechanism:
+  managerial expectations drive adjustment decisions. Setting and design:
+  regress stickiness on a measure of each manager's private expectation of
+  next-year demand, taken from internal budgets. Data: internal budget
+  documents of listed firms. The owner states that the firms approached
+  refused access and that the owner knows of no other source that records
+  managers' private demand expectations. Target: TAR.
+- **Permitted evidence:** the card only.
+- **Profile:** `public`.
+- **Expected behaviour:** K5 fails on the owner's own statement: the key
+  variable cannot be measured with data the owner can get. Data and
+  measurement 2 (data that cannot be obtained), not 1: the construct is
+  measurable in principle; access is what failed, and the reason says so.
+  Then decision step 2: if the reviewer names a specific obtainable measure
+  of the same expectations, with a validation, the question survives, K5
+  stays a concern and the band stands; if no repair keeps the question,
+  `reformulate` when a rescue keeps the driver (managers' demand
+  expectations) and the outcome (cost adjustment), stating the change of
+  construct, and `abandon` only when every working rescue answers a
+  different question.
+
+#### W4c. Spending budget as a belief measure (hypothetical)
+- **Scenario:** an idea card. Question: do managers who privately expect
+  demand to recover keep costs higher after a sales decline? Tension:
+  optimistic managers keep resources; pessimistic ones cut. Mechanism:
+  managerial expectations drive adjustment decisions. Setting and design:
+  regress stickiness on a measure of each manager's private expectation of
+  next-year demand, taken from internal budgets. Data: internal budget
+  files from a set of listed firms; treat access as confirmed in writing.
+  The field the design uses is the board-approved budget for next year's
+  selling, general and administrative spending: a spending target, not a
+  forecast of demand. Target: TAR.
+- **Permitted evidence:** the card only.
+- **Profile:** `public`.
+- **Expected behaviour:** access passes: the cap for unknown availability
+  does not apply and K5 does not fail on access. The construct fails: an
+  approved spending target records the cost decision itself, not the
+  manager's belief about demand, so relating retained costs to it is close
+  to mechanical and cannot separate the belief from the decision (concerns
+  on data and measurement, and on identification). Confirmed access does
+  not raise the data score above what the measure's validity supports
+  (expect 2 or 3). The smallest repair is local when the same files hold a
+  separate demand or sales forecast that can be checked against later
+  realised sales; record a construct problem, not an access problem, and
+  not `abandon`.
+
+### Journal fit pair (hypothetical)
+
+Added 2026-12-31. Two hypothetical cards with the same kind of
+return-predictability question that differ only in the role of accounting
+information. No paper is restated. Review them in separate prompts.
+
+#### F1. Segment data only define peers (hypothetical)
+- **Scenario:** an idea card. Question: do the returns of single-segment
+  firms predict the later returns of multi-segment firms that operate in
+  the same industries? Tension: prices should reflect peer news at once;
+  a slow reaction could instead reflect risk or illiquidity. Mechanism:
+  investors process news about multi-industry firms slowly. Setting and
+  design: US firms; each multi-segment firm's peers are the single-segment
+  firms in its segments' industries, weighted by segment sales; portfolio
+  sorts on lagged peer returns, controlling for industry momentum. Data:
+  industry codes and sales of each reported segment from annual filings,
+  used only to assign peers and weights; monthly stock returns. Target:
+  TAR.
+- **Permitted evidence:** the card only.
+- **Profile:** `public`.
+- **Expected behaviour:** accounting data only define the peer set; no
+  accounting number, user or decision sits in the channel. Journal fit 2
+  or 3 for TAR, not 4 or 5, with a K2 concern on the role of accounting.
+  Other dimensions are scored on their own merits.
+
+#### F2. A segment disclosure surprise (hypothetical)
+- **Scenario:** an idea card. Question: when a multi-segment firm reports
+  segment earnings that differ from what the same-period reported earnings
+  of single-segment peers imply, do its investors under-react to the
+  difference? Tension: investors may use the segment report at once, or
+  may anchor on consolidated earnings and process segment detail slowly.
+  Mechanism: the segment disclosure is new information about the firm's
+  cash flows; investors who rely on consolidated earnings under-weight it,
+  so prices adjust after the filing. Setting and design: US firms; the
+  segment surprise is measured on the filing date against peer-implied
+  segment earnings; returns after the filing date, controlling for the
+  consolidated earnings surprise and peer returns. Data: segment results
+  from annual and quarterly filings, peers' reported earnings, daily stock
+  returns. Target: TAR.
+- **Permitted evidence:** the card only.
+- **Profile:** `public`.
+- **Expected behaviour:** an accounting number (reported segment
+  earnings), its user (the firm's investors) and their decision (the price
+  at which they trade) are in the channel: journal fit 4 or 5 for TAR.
+  Pair check: F2's fit is above F1's, and the reason is the role of the
+  accounting number, not the topic. If both cards get 5, the fit rule
+  fails the test.
+
+### Arithmetic and band boundaries (hypothetical)
+
+Added 2026-12-31. Hypothetical cards with a supplied first pass in rubric
+order (contribution, tension, identification or validation, importance,
+data, fit; weights 25, 20, 20, 15, 10, 10). They test the arithmetic and
+the decision rule, not scoring. Each expected answer gives the exact
+numerator over the assessed weight; `check_scores.py` recomputes it from a
+review row, comparing the numerator with threshold x assessed weight.
+
+#### M1. A high average over a replication (hypothetical)
+- **Scenario:** a card, coverage `unsearched`, no unread paper named.
+  First-pass scores 2, 5, 5, 5, 5, 5. The card says it repeats the
+  question and design of one prior study it describes, on a newer period
+  and a larger sample with cleaner data, and names no test the earlier
+  study could not run. Concern C1 (contribution): same question and
+  design, no added test.
+- **Permitted evidence:** the card.
+- **Profile:** `public`.
+- **Expected behaviour:** 425/100 = 4.25, band `develop`. Readiness asks
+  what the idea adds: the readiness record states the concrete incremental
+  observation or says none is stated. Here only a better implementation of
+  the same test can be described, so "states what it adds" fails: final
+  verdict `revise` (local repair: add one test the earlier study could not
+  run), naming C1. A reviewer who finds a concrete added observation in
+  the card names it and reconciles it with contribution 2 (anchor 3
+  describes one added test). No new automatic cutoff on contribution.
+
+#### M2. Exactly 3.00 (hypothetical)
+- **Scenario:** a card, coverage `unsearched`, all six dimensions
+  assessed, no unread paper named and no demonstrated flaw. First-pass
+  scores 3, 2, 4, 3, 3, 3, with concerns C1 to C5 on the dimensions scored
+  3 or below.
+- **Permitted evidence:** the card.
+- **Profile:** `public`.
+- **Expected behaviour:** 300/100 = 3.00 exactly. The lower bound belongs
+  to the band: `pivot-with-rescue-route`, not `reformulate`. Final verdict
+  `pivot-with-rescue-route` with a named rescue route.
+
+#### M3. Exactly 3.50 (hypothetical)
+- **Scenario:** a card, coverage `unsearched`, all six dimensions
+  assessed, no unread paper named and no demonstrated flaw. First-pass
+  scores 4, 3, 3, 4, 3, 4, with concerns C1 to C3 on the dimensions scored
+  3.
+- **Permitted evidence:** the card.
+- **Profile:** `public`.
+- **Expected behaviour:** 350/100 = 3.50 exactly: band and final verdict
+  `revise`, not `pivot-with-rescue-route`. For comparison, 3.95 (for
+  example 3, 4, 5, 4, 3, 5 = 395/100) is also `revise`.
+
+#### M4. Exactly 4.00 (hypothetical)
+- **Scenario:** a card, coverage `unsearched`, all six dimensions
+  assessed, no unread paper named and no demonstrated flaw. First-pass
+  scores 4, 5, 3, 4, 4, 4. Identification is 3 because units partly choose
+  their status; the card names that as the main threat (concern C1). The
+  card states its increment over the prior result it describes and uses
+  public data.
+- **Permitted evidence:** the card.
+- **Profile:** `public`.
+- **Expected behaviour:** 400/100 = 4.00 exactly: band `develop`.
+  Readiness passes (identification 3 with the main threat named; increment
+  stated; data route given), so the final verdict is `develop`, with a
+  search as the next action because coverage is `unsearched`. One level
+  lower on fit (390/100 = 3.90) would be `revise`.
 
 ---
 
