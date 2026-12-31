@@ -23,7 +23,7 @@ REPO = Path(__file__).resolve().parent.parent
 REF = re.compile(r"`((?:\.\./)*[A-Za-z0-9_./-]+\.(?:md|py|json))`")
 SKIP_REF = ("profile/", "work/", "dist/", "monitor/reports", "monitor/seen.md", ".mcp.json")
 # An address ends in a letters-only top-level domain; "pkg@1.2.3" does not.
-EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
 EMAIL_OK = ("noreply@anthropic.com", "users.noreply.github.com", "example.com", "example.org")
 LOCAL = re.compile(r"(?i)\b[a-z]:[\\/](?:users|myfiles)[\\/]|(?<![\w.-])/(?:Users|home)/[a-z0-9_.-]+/")
 ACCOUNT = re.compile(r"github\.com/(?!<owner>)([A-Za-z0-9_-]+)/acct-skills")
@@ -31,8 +31,22 @@ TEXT = {".md", ".py", ".yaml", ".yml", ".json", ".txt", ".toml", ""}
 
 
 def tracked():
-    out = subprocess.run(["git", "-C", str(REPO), "ls-files"], capture_output=True, text=True).stdout
-    return [REPO / p for p in out.splitlines() if (REPO / p).is_file()]
+    """Tracked files that exist on disk. Exits 1 if git fails or lists nothing."""
+    try:
+        res = subprocess.run(["git", "-C", str(REPO), "ls-files"], capture_output=True, text=True)
+    except OSError as e:
+        print("FAILED: could not run git ls-files: %s" % e)
+        sys.exit(1)
+    if res.returncode != 0:
+        print("FAILED: git ls-files returned %d; tracked files were not checked." % res.returncode)
+        for line in res.stderr.strip().splitlines():
+            print("  " + line)
+        sys.exit(1)
+    names = res.stdout.splitlines()
+    if not names:
+        print("FAILED: git ls-files listed no files; tracked files were not checked.")
+        sys.exit(1)
+    return [REPO / p for p in names if (REPO / p).is_file()]
 
 
 def main():

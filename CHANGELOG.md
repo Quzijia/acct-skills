@@ -2,6 +2,10 @@
 
 Built from the git history. Newest first. Versions are those in `VERSION`.
 
+## 0.6.1 (2026-12-31)
+
+- `tools/check_repo.py`: the email pattern ended in a stray control character and matched nothing; it now ends in a word boundary. The script now fails, with the git error, when `git ls-files` fails or lists no files, instead of reporting success on zero files. Found by an install test under Codex.
+
 ## 0.6.0 (2026-12-31)
 
 - Reviewer calibration loosened by owner decision: `develop` from 4.00 (was 4.30), `revise` 3.50 to 3.99, `pivot-with-rescue-route` 3.00 to 3.49.
