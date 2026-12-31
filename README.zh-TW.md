@@ -160,6 +160,9 @@ work/                       儲存的選題卡片與評審（不會提交）
 
 感謝 [evewyyy](https://github.com/evewyyy) 對這套技能所做的人工檢查和提出的回饋意見。
 
+我們借助 [Codex](https://github.com/codex) 中的 OpenAI GPT，驗證了全部七個技能在 Windows 上的安裝和載入，
+並發現了儲存庫檢查腳本中的兩處問題。
+
 ## 授權
 
 MIT。CCFA-Skills 採用 MIT 授權，其版權聲明保留在 [LICENSE](LICENSE) 中；另見

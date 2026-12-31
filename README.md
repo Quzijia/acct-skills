@@ -193,6 +193,9 @@ review format all come from its design. The accounting content is new.
 Thanks to [evewyyy](https://github.com/evewyyy) for checking the skills by
 hand and for the feedback that shaped them.
 
+We used OpenAI’s GPT in [Codex](https://github.com/codex) to verify that all seven skills installed
+and loaded on Windows and to identify two issues in the repository checks.
+
 ## License
 
 MIT. CCFA-Skills is MIT licensed, and its copyright notice is kept in
