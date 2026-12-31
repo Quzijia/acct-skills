@@ -460,6 +460,42 @@ when nothing can be ranked; the chain runs the full search on each card
 and updates the card; a "So what" line on the idea card; refusals apply to
 the address, not the tool.
 
+## Re-score after the owner loosened `develop` (2026-12-31, version 0.6.0)
+
+Owner decision: ideas published in the top three journals are good ideas,
+and one `develop` in seven anchors was too strict. Bands moved (`develop`
+from 4.00), incomplete coverage alone no longer replaces the band, the
+readiness rule blocks only on a missing or failed condition, and the trial
+flags were removed. One fresh agent re-scored the same 22 blind cases, no
+searching, field profile loaded. One run, one model family.
+
+| Group | Weighted scores | Final verdicts |
+|---|---|---|
+| Strong, the rubric's anchors (S1 to S7) | 3.95 to 4.70 | 5 `develop`, 2 `revise` |
+| Tier (T1, T2) | 3.50, 3.25 | `revise`, `pivot-with-rescue-route` |
+| Weak, synthetic (W1 to W7) | 1.70 to 2.80 | 6 `reformulate`, 1 `abandon` |
+| Held-out published (HO1 to HO6) | 3.75 to 4.78 | 2 `develop`, 2 `revise`, 2 `incomplete` |
+
+- `develop` for anchors rose from one of seven to five of seven. No case
+  went to `needs-literature-search`: none names an unread paper.
+- S2 scored identification 2 (cross-country variation in employment
+  protection) and landed at 3.95, `revise`. S3 reached the `develop` band
+  (4.30) but was held by readiness because the idea names no closest work;
+  the rule was changed afterwards so that the contribution cap, not
+  readiness, prices that in. Under the changed rule S3 would be `develop`.
+- Separation held: lowest anchor 3.95, tier 3.25 to 3.50, highest weak
+  2.80. T1 sits exactly on the `revise` lower bound (3.50).
+- HO3 and HO4 remain `incomplete` because only abstracts were read.
+- Fixed after the run (not re-tested): readiness no longer requires named
+  closest work; the main threat at identification 3 may be named by the
+  idea or the reviewer; the brief report is used when several ideas are
+  reviewed together.
+- Open points the agent raised, not changed: reviewers recognising
+  published papers; partial design detail and `incomplete`; data `not
+  assessed` against "data standard for the question"; K6 `cannot judge`
+  for confounds raised from memory; importance 4 against 5; `reformulate`
+  against `abandon`; ties at band edges.
+
 ## Overall
 
 - The reviewer separates published top-three ideas from synthetic weak ideas

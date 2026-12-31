@@ -115,11 +115,13 @@ the band are provisional and are labelled so.
 A score in the `develop` band becomes the verdict `develop` unless one of
 these is missing or fails outright:
 
-- an incremental test against the closest known work is stated;
+- the idea states what it adds over what is known. When it names no
+  closest work, the contribution cap in `rubric.md` already prices that in;
+  readiness does not block a second time;
 - the design can speak to the primary claim (the claim table in
-  `rubric.md`): identification 3 with the main threat named counts; only
-  identification 2 or below, or a design that cannot address the claim
-  type at all, blocks;
+  `rubric.md`): identification 3 with the main threat named, by the idea or
+  by the reviewer, counts; only identification 2 or below, or a design that
+  cannot address the claim type at all, blocks;
 - some route to the data the main measure needs is stated, or the data are
   standard for the question.
 

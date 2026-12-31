@@ -9,6 +9,7 @@ Built from the git history. Newest first. Versions are those in `VERSION`.
 - Readiness blocks `develop` only when a condition is missing or fails (identification 2 or below), not when it is imperfect.
 - Trial flags removed.
 - sec.gov: no contact address is supplied; its pages go to the owner and other public sources are used.
+- Blind re-score of the 22 cases under the new rules: five of seven anchors `develop` (was one), weak cases unchanged. Readiness no longer blocks for want of named closest work.
 
 ## 0.5.1 (2026-12-30)
 

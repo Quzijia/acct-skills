@@ -49,7 +49,7 @@ identification strategy and obtainable data is not yet a full idea.
    scope, demonstrated flaw, missing basis, overlap, readiness for
    `develop`. Report the band and the final verdict separately.
 6. **Report.** Use `references/review-report.md`: the detailed report by
-   default, the brief one only when asked.
+   default, the brief one when asked or when several ideas are reviewed together.
 
 ## Several ideas
 
